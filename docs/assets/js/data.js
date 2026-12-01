@@ -23,15 +23,15 @@ window.FLE = {
   },
 
   verticals: [
-    { id: "pe",  name: "Private Equity & Venture Capital", short: "PE / VC", color: "#2E7D5B", scored: false,
+    { id: "pe",  name: "Private Equity & Venture Capital", short: "PE / VC", color: "#0E8A59", scored: false,
       blurb: "Buy-side underwriting: LBO and three-statement models, take-private decisions, IC materials and thematic research." },
-    { id: "ib",  name: "Investment Banking", short: "IBD", color: "#2F5D9E", scored: false,
+    { id: "ib",  name: "Investment Banking", short: "IBD", color: "#0A84C6", scored: false,
       blurb: "Sell-side execution and coverage: IPO case work, client profiling and take-private structuring." },
-    { id: "hf",  name: "Hedge Funds & Asset Management", short: "HF & AM", color: "#A97B22", scored: true,
+    { id: "hf",  name: "Hedge Funds & Asset Management", short: "HF & AM", color: "#B86E00", scored: true,
       blurb: "Portfolio decisions under constraints: event shocks, cycles, earnings, liquidity and performance attribution." },
-    { id: "cdd", name: "Strategy Consulting & Commercial Due Diligence", short: "Consulting & CDD", color: "#7A4E9C", scored: true,
+    { id: "cdd", name: "Strategy Consulting & Commercial Due Diligence", short: "Consulting & CDD", color: "#7C4DDB", scored: true,
       blurb: "The consultant's real workstreams: market sizing, customer research, commercial analytics, benchmarking, ODD and proposals." },
-    { id: "ins", name: "Insurance, Actuarial & Risk", short: "Insurance", color: "#B5533C", scored: true,
+    { id: "ins", name: "Insurance, Actuarial & Risk", short: "Insurance", color: "#DA4B30", scored: true,
       blurb: "Experience studies, pricing and reserving, ALM, pension consulting, statutory capital and the finance close." }
   ],
 

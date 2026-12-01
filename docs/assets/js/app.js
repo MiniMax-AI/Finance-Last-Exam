@@ -192,14 +192,14 @@
   function summaryFor(tab) { return tab === "overall" ? overallSummary() : F.scores[tab].summary; }
 
   /* colour scale for heatmap cells */
-  var STOPS = [[20, [241, 234, 220]], [40, [233, 214, 166]], [55, [156, 192, 164]], [70, [46, 125, 91]], [85, [22, 75, 55]]];
+  var STOPS = [[20, [244, 246, 250]], [40, [252, 233, 184]], [55, [168, 220, 196]], [70, [43, 174, 122]], [85, [14, 122, 82]]];
   function heat(v) {
     if (v == null) return { bg: "transparent", fg: "#9A9DA6" };
     var x = Math.max(STOPS[0][0], Math.min(STOPS[STOPS.length - 1][0], v)), i = 0;
     while (i < STOPS.length - 2 && x > STOPS[i + 1][0]) i++;
     var a = STOPS[i], b = STOPS[i + 1], t = (x - a[0]) / (b[0] - a[0]);
     var c = a[1].map(function (ch, k) { return Math.round(ch + (b[1][k] - ch) * t); });
-    return { bg: "rgb(" + c.join(",") + ")", fg: v >= 61 ? "#F7F2E6" : "#1A2030" };
+    return { bg: "rgb(" + c.join(",") + ")", fg: v >= 72 ? "#FFFFFF" : "#16213A" };
   }
 
   /* ---------------- nav ---------------- */
