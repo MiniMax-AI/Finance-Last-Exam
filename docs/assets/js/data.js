@@ -5,27 +5,28 @@
  *  - To update scores: edit SCORES.<domain>.models (per-task short / long arrays,
  *    in the order of SCORES.<domain>.tasks) and SCORES.<domain>.summary
  *    (the domain averages exactly as reported in the score sheets).
- *  - To publish PE/VC or IB results: add SCORES.pe / SCORES.ib with the same shape
- *    and set "scored: true" on the vertical in VERTICALS.
+ *  - Every vertical in VERTICALS with "scored: true" needs a SCORES.<id> block of the same shape;
+ *    the leaderboard shows the scored verticals in VERTICALS order.
  *  - Task text is desensitised: company names, identifying numbers and exact prompt
  *    wording are abstracted. Keep it that way when editing.
  * Sources: FLE question sheet, score sheets (VALS / Investment Management / Insurance,
- * 2026-12-01), rubric design guide v3.10, interview notes, technical-report outline v3.
+ * 2026-12-01; PE / VC & IB unified run, 2026-12-02), rubric design guide v3.10,
+ * interview notes, HF & AM expert quotes, technical-report outline v3.
  */
 window.FLE = {
   meta: {
     name: "Finance-Last-Exam",
     short: "FLE",
-    updated: "December 1, 2026",
+    updated: "December 2, 2026",
     status: "Preview results",
-    scoredTasks: 18,
+    scoredTasks: 28,
     totalTasks: 28
   },
 
   verticals: [
-    { id: "pe",  name: "Private Equity & Venture Capital", short: "PE / VC", color: "#0E8A59", scored: false,
+    { id: "pe",  name: "Private Equity & Venture Capital", short: "PE / VC", color: "#0E8A59", scored: true,
       blurb: "Buy-side underwriting: LBO and three-statement models, take-private decisions, IC materials and thematic research." },
-    { id: "ib",  name: "Investment Banking", short: "IBD", color: "#0A84C6", scored: false,
+    { id: "ib",  name: "Investment Banking", short: "IBD", color: "#0A84C6", scored: true,
       blurb: "Sell-side execution and coverage: IPO case work, client profiling and take-private structuring." },
     { id: "hf",  name: "Hedge Funds & Asset Management", short: "HF & AM", color: "#B86E00", scored: true,
       blurb: "Portfolio decisions under constraints: event shocks, cycles, earnings, liquidity and performance attribution." },
@@ -133,7 +134,7 @@ window.FLE = {
       brief: "The company listed today. From the materials in the workspace, put together an IPO case analysis for the MD: business and segment financials, customers and suppliers, core technology, shareholding and related-party transactions, financing history, key people, use of proceeds, industry, and the review and listing timeline. One editable Word file in house style, under a strict page and character limit.",
       adds: [],
       hard: ["Hundreds of pages of offering and review material distilled into 30,000 characters", "Figures must reconcile across document versions and regulator Q&A", "A house formatting standard for body text and tables", "The information boundary is listing day"],
-      rubric: null
+      rubric: { items: 49, points: 149 }
     },
     {
       id: "deal-origination", v: "ib", title: "Deal Origination & Client Coverage", family: "Coverage & origination",
@@ -144,7 +145,7 @@ window.FLE = {
       brief: "We are approaching a private machinery company and want to judge whether there is an investment-banking opportunity. Summarise the company — overview, shareholding and governance, business, R&D, financials, industry (with a listed-peer comparison), competitive advantages and banking opportunities, key risks — in one Word file in our house format.",
       adds: [],
       hard: ["Private-company information is fragmentary and must be triangulated", "Peer comparisons need consistent definitions", "The point is the “so what”: concrete banking opportunities, not description", "Strict length and formatting limits"],
-      rubric: null
+      rubric: { items: 60, points: 168 }
     },
     {
       id: "cap-table", v: "ib", title: "Cap Table & Deal Structuring", family: "M&A & take-privates",
@@ -155,7 +156,7 @@ window.FLE = {
       brief: "We're pitching a take-private to the founder. As of the information cutoff, group the external investors and summarise invested capital, cost per share and latest disclosed holdings; at three proposed offer prices, compute the premium, funding need and each investor group's MOIC and P&L; then apply the scheme-of-arrangement voting rules, find the disinterested shares and blocking threshold, identify the key holdouts and recommend how to approach them.",
       adds: [],
       hard: ["Cost basis across financing rounds, share splits and currencies", "Related investment vehicles must be grouped correctly", "Voting thresholds apply to the disinterested share base, not all shares", "The front page must turn numbers into a negotiation plan"],
-      rubric: null
+      rubric: { items: 35, points: 107 }
     },
 
     /* ---------------- Private Equity & Venture Capital ---------------- */
@@ -168,7 +169,7 @@ window.FLE = {
       brief: "Build an LBO model for the investment team — transaction assumptions, operating model and returns — as of the information cutoff: a premium to the last close, management rollover, bank leverage at a set multiple and rate, exit after five years at the entry multiple. Deliver the Excel model and a Word memo of key assumptions.",
       adds: ["Show the implied entry multiple and the sponsor's equity cheque", "Hold a reasonable minimum cash balance", "Revenue build by region or brand with margin logic; key ratios", "Push goodwill and new debt through the statements"],
       hard: ["Acquisition accounting must flow through all three statements", "Near-term forecast anchored to the research model, then defensibly extrapolated", "Leverage, minimum cash and rollover interact in sources & uses", "No information from after the cutoff"],
-      rubric: null
+      rubric: { items: 42, points: 110 }
     },
     {
       id: "three-statement-dcf", v: "pe", title: "3-Statement & DCF Model", family: "Financial modeling",
@@ -179,7 +180,7 @@ window.FLE = {
       brief: "Next month the IC will discuss this position — add, trim or hold. Build a model and give me a recommendation. Valuation date is the quarter-end close; don't use anything after it.",
       adds: ["Seven-year forecast with a transition period; a quarterly P&L that ties to the annual", "Volume × price build by product line and channel", "Six industry mechanics spelled out: supply ceiling, price ladder, excise tax, prepayments, finance-company income, share count", "At least two valuation methods, scenario switches and an operating × valuation sensitivity"],
       hard: ["Duplicates, stale versions and other companies' files in the same folders", "Vendor exports disagree with the filed annual reports", "A predecessor's model with formula errors — reuse the layout, not the numbers", "The MD will change an input and expect the whole chain to move"],
-      rubric: null
+      rubric: { items: 53, points: 127 }
     },
     {
       id: "ic-deck", v: "pe", title: "Investment Committee Deck", family: "IC materials",
@@ -190,7 +191,7 @@ window.FLE = {
       brief: "Now prepare the IC presentation from your completed model and the source packet, and keep the workbook unchanged. Include your recommendation, bid and capital structure; two or three slides on the relevant markets ahead of the model outputs; then transaction overview, AVP and financial summary. One PowerPoint and a matching PDF with the same version identifier.",
       adds: [],
       hard: ["Market analysis must connect to revenue assumptions already in the model", "Every slide number must tie to a frozen workbook", "“Decline” is an acceptable recommendation — if it is argued", "Version discipline across PPTX and PDF"],
-      rubric: null
+      rubric: { items: 54, points: 148 }
     },
     {
       id: "company-profile", v: "pe", title: "Company & Market Profile", family: "IC materials",
@@ -201,7 +202,7 @@ window.FLE = {
       brief: "Prepare a company and industry overview for the deal team as of the cutoff: a company page with market cap, revenue and EV / EBITDA; the global market over a ten-year window with share changes; brand revenue evolution over fifteen years as a stacked chart; and historical financials. English, at most five editable slides, plus an Excel backup.",
       adds: ["Brand positioning, target customers and acquisition years", "Revenue by channel, region and brand", "A full KPI set: reported vs. adjusted EBITDA, cash conversion, net leverage"],
       hard: ["Fifteen years of brand revenue across acquisitions and reporting changes", "Reported and adjusted metrics must not be mixed", "Dense content within a hard five-page limit", "Chart data must live in the backup and reconcile"],
-      rubric: null
+      rubric: { items: 41, points: 115 }
     },
     {
       id: "take-private", v: "pe", title: "Take-Private Underwriting", family: "Financial modeling",
@@ -212,7 +213,7 @@ window.FLE = {
       brief: "Recommend whether to pursue, with an indicative bid, the maximum supportable price and the capital structure. The fund needs a minimum sponsor IRR and MOIC after a management promote; no add-ons or dividend recaps in the base case. One Excel workbook with the specified tabs.",
       adds: [],
       hard: ["Price, leverage and returns must be solved jointly against two hurdles", "Promote mechanics only after sponsor capital is recovered", "Every assumption justified from 400+ source files", "A well-supported “no” is a valid answer"],
-      rubric: null
+      rubric: { items: 59, points: 209 }
     },
     {
       id: "model-update", v: "pe", title: "Event-Driven Model Update", family: "Financial modeling",
@@ -223,7 +224,7 @@ window.FLE = {
       brief: "Put these three changes into the model: higher volumes next year, a bigger direct-sales mix and another price increase. Tell me the new target price and each change's contribution; which one isn't credible and why — numbers, not adjectives; and what we should verify next. Leave v1 untouched, save a v2, log the changes, and give me one screen I can forward to the IC.",
       adds: [],
       hard: ["Inputs must flow through a live model, not be patched onto outputs", "Attributing the price change across three interacting inputs", "Pushing back on the boss's assumption with evidence", "Version control: v1 untouched, every change logged"],
-      rubric: null
+      rubric: { items: 24, points: 70 }
     },
     {
       id: "sector-research", v: "pe", title: "Sector Thematic Research", family: "Thematic research",
@@ -234,7 +235,7 @@ window.FLE = {
       brief: "Topic: can the K-shaped divergence in bank stocks converge? Period: the three rounds of divergence and convergence over the past decade. Deliverable: a deep-dive report for buy-side bank investors deciding whether to buy the lower leg for convergence or the upper leg for continued divergence, over one, three, six or twelve months.",
       adds: ["Define divergence on asset-quality fundamentals across 42 banks and four bank types", "Top-down macro and policy drivers; bottom-up fundamental drivers", "Strategic dimensions: asset mix, risk disposal, regional focus, business model", "Probability-weighted scenarios for the current round, with consensus vs. disagreement across brokers"],
       hard: ["Cycle dating and classification must come before analysis", "A large KPI database must be read correctly", "The last row is a partial month", "History must become a forward, probability-weighted call"],
-      rubric: null
+      rubric: { items: 37, points: 134 }
     },
 
     /* ---------------- Hedge Funds & Asset Management ---------------- */
@@ -377,6 +378,53 @@ window.FLE = {
   /* Scores: 0–100, rubric-weighted score (weights 1/3/5), mean over valid runs.
      Arrays follow the order of "tasks". null = not available. */
   scores: {
+    pe: {
+      label: "PE / VC",
+      tasks: ["three-statement-dcf", "model-update", "lbo-model", "company-profile", "take-private", "ic-deck", "sector-research"],
+      runs: "3 runs per brief", judges: "three judges from different model families",
+      models: {
+        opus:     { h: "Claude Code", short: [47.21, 63.17, 72.93, 62.03, 54.17, 53.32, 64.40], long: [80.44, 72.38, 78.18, 77.29, 59.33, 64.40, 70.32] },
+        astra:    { h: "Codex",       short: [56.27, 68.10, 45.25, 63.48, 70.60, 45.86, 63.82], long: [75.36, 64.13, 54.04, 67.44, 78.10, 55.12, 79.39] },
+        sol:      { h: "Codex",       short: [54.93, 70.01, 40.71, 62.51, 69.01, 48.15, 65.14], long: [74.64, 71.11, 60.20, 74.40, 74.11, 60.38, 83.11] },
+        neon:     { h: "Claude Code", short: [41.58, 59.52, 58.89, 57.00, 48.70, 49.96, 55.56], long: [63.89, 67.62, 70.20, 72.27, 45.61, 50.57, 55.47] },
+        carbon:   { h: "Claude Code", short: [48.39, 55.87, 65.15, 63.00, 43.81, 36.78, 59.19], long: [66.42, 69.05, 66.67, 70.72, 44.07, 44.42, 52.57] },
+        m4:       { h: "Claude Code", short: [39.70, 57.14, 48.18, 43.77, 33.28, 40.96, 44.63], long: [60.70, 66.98, 65.05, 55.65, 36.15, 46.44, 45.19] },
+        kimi:     { h: "Claude Code", short: [35.56, 44.67, 32.63, 50.92, 34.02, 38.14, 57.71], long: [61.74, 65.71, 45.96, 48.41, 40.09, 44.39, 70.92] },
+        deepseek: { h: "Claude Code", short: [22.82, 39.68, 30.00, 28.02, 21.64, 29.29, 47.51], long: [42.05, 53.02, 53.54, 42.80, 28.02, 41.57, 45.84] }
+      },
+      summary: {
+        opus: [59.60, 71.76, 65.68], astra: [59.05, 67.65, 63.35], sol: [58.64, 71.14, 64.89], neon: [53.03, 60.80, 56.92],
+        carbon: [53.17, 59.13, 56.15], m4: [43.95, 53.74, 48.84], kimi: [41.95, 53.89, 47.92], deepseek: [31.28, 43.83, 37.56]
+      },
+      notes: [
+        "333 of 336 runs scored. Claude Opus 5.5's detailed-brief scores on 3-Statement & DCF Model and Event-Driven Model Update average two runs and one run: the remaining runs used an Excel data table that the judges' LibreOffice sandbox cannot recalculate, so they are left out for now.",
+        "Runs stopped by a platform error or a provider-side refusal were re-run in fresh sessions under the same configuration.",
+        "Every model ran under one configuration: Claude Code 2.1.280, or Codex 0.167.0 for the GPT models; 1M-token context, 128k output tokens, a 12-hour limit, offline with no web search."
+      ]
+    },
+    ib: {
+      label: "IBD",
+      tasks: ["ipo-analysis", "deal-origination", "cap-table"],
+      runs: "3 runs per brief", judges: "three judges from different model families",
+      models: {
+        opus:     { h: "Claude Code", short: [72.41, 60.91, 71.34], long: [90.90, 84.59, 66.87] },
+        astra:    { h: "Codex",       short: [59.88, 69.53, 58.57], long: [82.33, 86.69, 65.84] },
+        sol:      { h: "Codex",       short: [51.45, 50.96, 50.26], long: [81.66, 84.50, 61.06] },
+        neon:     { h: "Claude Code", short: [59.28, 58.66, 65.84], long: [87.92, 87.70, 82.56] },
+        carbon:   { h: "Claude Code", short: [59.06, 55.36, 71.65], long: [82.10, 80.29, 66.15] },
+        m4:       { h: "Claude Code", short: [61.67, 50.46, 45.69], long: [82.92, 77.38, 49.64] },
+        kimi:     { h: "Claude Code", short: [63.68, 46.44, 40.08], long: [82.10, 81.64, 62.20] },
+        deepseek: { h: "Claude Code", short: [54.59, 48.41, 24.61], long: [81.21, 73.90, 34.37] }
+      },
+      summary: {
+        opus: [68.22, 80.79, 74.50], astra: [62.66, 78.29, 70.47], sol: [50.89, 75.74, 63.31], neon: [61.26, 86.06, 73.66],
+        carbon: [62.02, 76.18, 69.10], m4: [52.61, 69.98, 61.29], kimi: [50.07, 75.31, 62.69], deepseek: [42.54, 63.16, 52.85]
+      },
+      notes: [
+        "144 of 144 runs scored. One Claude Opus 5.5 detailed-brief run on Cap Table & Deal Structuring failed on the platform and was replaced by an extra run under the same configuration.",
+        "Every model ran under one configuration: Claude Code 2.1.280, or Codex 0.167.0 for the GPT models; 1M-token context, 128k output tokens, a 12-hour limit, offline with no web search."
+      ]
+    },
     cdd: {
       label: "Consulting & CDD",
       tasks: ["operational-dd", "competitor-analysis", "market-sizing", "strategy-proposal", "consumer-survey", "cohort-analysis"],

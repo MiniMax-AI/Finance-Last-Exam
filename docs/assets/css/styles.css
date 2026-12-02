@@ -906,3 +906,27 @@ html:lang(zh) .hero-kicker { text-wrap: balance; }
   .nav.menu-open { background: rgba(255, 255, 255, .98); color: var(--text); border-bottom-color: var(--line); }
   .nav.menu-open .nav-links { background: rgba(255, 255, 255, .98); border-bottom-color: var(--line); }
 }
+
+/* ---------- Expert panel (01 Why) ---------- */
+.panel { margin-top: 80px; }
+.panel-head { margin-bottom: 24px; }
+.panel-head .eyebrow { margin-bottom: 12px; }
+.panel-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--v-hf); }
+.panel-head h3 { font-size: clamp(1.6rem, 2.4vw, 2rem); }
+.voices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.voice { margin: 0; display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--line); border-top: 3px solid var(--v-hf); border-radius: var(--radius); padding: 28px 26px 24px; box-shadow: var(--shadow); }
+.voice blockquote { margin: 0; flex: 1; }
+.voice-pull { font-family: var(--serif); font-size: 1.34rem; line-height: 1.3; font-weight: 600; color: var(--text); letter-spacing: -0.005em; font-variation-settings: "opsz" 30; margin-bottom: 14px; }
+.voice-body { font-size: 14.8px; line-height: 1.62; color: var(--text-2); }
+.voice figcaption { margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--line); display: grid; gap: 2px; }
+.voice-name { font-weight: 650; font-size: 15px; color: var(--text); }
+.voice-role { font-size: 13px; color: var(--muted); }
+.voice-tag { justify-self: start; margin-top: 10px; font-family: var(--mono); font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; padding: 4px 8px; border-radius: 6px; background: var(--amber-wash); color: var(--amber-ink); }
+.panel .fineprint { margin-top: 16px; }
+html:lang(zh) .voice-pull { line-height: 1.5; letter-spacing: 0; }
+html:lang(zh) .voice-body { line-height: 1.8; }
+html:lang(zh) .voice-tag { letter-spacing: .04em; }
+@media (max-width: 900px) {
+  .voices { grid-template-columns: 1fr; }
+  .voice { padding: 24px 22px 20px; }
+}

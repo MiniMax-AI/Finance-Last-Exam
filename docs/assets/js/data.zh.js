@@ -7,7 +7,7 @@
  * Same desensitisation rules as data.js: no company names, identifying figures or prompt wording.
  */
 window.FLE_ZH = {
-  meta: { updated: "2026 年 12 月 1 日", status: "预览结果" },
+  meta: { updated: "2026 年 12 月 2 日", status: "预览结果" },
 
   verticals: {
     pe:  { name: "私募股权与风险投资", short: "PE / VC",
@@ -305,6 +305,21 @@ window.FLE_ZH = {
   },
 
   scores: {
+    pe: {
+      label: "PE / VC", runs: "每版说明 3 次运行", judges: "三名来自不同模型家族的评审",
+      notes: [
+        "336 次运行中 333 次已评分。Claude Opus 5.5 在三表与 DCF 模型、事件驱动的模型更新两题上的详版得分，分别为 2 次和 1 次运行的平均：其余几次运行的工作簿用了 Excel 模拟运算表，评审沙箱中的 LibreOffice 无法重算，暂不计入。",
+        "因平台故障或服务商侧拒答而中断的运行，已在相同配置下新开会话重跑。",
+        "所有模型使用同一配置：Claude Code 2.1.280，GPT 模型使用 Codex 0.167.0；1M token 上下文、128k 输出 token、12 小时时限，离线运行且不能联网搜索。"
+      ]
+    },
+    ib: {
+      label: "投行", runs: "每版说明 3 次运行", judges: "三名来自不同模型家族的评审",
+      notes: [
+        "144 次运行全部评分。Claude Opus 5.5 在股权结构与交易架构任务上有一次详版运行因平台故障失败，已在相同配置下加跑一次替代。",
+        "所有模型使用同一配置：Claude Code 2.1.280，GPT 模型使用 Codex 0.167.0；1M token 上下文、128k 输出 token、12 小时时限，离线运行且不能联网搜索。"
+      ]
+    },
     cdd: {
       label: "咨询与尽调", runs: "每版说明 3 次运行", judges: "三名独立评审，盲评",
       notes: [

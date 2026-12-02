@@ -35,7 +35,7 @@
       avgAria: "Average across models", short: "Short", detailed: "Detailed", average: "Average",
       scoresSoon: "Scores coming soon", listSep: ", ",
       allVerticals: "All verticals", anyType: "Any work type", noMatch: "No task matches these filters.",
-      count: function (n, s, e) { return n + (n === 1 ? " task" : " tasks") + " · " + s + " scored · " + e + " in evaluation"; },
+      count: function (n, s, e) { return n + (n === 1 ? " task" : " tasks") + (e ? " · " + s + " scored · " + e + " in evaluation" : n ? " · all scored" : ""); },
       decisionRounds: function (n) { return n + " decision rounds"; }, close: "Close",
       kShortBrief: "The short brief · paraphrased", kAdds: "What the detailed brief adds", kHard: "What makes it hard",
       kWorkspace: "Workspace", fileWord: function (n) { return n === 1 ? "file" : "files"; }, dataRoom: "Data room",
@@ -54,28 +54,29 @@
       mean: "Mean", modelMean: "Model mean", byVertical: "By vertical", byTask: "By task",
       scoringInProgress: "Scoring in progress",
       soonText: function (n) { return n + " tasks are built and are being run through the same protocol: eight models, both briefs, practitioner rubrics and independent agentic judges. Results will appear here when the scoring run is final."; },
-      overallTitle: "Overall · three scored verticals",
-      overallMeta: function (u) { return "18 tasks · equal weight per vertical · updated " + u; },
+      overallTitle: function (n) { return "Overall · " + ["zero", "one", "two", "three", "four", "five", "six", "seven"][n] + " verticals"; },
+      overallMeta: function (n, u) { return n + " tasks · equal weight per vertical · updated " + u; },
       domainMeta: function (n, r, j) { return n + " tasks · " + r + " · " + j; },
-      overallNotes: ["Overall is the simple mean of the three vertical averages; each vertical has six tasks.",
+      overallNotes: function (n) { return ["Overall is the simple mean of the " + ["zero", "one", "two", "three", "four", "five", "six", "seven"][n] + " vertical averages, so each vertical counts equally whatever its number of tasks.",
+        "Insurance is scored from one run per brief by a single judge; the other verticals use three runs per brief and three judges.",
         "Harness and effort settings differ by vertical for some models (see each tab), so the overall view is indicative.",
-        "Scores are rubric-weighted percentages: every item passes or fails and carries a weight of 1, 3 or 5. Failed or empty sessions are excluded rather than scored as zero."],
+        "Scores are rubric-weighted percentages: every item passes or fails and carries a weight of 1, 3 or 5. Failed or empty sessions are never scored as zero: they are excluded or re-run."]; },
       scoreNote: "Scores are rubric-weighted percentages: every item passes or fails and carries a weight of 1, 3 or 5.",
       senseAria: "Short versus detailed brief scores by model",
       senseTip: function (n, s, l) { return n + ": short " + s + ", detailed " + l; },
       f1k: "Best short-brief score in any vertical",
-      f1text: function (list) { return "Given the brief a real MD would write, even the strongest model leaves close to 40% of the expert-defined value on the table. Best by vertical: " + list + "."; },
+      f1text: function (list, left) { return "Given the brief a real MD would write, even the strongest model leaves " + left + "% of the expert-defined value on the table. Best by vertical: " + list + "."; },
       pointsUnit: "points", f2k: "Average gain from the detailed brief",
       f2text: "Same task, same rubric: scores jump once the method is spelled out. That gap is the financial sense models do not yet bring on their own.",
       f3k: "Short-brief spread, first to last",
       f3text: function (o) { return "Wide gaps between the strongest and weakest model in every vertical (" + o + "). The benchmark separates models at the frontier instead of saturating."; },
       f4k: function (t) { return "Hardest scored task · " + t + " · short brief"; },
-      f4a: "The eight-model average on the hardest task. ",
+      f4a: "The average across models on the hardest task. ",
       f4ms: "Building a market from scratch out of contradictory expert calls, two prospectus versions and screenshots is still far out of reach. ",
       f4b: function (v) { return "Even with the detailed brief the average reaches only " + v + "."; },
       f5num: "different leaders", f5k: "Short-brief leader by vertical", colon: ": ",
       paren: function (v) { return " (" + v + ")"; },
-      f5tail: ". No model dominates; each vertical exposes different strengths and blind spots.",
+      f5tail: ". No model leads everywhere; each vertical exposes different strengths and blind spots.",
       benchmark: "Benchmark", mxY: "Yes", mxP: "Partial", mxN: "No", mxU: "Not reported",
       copied: "Copied", copyBib: "Copy BibTeX"
     },
@@ -87,7 +88,7 @@
       avgAria: "各模型平均分", short: "短版", detailed: "详版", average: "平均",
       scoresSoon: "评分即将公布", listSep: "、",
       allVerticals: "全部板块", anyType: "全部工作类型", noMatch: "没有符合筛选条件的任务。",
-      count: function (n, s, e) { return "共 " + n + " 个任务 · " + s + " 个已评分 · " + e + " 个评测中"; },
+      count: function (n, s, e) { return "共 " + n + " 个任务" + (e ? " · " + s + " 个已评分 · " + e + " 个评测中" : n ? " · 全部已评分" : ""); },
       decisionRounds: function (n) { return n + " 轮决策"; }, close: "关闭",
       kShortBrief: "短版说明 · 意译", kAdds: "详版说明补充了什么", kHard: "难点",
       kWorkspace: "工作区", fileWord: function () { return "个文件"; }, dataRoom: "数据室",
@@ -106,28 +107,29 @@
       mean: "均值", modelMean: "模型均值", byVertical: "按板块", byTask: "按任务",
       scoringInProgress: "评分进行中",
       soonText: function (n) { return n + " 个任务已构建完成，正按同一流程评测：八个模型、两版说明、从业者编写的评分细则，以及独立的智能体评审。正式评分完成后，结果会在这里公布。"; },
-      overallTitle: "总榜 · 三个已评分板块",
-      overallMeta: function (u) { return "18 个任务 · 各板块等权 · 更新于 " + u; },
+      overallTitle: function (n) { return "总榜 · " + ["零", "一", "两", "三", "四", "五", "六", "七"][n] + "个板块"; },
+      overallMeta: function (n, u) { return n + " 个任务 · 各板块等权 · 更新于 " + u; },
       domainMeta: function (n, r, j) { return n + " 个任务 · " + r + " · " + j; },
-      overallNotes: ["总榜为三个板块均分的简单平均；每个板块各有六个任务。",
+      overallNotes: function (n) { return ["总榜为" + ["零", "一", "两", "三", "四", "五", "六", "七"][n] + "个板块均分的简单平均；各板块等权，与任务数量无关。",
+        "保险板块每版说明只运行 1 次、由单一评审评分；其余板块每版说明运行 3 次、由三名评审评分。",
         "部分模型在不同板块使用的 harness 和推理强度不同（见各板块标签页），因此总榜仅供参考。",
-        "分数为按评分细则加权的百分制得分：每条评分项只判通过或不通过，权重为 1、3 或 5。失败或空的会话会被剔除，不按零分计。"],
+        "分数为按评分细则加权的百分制得分：每条评分项只判通过或不通过，权重为 1、3 或 5。失败或空的会话不按零分计：会被剔除或重跑。"]; },
       scoreNote: "分数为按评分细则加权的百分制得分：每条评分项只判通过或不通过，权重为 1、3 或 5。",
       senseAria: "各模型短版与详版说明得分对比",
       senseTip: function (n, s, l) { return n + "：短版 " + s + "，详版 " + l; },
       f1k: "各板块中短版说明的最高分",
-      f1text: function (list) { return "面对真实 MD 会写的那种简短说明，即便是最强的模型，也有近四成专家定义的价值没能拿到。各板块最高分：" + list + "。"; },
+      f1text: function (list, left) { return "面对真实 MD 会写的那种简短说明，即便是最强的模型，也有 " + left + "% 的专家定义价值没能拿到。各板块最高分：" + list + "。"; },
       pointsUnit: "分", f2k: "详版说明带来的平均提升",
       f2text: "同一任务、同一评分细则：一旦把方法讲清楚，分数就大幅上升。这段差距，正是模型自己还拿不出来的金融判断力。",
       f3k: "短版首尾分差",
       f3text: function (o) { return "每个板块中，最强与最弱模型之间都有明显差距（" + o + "）。这个基准能把前沿模型区分开，而不是趋于饱和。"; },
       f4k: function (t) { return "最难的已评分任务 · " + t + " · 短版"; },
-      f4a: "这是八个模型在最难任务上的平均分。",
+      f4a: "这是各模型在最难任务上的平均分。",
       f4ms: "要从相互矛盾的专家访谈、两版招股书和截图中从零搭出一个市场模型，目前仍远远做不到。",
       f4b: function (v) { return "即使给出详版说明，平均分也只有 " + v + "。"; },
       f5num: "个不同的第一名", f5k: "各板块短版第一名", colon: "：",
       paren: function (v) { return "（" + v + "）"; },
-      f5tail: "。没有哪个模型通吃，每个板块暴露出的长处和盲区各不相同。",
+      f5tail: "。没有哪个模型在所有板块都领先，每个板块暴露出的长处和盲区各不相同。",
       benchmark: "基准", mxY: "是", mxP: "部分", mxN: "否", mxU: "未报告",
       copied: "已复制", copyBib: "复制 BibTeX"
     }
@@ -158,7 +160,8 @@
   var V = {}; F.verticals.forEach(function (v) { V[v.id] = v; });
   var M = {}; F.models.forEach(function (m) { M[m.id] = m; });
   var T = {}; F.tasks.forEach(function (t) { T[t.id] = t; });
-  var DOMAINS = ["hf", "cdd", "ins"].filter(function (d) { return F.scores[d]; });
+  /* scored verticals, in the order of F.verticals (PE / VC, IBD, HF & AM, Consulting & CDD, Insurance) */
+  var DOMAINS = F.verticals.map(function (v) { return v.id; }).filter(function (d) { return F.scores[d]; });
 
   /* per-task score lookup */
   var TS = {};
@@ -243,12 +246,14 @@
   /* ---------------- hero counters ---------------- */
   function countUp(el) {
     var to = parseFloat(el.getAttribute("data-to")), dec = parseInt(el.getAttribute("data-dec") || "0", 10);
-    if (reduceMotion) { el.textContent = to.toFixed(dec); return; }
+    var sep = el.hasAttribute("data-sep");
+    function show(v) { var s = v.toFixed(dec); el.textContent = sep ? s.replace(/\B(?=(\d{3})+(?!\d))/g, ",") : s; }
+    if (reduceMotion) { show(to); return; }
     var start = null, dur = 1400;
     function step(ts) {
       if (!start) start = ts;
       var p = Math.min(1, (ts - start) / dur), e = 1 - Math.pow(1 - p, 3);
-      el.textContent = (to * e).toFixed(dec);
+      show(to * e);
       if (p < 1) requestAnimationFrame(step);
     }
     requestAnimationFrame(step);
@@ -535,10 +540,11 @@
     var order = F.models.map(function (m) { return m.id; }).filter(function (mid) { return summary[mid] && summary[mid][idx] != null; })
       .sort(function (a, b) { return summary[b][idx] - summary[a][idx]; });
     var isOverall = lb.tab === "overall";
-    var title = isOverall ? esc(S.overallTitle) : esc(F.scores[lb.tab].label);
-    var meta = isOverall ? S.overallMeta(esc(F.meta.updated))
+    var nTasks = DOMAINS.reduce(function (a, d) { return a + F.scores[d].tasks.length; }, 0);
+    var title = isOverall ? esc(S.overallTitle(DOMAINS.length)) : esc(F.scores[lb.tab].label);
+    var meta = isOverall ? S.overallMeta(nTasks, esc(F.meta.updated))
       : S.domainMeta(F.scores[lb.tab].tasks.length, esc(F.scores[lb.tab].runs), esc(F.scores[lb.tab].judges));
-    var notes = isOverall ? S.overallNotes : F.scores[lb.tab].notes.concat([S.scoreNote]);
+    var notes = isOverall ? S.overallNotes(DOMAINS.length) : F.scores[lb.tab].notes.concat([S.scoreNote]);
     var heatHTML = isOverall ? heatOverall(order) : heatDomain(lb.tab, order);
     panel.innerHTML = '<div class="lb-head"><div><p class="lb-title">' + title + '</p></div><p class="lb-meta">' + meta + "</p></div>" +
       lbTable(summary, isOverall ? null : lb.tab) +
@@ -622,7 +628,7 @@
 
     var cards = [];
     cards.push('<article class="fcard dark reveal"><p class="fcard-num">' + fmt(bestAll.v) + '<small>/ 100</small></p><p class="fcard-k">' + S.f1k + '</p><p class="fcard-text">' +
-      S.f1text(best.map(function (b) { return esc(V[b.d].short) + " " + fmt(b.v); }).join(" · ")) + "</p></article>");
+      S.f1text(best.map(function (b) { return esc(V[b.d].short) + " " + fmt(b.v); }).join(" · "), Math.round(100 - bestAll.v)) + "</p></article>");
     cards.push('<article class="fcard reveal"><p class="fcard-num">+' + fmt(gapAll) + '<small>' + S.pointsUnit + '</small></p><p class="fcard-k">' + S.f2k + '</p><p class="fcard-text">' + S.f2text + '</p><div class="fcard-bars">' +
       gaps.map(function (g) { return '<div class="fb"><span>' + esc(V[g.d].short) + '</span><span class="fb-track"><span class="fb-fill" data-w="' + (g.v / gmax * 100).toFixed(1) + '"></span></span><span class="fb-val">+' + fmt(g.v) + "</span></div>"; }).join("") + "</div></article>");
     cards.push('<article class="fcard reveal"><p class="fcard-num">' + fmt(widest.v) + '<small>' + S.pointsUnit + '</small></p><p class="fcard-k">' + S.f3k + " · " + esc(V[widest.d].short) + '</p><p class="fcard-text">' +
