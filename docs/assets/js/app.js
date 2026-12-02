@@ -168,7 +168,7 @@
   var V = {}; F.verticals.forEach(function (v) { V[v.id] = v; });
   var M = {}; F.models.forEach(function (m) { M[m.id] = m; });
   var T = {}; F.tasks.forEach(function (t) { T[t.id] = t; });
-  /* scored verticals, in the order of F.verticals (PE / VC, IBD, HF & AM, Consulting & CDD, Insurance) */
+  /* scored verticals, in the order of F.verticals (PE / VC, IBD, PM & Risk, Consulting & CDD, Insurance) */
   var DOMAINS = F.verticals.map(function (v) { return v.id; }).filter(function (d) { return F.scores[d]; });
 
   /* per-task score lookup */

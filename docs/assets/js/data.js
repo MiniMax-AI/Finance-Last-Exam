@@ -24,15 +24,15 @@ window.FLE = {
   },
 
   verticals: [
-    { id: "pe",  name: "Private Equity & Venture Capital", short: "PE / VC", color: "#0E8A59", scored: true,
+    { id: "pe",  name: "PE/VC & Fundamental Research", short: "PE / VC", color: "#0E8A59", scored: true,
       blurb: "Buy-side underwriting: LBO and three-statement models, take-private decisions, IC materials and thematic research." },
     { id: "ib",  name: "Investment Banking", short: "IBD", color: "#0A84C6", scored: true,
       blurb: "Sell-side execution and coverage: IPO case work, client profiling and take-private structuring." },
-    { id: "hf",  name: "Hedge Funds & Asset Management", short: "HF & AM", color: "#B86E00", scored: true,
+    { id: "hf",  name: "Portfolio Management & Risk Control", short: "PM & Risk", color: "#B86E00", scored: true,
       blurb: "Portfolio decisions under constraints: event shocks, cycles, earnings, liquidity and performance attribution." },
     { id: "cdd", name: "Strategy Consulting & Commercial Due Diligence", short: "Consulting & CDD", color: "#7C4DDB", scored: true,
       blurb: "The consultant's real workstreams: market sizing, customer research, commercial analytics, benchmarking, ODD and proposals." },
-    { id: "ins", name: "Insurance, Actuarial & Risk", short: "Insurance", color: "#DA4B30", scored: true,
+    { id: "ins", name: "Insurance & Actuarial", short: "Insurance", color: "#DA4B30", scored: true,
       blurb: "Experience studies, pricing and reserving, ALM, pension consulting, statutory capital and the finance close." }
   ],
 
@@ -159,7 +159,7 @@ window.FLE = {
       rubric: { items: 35, points: 107 }
     },
 
-    /* ---------------- Private Equity & Venture Capital ---------------- */
+    /* ---------------- PE/VC & Fundamental Research ---------------- */
     {
       id: "lbo-model", v: "pe", title: "LBO Model", family: "Financial modeling",
       types: ["Build"], markets: ["Hong Kong"],
@@ -238,7 +238,7 @@ window.FLE = {
       rubric: { items: 37, points: 134 }
     },
 
-    /* ---------------- Hedge Funds & Asset Management ---------------- */
+    /* ---------------- Portfolio Management & Risk Control ---------------- */
     {
       id: "policy-shock", v: "hf", title: "Biosecure Policy Shock Position Review", family: "Event-driven position review",
       types: ["Decide", "Review"], markets: ["Mainland China", "United States"], rounds: 4,
@@ -306,7 +306,7 @@ window.FLE = {
       rubric: { items: 43, points: 151 }
     },
 
-    /* ---------------- Insurance, Actuarial & Risk ---------------- */
+    /* ---------------- Insurance & Actuarial ---------------- */
     {
       id: "longevity-study", v: "ins", title: "Longevity Experience Study", family: "Experience studies",
       types: ["Analyze", "Review"], markets: ["United Kingdom"],
@@ -449,7 +449,7 @@ window.FLE = {
       ]
     },
     hf: {
-      label: "HF & AM",
+      label: "PM & Risk",
       tasks: ["memory-cycle", "pre-earnings", "redemption-plan", "redemption-shock", "fund-attribution", "policy-shock"],
       runs: "3 runs per brief", judges: "three judges from different model families",
       models: {
