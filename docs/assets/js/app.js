@@ -51,16 +51,20 @@
       ranked: function (b) { return "Ranked by the " + b.toLowerCase() + "."; },
       capBar: " Bars start at zero and are drawn to scale, 0–100.",
       lower: function (s) { return s.toLowerCase(); },
-      mean: "Mean", modelMean: "Model mean", byVertical: "By vertical", byTask: "By task",
+      allTasks: "All tasks", modelMean: "Model mean", byVertical: "By vertical", byTask: "By task",
       scoringInProgress: "Scoring in progress",
       soonText: function (n) { return n + " tasks are built and are being run through the same protocol: eight models, both briefs, practitioner rubrics and independent agentic judges. Results will appear here when the scoring run is final."; },
       overallTitle: function (n) { return "Overall · " + ["zero", "one", "two", "three", "four", "five", "six", "seven"][n] + " verticals"; },
-      overallMeta: function (n, u) { return n + " tasks · equal weight per vertical · updated " + u; },
+      overallMeta: function (n, u) { return n + " tasks · equal weight per task · updated " + u; },
       domainMeta: function (n, r, j) { return n + " tasks · " + r + " · " + j; },
-      overallNotes: function (n) { return ["Overall is the simple mean of the " + ["zero", "one", "two", "three", "four", "five", "six", "seven"][n] + " vertical averages, so each vertical counts equally whatever its number of tasks.",
-        "Insurance is scored from one run per brief by a single judge; the other verticals use three runs per brief and three judges.",
-        "Harness and effort settings differ by vertical for some models (see each tab), so the overall view is indicative.",
-        "Scores are rubric-weighted percentages: every item passes or fails and carries a weight of 1, 3 or 5. Failed or empty sessions are never scored as zero: they are excluded or re-run."]; },
+      overallNotes: function (n, counts, gaps) {
+        return ["Overall is the simple mean of all " + n + " task scores, so every task counts equally and each vertical weighs in proportion to its number of tasks (" + counts.join(", ") + ")."]
+          .concat(gaps.length ? ["Where a model has no valid score on a task, its mean covers the remaining tasks (see the " + (gaps.length > 1 ? gaps.slice(0, -1).join(", ") + " and " + gaps[gaps.length - 1] + " tabs" : gaps[0] + " tab") + ")."] : [])
+          .concat(["Insurance is scored from one run per brief by a single judge; the other verticals use three runs per brief and three judges.",
+            "Harness and effort settings differ by vertical for some models (see each tab), so the overall view is indicative.",
+            "Scores are rubric-weighted percentages: every item passes or fails and carries a weight of 1, 3 or 5. Failed or empty sessions are never scored as zero: they are excluded or re-run."]);
+      },
+      wCount: function (name, k) { return name + " " + k; },
       scoreNote: "Scores are rubric-weighted percentages: every item passes or fails and carries a weight of 1, 3 or 5.",
       senseAria: "Short versus detailed brief scores by model",
       senseTip: function (n, s, l) { return n + ": short " + s + ", detailed " + l; },
@@ -104,16 +108,20 @@
       ranked: function (b) { return "按" + b + "得分排名。"; },
       capBar: "条形从 0 开始，按 0–100 的实际比例绘制。",
       lower: function (s) { return s; },
-      mean: "均值", modelMean: "模型均值", byVertical: "按板块", byTask: "按任务",
+      allTasks: "全部任务", modelMean: "模型均值", byVertical: "按板块", byTask: "按任务",
       scoringInProgress: "评分进行中",
       soonText: function (n) { return n + " 个任务已构建完成，正按同一流程评测：八个模型、两版说明、从业者编写的评分细则，以及独立的智能体评审。正式评分完成后，结果会在这里公布。"; },
       overallTitle: function (n) { return "总榜 · " + ["零", "一", "两", "三", "四", "五", "六", "七"][n] + "个板块"; },
-      overallMeta: function (n, u) { return n + " 个任务 · 各板块等权 · 更新于 " + u; },
+      overallMeta: function (n, u) { return n + " 个任务 · 各任务等权 · 更新于 " + u; },
       domainMeta: function (n, r, j) { return n + " 个任务 · " + r + " · " + j; },
-      overallNotes: function (n) { return ["总榜为" + ["零", "一", "两", "三", "四", "五", "六", "七"][n] + "个板块均分的简单平均；各板块等权，与任务数量无关。",
-        "保险板块每版说明只运行 1 次、由单一评审评分；其余板块每版说明运行 3 次、由三名评审评分。",
-        "部分模型在不同板块使用的 harness 和推理强度不同（见各板块标签页），因此总榜仅供参考。",
-        "分数为按评分细则加权的百分制得分：每条评分项只判通过或不通过，权重为 1、3 或 5。失败或空的会话不按零分计：会被剔除或重跑。"]; },
+      overallNotes: function (n, counts, gaps) {
+        return ["总榜为全部 " + n + " 个任务得分的简单平均：每个任务等权，各板块的权重与其任务数成正比（" + counts.join("、") + "）。"]
+          .concat(gaps.length ? ["如某模型在个别任务上没有有效分数，该模型的均分按其余任务计算（见" + gaps.join("、") + "标签页的说明）。"] : [])
+          .concat(["保险板块每版说明只运行 1 次、由单一评审评分；其余板块每版说明运行 3 次、由三名评审评分。",
+            "部分模型在不同板块使用的 harness 和推理强度不同（见各板块标签页），因此总榜仅供参考。",
+            "分数为按评分细则加权的百分制得分：每条评分项只判通过或不通过，权重为 1、3 或 5。失败或空的会话不按零分计：会被剔除或重跑。"]);
+      },
+      wCount: function (name, k) { return name + " " + k + " 个"; },
       scoreNote: "分数为按评分细则加权的百分制得分：每条评分项只判通过或不通过，权重为 1、3 或 5。",
       senseAria: "各模型短版与详版说明得分对比",
       senseTip: function (n, s, l) { return n + "：短版 " + s + "，详版 " + l; },
@@ -179,18 +187,30 @@
     });
   });
 
-  /* overall = mean of the vertical summaries (short, long, average) */
+  /* overall = mean over every scored task, so each task counts equally and a vertical weighs in
+     proportion to its number of tasks. As within a vertical, a task without a valid score for a
+     model is left out of that model's mean. Average = mean of the short and detailed scores. */
   function overallSummary() {
     var res = {};
     F.models.forEach(function (m) {
-      var s = [], l = [], a = [];
+      var s = [], l = [];
       DOMAINS.forEach(function (d) {
-        var sm = F.scores[d].summary[m.id];
-        if (sm) { s.push(sm[0]); l.push(sm[1]); a.push(sm[2]); }
+        var r = F.scores[d].models[m.id];
+        if (r) { s = s.concat(r.short || []); l = l.concat(r.long || []); }
       });
-      res[m.id] = [mean(s), mean(l), mean(a)];
+      var ms = mean(s), ml = mean(l);
+      res[m.id] = [ms, ml, ms != null && ml != null ? (ms + ml) / 2 : null];
     });
     return res;
+  }
+  /* scored verticals where some model has no valid score on a task (named in the overall notes) */
+  function gapVerticals() {
+    return DOMAINS.filter(function (d) {
+      var sc = F.scores[d];
+      return Object.keys(sc.models).some(function (mid) {
+        return (sc.models[mid].short || []).concat(sc.models[mid].long || []).some(function (v) { return v == null; });
+      });
+    });
   }
   function summaryFor(tab) { return tab === "overall" ? overallSummary() : F.scores[tab].summary; }
 
@@ -513,7 +533,7 @@
   }
   function heatOverall(order) {
     var idx = BRIEF_IDX[lb.brief];
-    var head = "<tr><th>" + S.model + "</th>" + DOMAINS.map(function (d) { return "<th>" + esc(V[d].short) + "</th>"; }).join("") + "<th>" + S.mean + "</th></tr>";
+    var head = "<tr><th>" + S.model + "</th>" + DOMAINS.map(function (d) { return "<th>" + esc(V[d].short) + "</th>"; }).join("") + "<th>" + S.allTasks + "</th></tr>";
     var ov = overallSummary();
     var body = order.map(function (mid) {
       return "<tr><th>" + esc(M[mid].name) + "</th>" + DOMAINS.map(function (d) {
@@ -544,7 +564,8 @@
     var title = isOverall ? esc(S.overallTitle(DOMAINS.length)) : esc(F.scores[lb.tab].label);
     var meta = isOverall ? S.overallMeta(nTasks, esc(F.meta.updated))
       : S.domainMeta(F.scores[lb.tab].tasks.length, esc(F.scores[lb.tab].runs), esc(F.scores[lb.tab].judges));
-    var notes = isOverall ? S.overallNotes(DOMAINS.length) : F.scores[lb.tab].notes.concat([S.scoreNote]);
+    var notes = isOverall ? S.overallNotes(nTasks, DOMAINS.map(function (d) { return S.wCount(V[d].short, F.scores[d].tasks.length); }), gapVerticals().map(function (d) { return V[d].short; }))
+      : F.scores[lb.tab].notes.concat([S.scoreNote]);
     var heatHTML = isOverall ? heatOverall(order) : heatDomain(lb.tab, order);
     panel.innerHTML = '<div class="lb-head"><div><p class="lb-title">' + title + '</p></div><p class="lb-meta">' + meta + "</p></div>" +
       lbTable(summary, isOverall ? null : lb.tab) +
@@ -616,7 +637,9 @@
       var sm = F.scores[d].summary;
       return { d: d, v: mean(Object.keys(sm).map(function (k) { return sm[k][1] - sm[k][0]; })) };
     });
-    var gapAll = mean(gaps.map(function (g) { return g.v; }));
+    /* headline gain from the Overall board (every task counts equally), so it matches the Overall leaderboard */
+    var ov = overallSummary();
+    var gapAll = mean(Object.keys(ov).map(function (k) { return ov[k][0] != null && ov[k][1] != null ? ov[k][1] - ov[k][0] : null; }));
     var spreads = DOMAINS.map(function (d) {
       var a = vals(F.scores[d].summary).map(function (s) { return s[0]; });
       return { d: d, v: Math.max.apply(null, a) - Math.min.apply(null, a) };
