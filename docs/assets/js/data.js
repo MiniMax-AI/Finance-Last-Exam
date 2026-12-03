@@ -43,7 +43,7 @@ window.FLE = {
     { id: "carbon",   name: "Gemini 4 Carbon",     lab: "Google",      color: "#86A5EE" },
     { id: "m4",       name: "MiniMax M4",          lab: "MiniMax",     color: "#D9465B", note: "preview checkpoint" },
     { id: "kimi",     name: "Kimi K3.1 Pro",       lab: "Moonshot AI", color: "#6E5BD8" },
-    { id: "deepseek", name: "DeepSeek V4.1 Flash", lab: "DeepSeek",    color: "#4B5BC4", note: "self-hosted" }
+    { id: "deepseek", name: "DeepSeek V4.1 Flash", lab: "DeepSeek",    color: "#4B5BC4" }
   ],
 
   workTypes: ["Build", "Update", "Analyze", "Decide", "Review", "Communicate"],

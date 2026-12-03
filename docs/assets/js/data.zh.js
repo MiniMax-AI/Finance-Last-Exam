@@ -23,8 +23,7 @@ window.FLE_ZH = {
   },
 
   models: {
-    m4: { note: "预览版" },
-    deepseek: { note: "自部署" }
+    m4: { note: "预览版" }
   },
 
   terms: {
