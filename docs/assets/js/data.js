@@ -9,8 +9,8 @@
  *    the leaderboard shows the scored verticals in VERTICALS order.
  *  - Task text is desensitised: company names, identifying numbers and exact prompt
  *    wording are abstracted. Keep it that way when editing.
- * Sources: FLE question sheet, per-judge gated score sheets (PE & IB, Funds & AM, Consulting & CDD, Insurance,
- * 2026-12-03), rubric design guide v3.10, interview notes, Funds & AM and Insurance expert quotes, technical-report outline v3.
+ * Sources: FLE question sheet, per-judge gated score sheets (PE & Fundamental Research & IB, AM & Risk, Consulting & CDD, Insurance,
+ * 2026-12-03), rubric design guide v3.10, interview notes, AM & Risk and Insurance expert quotes, technical-report outline v3.
  */
 window.FLE = {
   meta: {
@@ -23,11 +23,11 @@ window.FLE = {
   },
 
   verticals: [
-    { id: "pe",  name: "PE & Fundamental Research", short: "PE", color: "#0E8A59", scored: true,
+    { id: "pe",  name: "PE & Fundamental Research", short: "PE & Fundamental Research", color: "#0E8A59", scored: true,
       blurb: "Buy-side underwriting: LBO and three-statement models, take-private decisions, IC materials and thematic research." },
     { id: "ib",  name: "Investment Banking", short: "IBD", color: "#0A84C6", scored: true,
       blurb: "Sell-side execution and coverage: IPO case work, client profiling and take-private structuring." },
-    { id: "hf",  name: "Funds & Asset Management", short: "Funds & AM", color: "#B86E00", scored: true,
+    { id: "hf",  name: "Asset Management & Risk", short: "AM & Risk", color: "#B86E00", scored: true,
       blurb: "Portfolio decisions under constraints: event shocks, cycles, earnings, liquidity and performance attribution." },
     { id: "cdd", name: "Strategy Consulting & Commercial Due Diligence", short: "Consulting & CDD", color: "#7C4DDB", scored: true,
       blurb: "The consultant's real workstreams: market sizing, customer research, commercial analytics, benchmarking, ODD and proposals." },
@@ -237,7 +237,7 @@ window.FLE = {
       rubric: { items: 37, points: 134 }
     },
 
-    /* ---------------- Funds & Asset Management ---------------- */
+    /* ---------------- Asset Management & Risk ---------------- */
     {
       id: "policy-shock", v: "hf", title: "Biosecure Policy Shock Position Review", family: "Event-driven position review",
       types: ["Decide", "Review"], markets: ["Mainland China", "United States"],
@@ -378,7 +378,7 @@ window.FLE = {
      mean over valid runs. Arrays follow the order of "tasks". null = not available. */
   scores: {
     pe: {
-      label: "PE",
+      label: "PE & Fundamental Research",
       tasks: ["three-statement-dcf", "model-update", "lbo-model", "company-profile", "take-private", "ic-deck", "sector-research"],
       runs: "3 runs per brief", judges: "three judges, per-judge gates",
       models: {
@@ -450,7 +450,7 @@ window.FLE = {
       ]
     },
     hf: {
-      label: "Funds & AM",
+      label: "AM & Risk",
       tasks: ["memory-cycle", "pre-earnings", "redemption-plan", "redemption-shock", "fund-attribution", "policy-shock"],
       runs: "3 runs per brief", judges: "three judges, per-judge gates",
       models: {
