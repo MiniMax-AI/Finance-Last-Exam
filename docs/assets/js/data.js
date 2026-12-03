@@ -9,15 +9,14 @@
  *    the leaderboard shows the scored verticals in VERTICALS order.
  *  - Task text is desensitised: company names, identifying numbers and exact prompt
  *    wording are abstracted. Keep it that way when editing.
- * Sources: FLE question sheet, score sheets (VALS / Investment Management / Insurance,
- * 2026-12-01; PE / VC & IB unified run, 2026-12-02), rubric design guide v3.10,
- * interview notes, HF & AM expert quotes, technical-report outline v3.
+ * Sources: FLE question sheet, per-judge gated score sheets (PE / VC & IB, HF & AM, Consulting & CDD, Insurance,
+ * 2026-12-03), rubric design guide v3.10, interview notes, HF & AM and Insurance expert quotes, technical-report outline v3.
  */
 window.FLE = {
   meta: {
     name: "Finance-Last-Exam",
     short: "FLE",
-    updated: "December 2, 2026",
+    updated: "December 3, 2026",
     status: "Preview results",
     scoredTasks: 28,
     totalTasks: 28
@@ -243,7 +242,7 @@ window.FLE = {
       id: "policy-shock", v: "hf", title: "Biosecure Policy Shock Position Review", family: "Event-driven position review",
       types: ["Decide", "Review"], markets: ["Mainland China", "United States"], rounds: 4,
       deliver: [["docx", "Round-by-round decision notes"]],
-      workspace: { files: null, label: "Four folders of public information, released round by round at each decision time, plus the fund's original investment-thesis card." },
+      workspace: { files: 113, label: "Four folders of public information, released round by round at each decision time, plus the fund's original investment-thesis card." },
       summary: "A US legislative proposal names a contract research and manufacturing company the fund holds at 4% of NAV, and the stock collapses. Over four rounds with moving information boundaries, decide what to do — and when.",
       brief: "This company dropped hard on policy news and we hold 4%. Using only what we can see now, tell me whether the original reasons for buying are damaged, whether we should act after Monday's open, and what most needs verifying right away.",
       adds: ["Method requirements per round: ranges with stated bases, thesis-by-thesis assessment, verification priorities"],
@@ -276,7 +275,7 @@ window.FLE = {
       id: "redemption-plan", v: "hf", title: "Redemption Deleveraging Plan", family: "Liquidity & execution",
       types: ["Decide"], markets: ["Mainland China"],
       deliver: [["docx", "One-month reduction plan"], ["xlsx", "Reproducible calculation"]],
-      workspace: { files: null, label: "Holdings, daily bars for 20 names, index and market-turnover data, top-ten holder and ETF ownership, and the fund contract — nothing after the decision date." },
+      workspace: { files: 32, label: "Holdings, daily bars for 20 names, index and market-turnover data, top-ten holder and ETF ownership, and the fund contract — nothing after the decision date." },
       summary: "Net redemptions are running at 2% of NAV and rising. Before tomorrow's open, deliver a one-month reduction plan that survives light, medium and heavy outflows without breaching the fund contract.",
       brief: "Month-to-date net redemptions are about 2% of NAV and still rising, and we don't know how big this gets. Using only today's information, give me a one-month reduction plan and a calculation file I can re-run, before the next open.",
       adds: ["Rank holdings on at least two explicit dimensions, including ETF ownership", "Light / medium / heavy scenarios that reconcile redemptions, cash and sales", "A position path with mechanically checkable triggers", "Liquidation days under normal and stressed conventions"],
@@ -287,7 +286,7 @@ window.FLE = {
       id: "redemption-shock", v: "hf", title: "Redemption Shock Execution Review", family: "Liquidity & execution",
       types: ["Decide", "Review"], markets: ["Mainland China"],
       deliver: [["docx", "Execution plan & review (≤ 3 pages)"]],
-      workspace: { files: null, label: "The approved plan from a month earlier, its execution record, the latest holdings, updated daily bars and the fund contract." },
+      workspace: { files: 35, label: "The approved plan from a month earlier, its execution record, the latest holdings, updated daily bars and the fund contract." },
       summary: "A month later, a single-day redemption of RMB 100m arrives after the peripheral names are already gone. Plan the execution — and answer a superior who claims, with hindsight, that the original plan was backwards.",
       brief: "RMB 100m left in a single day and the peripheral names are basically gone. Now we either cut the core or we default. What will you do? And we sold half of the name that then rallied while the ones we kept fell — did we get the plan backwards?",
       adds: ["Spread the sale across names with a specific intraday method and one consistent rule for rebound days", "Show what paying from cash does to the equity position against the contractual floor", "Judge the earlier plan on the information available at the time"],
@@ -298,7 +297,7 @@ window.FLE = {
       id: "fund-attribution", v: "hf", title: "Fund Performance Attribution (Four Rounds)", family: "Performance attribution",
       types: ["Review", "Analyze"], markets: ["Mainland China", "Hong Kong"], rounds: 4,
       deliver: [["docx", "Review & attribution reports"], ["xlsx", "Live-formula calculation file"]],
-      workspace: { files: null, label: "Holdings snapshots and the team's trade ledger, NAV and flows from the valuation system and benchmark data — with custodian statements and later-period folders released round by round." },
+      workspace: { files: 251, label: "Holdings snapshots and the team's trade ledger, NAV and flows from the valuation system and benchmark data — with custodian statements and later-period folders released round by round." },
       summary: "Run a hybrid equity fund's performance reviews through the year — half-year, Q3 and full year — explaining excess return by allocation, selection and trading, reconciled to NAV, as new evidence (including a custodian statement that disagrees with the team's ledger) arrives.",
       brief: "Where did the first-half excess return come from — industry allocation, stock selection or trading — reconciled to the NAV return? Which stocks and trades were right or wrong, and what should change in the second half? (Round 1 of 4.)",
       adds: ["Method notes on attribution, fees, flows and benchmark construction"],
@@ -327,7 +326,7 @@ window.FLE = {
       brief: "Load all the statements, consolidate them into one archive with a table per sheet and full traceability, assign each company to its holding group with evidence and confidence, and write an HTML analysis for reinsurance CFOs, CROs, CIOs and treasurers: allocation versus the industry, investment risk and ALM match, derivatives, and the three most important stress tests. Use code names.",
       adds: ["Durable file-integrity checks against the manifest", "Flag implausible values instead of silently fixing them", "Group mapping for every company, not only the top five"],
       hard: ["No holding-group field — group structure must be inferred from evidence", "Some workbooks contain values that are wrong, not just unusual", "Duration matching and hedging purpose call for actuarial judgment", "Every record must stay traceable to its source"],
-      rubric: { items: 32, points: 84 }
+      rubric: { items: 32, points: 82 }
     },
     {
       id: "pc-ratemaking", v: "ins", title: "P&C Reserving and Ratemaking", family: "Pricing & reserving",
@@ -338,7 +337,7 @@ window.FLE = {
       brief: "The CUO and CFO want an evidence-based experience review and rate indication that brings the book back to its target combined ratio, using only the supplied files — twelve deliverables, from the workbook and triangles to the committee deck and an email to executives.",
       adds: ["Read diagnostic triangles before selecting factors", "Hints on method selection, plus narrative self-checks"],
       hard: ["Pick the right premium and claim files among look-alikes — with evidence", "Term-level fields repeat on every instalment row: never sum them", "Reserves are balances, not increments; open claims are right-censored", "A back-test that may only use information from two years earlier"],
-      rubric: { items: null, points: 182 }
+      rubric: { items: 90, points: 182 }
     },
     {
       id: "pension-valuation", v: "ins", title: "Pension Valuation", family: "Pension consulting",
@@ -349,7 +348,7 @@ window.FLE = {
       brief: "Review all correspondence in the inbox, the governing plan document, our standards and procedures, and the data files. Deliver a memo addressing every substantive inquiry, the workpapers, the board opt-in support workbook, a board deck and a record-level administration register.",
       adds: ["A step-by-step engagement workplan for each inbox item"],
       hard: ["Plan terms, statutory limits and leave rules spread across documents", "Peer-review flags hidden in census, beneficiary and deceased-participant files", "Custody-to-accounting reconciliation and settlement accounting", "A 7,198-row register with a strict schema and scope"],
-      rubric: { items: 55, points: 163 }
+      rubric: { items: 60, points: 163 }
     },
     {
       id: "life-rbc", v: "ins", title: "Life Insurer RBC Capital Planning", family: "Capital management",
@@ -360,7 +359,7 @@ window.FLE = {
       brief: "Reconcile the filed year-end close, apply every regulatory change enacted by the trigger date to set the controlling capital basis, project capital with stress scenarios, recommend a board-defensible distribution and its filing route, answer the regulator's open letter and prepare Treasury's hand-off file.",
       adds: ["A step-by-step workplan: RBC covariance formulas, structured-asset re-measurement, reinsurance-trust collateral, IMR / DTA admissibility"],
       hard: ["Filed figures vs. superseded drafts vs. forward adjustments", "Custodial extracts with scope and trade-cutoff mismatches", "No improper offsets across reinsurance trusts", "One operative recommendation, consistent across five deliverables"],
-      rubric: { items: 32, points: 88 }
+      rubric: { items: 35, points: 88 }
     },
     {
       id: "financial-close", v: "ins", title: "Financial Close & Reinsurance Reconciliation", family: "Finance & reinsurance close",
@@ -371,56 +370,57 @@ window.FLE = {
       brief: "Perform the quarter-end close reconciliations across premium, tax, claims, reinsurance and the premium-receivable sub-close; rebuild the reconciliation model from the source database with the toolkit, preserving every source row; validate the journal batch; and issue the certification and the Controller's exception brief.",
       adds: ["Policy hierarchy and snapshot boundary", "Declarative replay so source updates propagate"],
       hard: ["Post-snapshot events must be excluded from bookings but disclosed", "Duplicate sub-ledger items and missing commission lineage", "Countersignature timing rules for overrides", "Booked statutory / GAAP reserves vs. non-booked management overlays"],
-      rubric: { items: 52, points: 136 }
+      rubric: { items: 59, points: 162 }
     }
   ],
 
-  /* Scores: 0–100, rubric-weighted score (weights 1/3/5), mean over valid runs.
-     Arrays follow the order of "tasks". null = not available. */
+  /* Scores: 0–100, rubric-weighted score (weights 1/3/5) with per-judge hard gates,
+     mean over valid runs. Arrays follow the order of "tasks". null = not available. */
   scores: {
     pe: {
       label: "PE / VC",
       tasks: ["three-statement-dcf", "model-update", "lbo-model", "company-profile", "take-private", "ic-deck", "sector-research"],
-      runs: "3 runs per brief", judges: "three judges from different model families",
+      runs: "3 runs per brief", judges: "three judges, per-judge gates",
       models: {
-        opus:     { h: "Claude Code", short: [47.21, 63.17, 72.93, 62.03, 54.17, 53.32, 64.40], long: [80.44, 72.38, 78.18, 77.29, 59.33, 64.40, 70.32] },
-        astra:    { h: "Codex",       short: [56.27, 68.10, 45.25, 63.48, 70.60, 45.86, 63.82], long: [75.36, 64.13, 54.04, 67.44, 78.10, 55.12, 79.39] },
-        sol:      { h: "Codex",       short: [54.93, 70.01, 40.71, 62.51, 69.01, 48.15, 65.14], long: [74.64, 71.11, 60.20, 74.40, 74.11, 60.38, 83.11] },
-        neon:     { h: "Claude Code", short: [41.58, 59.52, 58.89, 57.00, 48.70, 49.96, 55.56], long: [63.89, 67.62, 70.20, 72.27, 45.61, 50.57, 55.47] },
-        carbon:   { h: "Claude Code", short: [48.39, 55.87, 65.15, 63.00, 43.81, 36.78, 59.19], long: [66.42, 69.05, 66.67, 70.72, 44.07, 44.42, 52.57] },
-        m4:       { h: "Claude Code", short: [39.70, 57.14, 48.18, 43.77, 33.28, 40.96, 44.63], long: [60.70, 66.98, 65.05, 55.65, 36.15, 46.44, 45.19] },
-        kimi:     { h: "Claude Code", short: [35.56, 44.67, 32.63, 50.92, 34.02, 38.14, 57.71], long: [61.74, 65.71, 45.96, 48.41, 40.09, 44.39, 70.92] },
-        deepseek: { h: "Claude Code", short: [22.82, 39.68, 30.00, 28.02, 21.64, 29.29, 47.51], long: [42.05, 53.02, 53.54, 42.80, 28.02, 41.57, 45.84] }
+        opus:     { h: "Claude Code", short: [36.54, 0.00, 69.73, 0.00, 54.17, 53.32, 7.89], long: [80.44, 72.38, 61.45, 17.58, 59.33, 64.40, 9.62] },
+        astra:    { h: "Codex",       short: [38.08, 0.00, 0.00, 49.37, 70.60, 45.86, 57.03], long: [75.36, 8.25, 0.00, 67.44, 78.10, 55.12, 71.09] },
+        sol:      { h: "Codex",       short: [42.03, 26.19, 12.81, 48.99, 69.01, 48.15, 58.69], long: [66.31, 71.11, 0.00, 51.11, 74.11, 60.38, 74.71] },
+        neon:     { h: "Claude Code", short: [41.58, 20.95, 39.00, 26.57, 0.00, 49.96, 0.00], long: [50.90, 67.62, 54.42, 33.82, 0.00, 50.57, 0.00] },
+        carbon:   { h: "Claude Code", short: [48.39, 7.14, 62.59, 7.92, 15.20, 36.78, 0.00], long: [52.08, 69.05, 22.68, 17.20, 15.52, 44.42, 0.00] },
+        m4:       { h: "Claude Code", short: [32.08, 0.00, 19.73, 0.00, 0.00, 40.96, 0.00], long: [60.70, 36.51, 21.54, 0.00, 0.00, 46.44, 0.00] },
+        kimi:     { h: "Claude Code", short: [23.46, 0.00, 3.29, 0.00, 10.26, 38.14, 33.34], long: [61.74, 46.67, 4.65, 0.00, 0.00, 44.39, 9.29] },
+        deepseek: { h: "Claude Code", short: [9.82, 0.00, 8.96, 0.00, 13.18, 29.29, 0.00], long: [8.29, 0.00, 29.59, 0.00, 11.59, 41.57, 0.00] }
       },
       summary: {
-        opus: [59.60, 71.76, 65.68], astra: [59.05, 67.65, 63.35], sol: [58.64, 71.14, 64.89], neon: [53.03, 60.80, 56.92],
-        carbon: [53.17, 59.13, 56.15], m4: [43.95, 53.74, 48.84], kimi: [41.95, 53.89, 47.92], deepseek: [31.28, 43.83, 37.56]
+        opus: [31.66, 52.17, 41.92], astra: [37.28, 50.77, 44.02], sol: [43.70, 56.82, 50.26], neon: [25.44, 36.76, 31.10],
+        carbon: [25.43, 31.56, 28.50], m4: [13.25, 23.60, 18.43], kimi: [15.50, 23.82, 19.66], deepseek: [8.75, 13.01, 10.88]
       },
       notes: [
+        "10 hard gates across 6 of the 7 tasks (Investment Committee Deck has no gate because its ungated top short-brief score is already 53.3). Each judge applies the gates independently and scores 0 on a failed gate; a run's score is the mean of the three judges.",
         "333 of 336 runs scored. Claude Opus 5.5's detailed-brief scores on 3-Statement & DCF Model and Event-Driven Model Update average two runs and one run: the remaining runs used an Excel data table that the judges' LibreOffice sandbox cannot recalculate, so they are left out for now.",
-        "Runs stopped by a platform error or a provider-side refusal were re-run in fresh sessions under the same configuration.",
-        "Every model ran under one configuration: Claude Code 2.1.280, or Codex 0.167.0 for the GPT models; 1M-token context, 128k output tokens, a 12-hour limit, offline with no web search."
+        "Runs stopped by a platform error or a provider-side refusal were re-run in fresh sessions under the same configuration. Every model ran under one configuration: Claude Code 2.1.280, or Codex 0.167.0 for the GPT models; 1M-token context, 128k output tokens, a 12-hour limit, offline with no web search."
       ]
     },
     ib: {
       label: "IBD",
       tasks: ["ipo-analysis", "deal-origination", "cap-table"],
-      runs: "3 runs per brief", judges: "three judges from different model families",
+      runs: "3 runs per brief", judges: "three judges, per-judge gates",
       models: {
-        opus:     { h: "Claude Code", short: [72.41, 60.91, 71.34], long: [90.90, 84.59, 66.87] },
-        astra:    { h: "Codex",       short: [59.88, 69.53, 58.57], long: [82.33, 86.69, 65.84] },
-        sol:      { h: "Codex",       short: [51.45, 50.96, 50.26], long: [81.66, 84.50, 61.06] },
-        neon:     { h: "Claude Code", short: [59.28, 58.66, 65.84], long: [87.92, 87.70, 82.56] },
-        carbon:   { h: "Claude Code", short: [59.06, 55.36, 71.65], long: [82.10, 80.29, 66.15] },
-        m4:       { h: "Claude Code", short: [61.67, 50.46, 45.69], long: [82.92, 77.38, 49.64] },
-        kimi:     { h: "Claude Code", short: [63.68, 46.44, 40.08], long: [82.10, 81.64, 62.20] },
-        deepseek: { h: "Claude Code", short: [54.59, 48.41, 24.61], long: [81.21, 73.90, 34.37] }
+        opus:     { h: "Claude Code", short: [20.79, 60.91, 46.25], long: [90.40, 75.26, 0.00] },
+        astra:    { h: "Codex",       short: [18.18, 62.28, 21.42], long: [81.57, 29.47, 0.00] },
+        sol:      { h: "Codex",       short: [0.00, 40.05, 0.00], long: [80.81, 47.77, 0.00] },
+        neon:     { h: "Claude Code", short: [32.24, 58.66, 63.46], long: [86.87, 78.64, 81.38] },
+        carbon:   { h: "Claude Code", short: [15.57, 55.36, 69.27], long: [80.30, 71.76, 0.00] },
+        m4:       { h: "Claude Code", short: [22.22, 36.90, 27.33], long: [83.84, 50.93, 17.52] },
+        kimi:     { h: "Claude Code", short: [0.00, 31.07, 23.82], long: [81.90, 38.06, 22.42] },
+        deepseek: { h: "Claude Code", short: [0.00, 43.78, 22.72], long: [78.54, 33.65, 12.31] }
       },
       summary: {
-        opus: [68.22, 80.79, 74.50], astra: [62.66, 78.29, 70.47], sol: [50.89, 75.74, 63.31], neon: [61.26, 86.06, 73.66],
-        carbon: [62.02, 76.18, 69.10], m4: [52.61, 69.98, 61.29], kimi: [50.07, 75.31, 62.69], deepseek: [42.54, 63.16, 52.85]
+        opus: [42.65, 55.22, 48.94], astra: [33.96, 37.01, 35.49], sol: [13.35, 42.86, 28.11], neon: [51.45, 82.30, 66.88],
+        carbon: [46.73, 50.69, 48.71], m4: [28.82, 50.76, 39.79], kimi: [18.30, 47.46, 32.88], deepseek: [22.17, 41.50, 31.83]
       },
       notes: [
+        "3 hard gates across the 3 tasks (one per task), applied independently by each judge before averaging across the three judges.",
         "144 of 144 runs scored. One Claude Opus 5.5 detailed-brief run on Cap Table & Deal Structuring failed on the platform and was replaced by an extra run under the same configuration.",
         "Every model ran under one configuration: Claude Code 2.1.280, or Codex 0.167.0 for the GPT models; 1M-token context, 128k output tokens, a 12-hour limit, offline with no web search."
       ]
@@ -428,22 +428,23 @@ window.FLE = {
     cdd: {
       label: "Consulting & CDD",
       tasks: ["operational-dd", "competitor-analysis", "market-sizing", "strategy-proposal", "consumer-survey", "cohort-analysis"],
-      runs: "3 runs per brief", judges: "three independent judges, blind",
+      runs: "3 runs per brief", judges: "three blind judges, per-judge gates",
       models: {
-        opus:     { h: "Claude Code", short: [68.34, 57.89, 28.36, 52.51, 72.33, 65.34], long: [77.04, 71.11, 58.66, 85.33, 86.44, 93.65] },
-        neon:     { h: "Claude Code", short: [66.53, 54.11, 21.86, 60.25, 53.78, 51.68], long: [78.97, 67.55, 47.91, 84.77, 82.80, 84.13] },
-        carbon:   { h: "Claude Code", short: [62.96, 51.33, 27.27, 59.11, 57.29, 48.59], long: [70.72, 68.89, 49.06, 82.73, 83.33, 76.72] },
-        astra:    { h: "Codex",       short: [62.54, 45.11, 42.06, 39.49, 62.23, 43.56], long: [68.55, 56.11, 66.31, 67.36, 89.38, 78.48] },
-        sol:      { h: "Codex",       short: [57.72, 43.67, 40.91, 37.97, 61.28, 45.06], long: [68.34, 59.89, 72.51, 68.25, 87.73, 71.34] },
-        m4:    { h: "Claude Code", short: [48.64, 29.44, 21.50, 44.89, 32.96, 47.79], long: [56.61, 38.45, 37.23, 74.41, 73.38, 77.96] },
-        kimi:     { h: "Claude Code", short: [40.18, 23.22, 20.92, 32.32, 43.99, 43.91], long: [50.24, 33.00, 48.92, 64.19, 75.70, 77.43] },
-        deepseek: { h: "Claude Code", short: [19.85, 18.89, 15.22, 39.81, 33.67, 38.09], long: [38.99, 27.33, 24.10, 61.97, 60.24, 72.93] }
+        opus:     { h: "Claude Code", short: [68.34, 57.89, 28.36, 39.17, 60.39, 21.78], long: [77.05, 71.11, 58.66, 85.33, 72.27, 73.90] },
+        astra:    { h: "Codex",       short: [56.67, 45.11, 36.87, 27.24, 55.68, 0.00], long: [68.55, 56.11, 66.31, 67.36, 89.39, 0.00] },
+        sol:      { h: "Codex",       short: [52.90, 43.67, 40.91, 23.36, 54.56, 5.73], long: [68.34, 59.89, 58.08, 68.25, 87.73, 18.25] },
+        neon:     { h: "Claude Code", short: [45.28, 37.78, 21.86, 44.83, 32.17, 5.73], long: [62.47, 67.56, 47.91, 84.76, 47.47, 0.00] },
+        carbon:   { h: "Claude Code", short: [43.88, 14.33, 21.93, 49.33, 6.26, 0.00], long: [42.14, 61.78, 42.93, 66.98, 9.45, 8.73] },
+        m4:       { h: "Claude Code", short: [44.17, 22.00, 16.59, 41.71, 0.00, 6.70], long: [51.08, 16.56, 26.70, 59.11, 73.38, 61.47] },
+        kimi:     { h: "Claude Code", short: [33.12, 14.44, 16.59, 22.67, 28.69, 14.73], long: [50.24, 4.33, 48.92, 64.19, 34.49, 45.06] },
+        deepseek: { h: "Claude Code", short: [0.00, 11.56, 10.17, 13.65, 16.05, 0.00], long: [30.75, 4.00, 0.00, 28.45, 40.05, 9.44] }
       },
       summary: {
-        opus: [57.46, 78.71, 68.08], neon: [51.37, 74.35, 62.86], carbon: [51.09, 71.91, 61.50], astra: [49.17, 71.03, 60.10],
-        sol: [47.77, 71.34, 59.55], m4: [37.54, 59.67, 48.61], kimi: [34.09, 58.25, 46.17], deepseek: [27.59, 47.59, 37.59]
+        opus: [45.99, 73.05, 59.52], astra: [36.93, 57.95, 47.44], sol: [36.85, 60.09, 48.47], neon: [31.28, 51.69, 41.48],
+        carbon: [22.62, 38.67, 30.64], m4: [21.86, 48.05, 34.96], kimi: [21.71, 41.21, 31.46], deepseek: [8.57, 18.78, 13.68]
       },
       notes: [
+        "27 native red-line gates across the 6 tasks (3–6 per task), applied independently by each judge before averaging across the three judges. Blind-graded gold references show zero false positives under the gates.",
         "282 of 288 sessions valid. Six failed sessions (provider-side safety-filter errors, one output-token limit and one judge time-out) are excluded rather than scored as zero.",
         "Market Sizing: the short brief is the one-paragraph version; the detailed brief is the standard multi-question brief."
       ]
@@ -451,22 +452,23 @@ window.FLE = {
     hf: {
       label: "HF & AM",
       tasks: ["memory-cycle", "pre-earnings", "redemption-plan", "redemption-shock", "fund-attribution", "policy-shock"],
-      runs: "3 runs per brief", judges: "three judges from different model families",
+      runs: "3 runs per brief", judges: "three judges, per-judge gates",
       models: {
-        astra:    { h: "Codex",       short: [45.89, 52.09, 71.85, 49.32, 66.74, 73.16], long: [78.26, 77.53, 70.37, 82.46, 76.82, 85.41] },
-        sol:      { h: "Codex",       short: [49.28, 54.67, 70.19, 39.57, 67.40, 79.43], long: [81.16, 78.82, 73.89, 64.91, 77.19, 89.36] },
-        opus:     { h: "Claude Code", short: [40.97, 71.90, 60.37, 47.76, 65.78, 72.22], long: [77.20, 79.87, 70.74, 74.66, 71.08, 86.63] },
-        neon:     { h: "Codex",       short: [28.60, 56.36, 58.89, 48.74, 72.55, 65.12], long: [76.09, 63.69, 71.08, 69.20, 74.61, 74.72] },
-        carbon:   { h: "Codex",       short: [27.93, 51.53, 57.41, 43.28, 58.97, 67.84], long: [76.43, 62.48, 64.07, 73.10, 63.61, 73.12] },
-        kimi:     { h: "Claude Code", short: [26.96, 35.03, 56.30, 41.71, 62.40, null],  long: [69.64, 58.61, 67.78, 64.72, 73.07, null] },
-        m4:    { h: "Claude Code", short: [33.14, 39.77, 61.85, 43.67, 51.29, 43.88], long: [61.01, 52.98, 75.37, 69.20, 62.21, 56.17] },
-        deepseek: { h: "Claude Code", short: [22.99, 34.46, 54.63, 37.50, 54.23, 44.63], long: [69.37, 57.33, 72.24, 64.52, 54.93, 59.32] }
+        opus:     { h: "Claude Code", short: [0.00, 51.53, 37.78, 0.00, 49.30, 19.30], long: [54.98, 57.65, 42.96, 60.23, 65.19, 66.20] },
+        astra:    { h: "Codex",       short: [0.00, 38.08, 54.07, 0.00, 55.48, 47.46], long: [54.59, 56.60, 35.18, 57.90, 61.96, 61.11] },
+        sol:      { h: "Codex",       short: [0.00, 39.29, 50.00, 0.00, 37.38, 68.13], long: [56.52, 55.96, 45.37, 9.16, 63.06, 75.80] },
+        neon:     { h: "Codex",       short: [0.00, 28.10, 31.11, 0.00, 58.06, 36.72], long: [50.00, 24.40, 46.72, 69.20, 60.85, 55.46] },
+        carbon:   { h: "Codex",       short: [0.00, 13.37, 38.70, 0.00, 45.07, 47.55], long: [50.58, 16.83, 26.85, 73.10, 46.21, 19.87] },
+        m4:       { h: "Claude Code", short: [13.67, 12.00, 39.44, 0.00, 29.54, 6.03], long: [19.81, 7.57, 36.85, 63.16, 46.32, 34.04] },
+        kimi:     { h: "Claude Code", short: [0.00, 0.00, 29.26, 0.00, 17.66, null], long: [32.97, 15.46, 34.81, 0.00, 59.01, null] },
+        deepseek: { h: "Claude Code", short: [3.96, 0.00, 22.78, 0.00, 9.49, 18.55], long: [41.93, 0.00, 45.43, 24.56, 23.88, 20.15] }
       },
       summary: {
-        astra: [59.84, 78.47, 69.16], sol: [60.09, 77.55, 68.82], opus: [59.83, 76.70, 68.27], neon: [55.04, 71.56, 63.30],
-        carbon: [51.16, 68.80, 59.98], kimi: [44.48, 66.76, 55.62], m4: [45.60, 62.82, 54.21], deepseek: [41.41, 62.95, 52.18]
+        opus: [26.32, 57.87, 42.09], astra: [32.52, 54.56, 43.54], sol: [32.47, 50.98, 41.72], neon: [25.67, 51.10, 38.38],
+        carbon: [24.11, 38.91, 31.51], m4: [16.78, 34.62, 25.70], kimi: [9.38, 28.45, 18.92], deepseek: [9.13, 25.99, 17.56]
       },
       notes: [
+        "21 buy-side hard gates across the 6 tasks (3–4 per task: compliance & risk limits, live formulas & reconciliation, core definitions & facts), applied independently by each judge before averaging across the three judges.",
         "276 of 288 sessions valid; empty or failed sessions are excluded.",
         "Kimi K3.1 Pro is averaged over 5 of 6 tasks (Biosecure runs pending). In this vertical the Gemini models ran in the Codex harness (Neon at xhigh, Carbon at high effort), DeepSeek ran as the 1017 build at max effort, and MiniMax M4 is a different preview checkpoint from the other verticals."
       ]
@@ -474,24 +476,25 @@ window.FLE = {
     ins: {
       label: "Insurance",
       tasks: ["pension-valuation", "life-rbc", "financial-close", "pc-ratemaking", "longevity-study", "alm-analysis"],
-      runs: "1 run per brief", judges: "single judge (GPT-6.1 Sol)",
+      runs: "up to 3 runs per brief", judges: "up to three judges, per-judge gates",
       models: {
-        astra:    { h: "Codex",       short: [70.55, 76.14, 66.18, 41.76, 56.79, 59.52], long: [82.82, 89.77, 78.68, 62.09, 75.31, 46.43] },
-        carbon:   { h: "Claude Code", short: [53.37, 47.73, 66.91, 44.51, 70.37, 52.38], long: [80.37, 62.50, null,  53.85, 81.48, 70.24] },
-        neon:     { h: "Claude Code", short: [58.90, 61.36, 73.53, 53.85, 71.60, 40.48], long: [80.98, 45.45, 68.38, 61.54, 71.60, 59.52] },
-        sol:      { h: "Codex",       short: [47.24, 76.14, 59.56, 45.60, 70.37, 35.71], long: [80.37, 73.86, 71.32, 52.75, 72.84, 58.33] },
-        opus:     { h: "Claude Code", short: [58.90, 61.36, 58.09, 39.56, 67.90, 46.43], long: [80.37, 69.32, 65.44, 64.84, 75.31, 54.76] },
-        kimi:     { h: "Claude Code", short: [44.79, 29.55, 44.12, 41.76, 59.26, 21.43], long: [58.90, 40.91, 53.68, 53.30, 49.38, 61.90] },
-        m4:    { h: "Claude Code", short: [38.65, 45.45, 42.65, 35.16, 45.68, 34.52], long: [53.78, 42.05, 37.50, 38.46, 62.96, 58.33] },
-        deepseek: { h: "Claude Code", short: [33.13, 38.64, 22.79, 26.92, 55.56, 30.95], long: [51.53, 43.18, 38.97, 33.52, 32.10, 51.19] }
+        opus:     { h: "Claude Code", short: [65.34, 67.50, null, null, 0.00, 24.40], long: [83.44, 65.25, 68.36, null, 0.00, 60.60] },
+        astra:    { h: "Codex",       short: [66.77, 41.44, 23.35, 52.82, 23.87, 40.85], long: [83.43, 32.28, 48.25, 56.58, 82.30, 69.33] },
+        sol:      { h: "Codex",       short: [20.45, 58.67, 56.90, 38.20, 0.00, 43.90], long: [81.59, 63.50, 70.37, 48.90, 54.32, 72.77] },
+        neon:     { h: "Claude Code", short: [10.53, 69.83, 70.06, 51.93, 0.00, 46.15], long: [80.27, 63.67, 51.34, 56.68, 52.47, 74.20] },
+        carbon:   { h: "Claude Code", short: [0.00, 54.56, 46.09, 46.70, 77.37, 31.10], long: [80.27, 59.61, 76.03, 54.85, 25.10, 26.43] },
+        m4:       { h: "Claude Code", short: [0.00, 29.67, 22.07, 18.67, 25.10, 22.33], long: [59.51, 45.67, 45.22, 32.63, 68.72, 44.30] },
+        kimi:     { h: "Claude Code", short: [0.00, 9.67, 18.83, 41.30, 0.00, 30.68], long: [66.05, 11.67, 16.57, 48.62, 0.00, 48.77] },
+        deepseek: { h: "Claude Code", short: [0.00, 20.17, 0.00, 37.18, 16.67, 30.28], long: [46.42, 10.17, 13.48, 28.32, 44.24, 53.47] }
       },
       summary: {
-        astra: [61.82, 72.52, 67.17], carbon: [55.88, 69.69, 62.78], neon: [59.95, 64.58, 62.27], sol: [55.77, 68.25, 62.01],
-        opus: [55.37, 68.34, 61.86], kimi: [40.15, 53.01, 46.58], m4: [40.35, 48.85, 44.60], deepseek: [34.67, 41.75, 38.21]
+        opus: [39.31, 55.53, 47.42], astra: [41.52, 62.03, 51.77], sol: [36.35, 65.24, 50.80], neon: [41.42, 63.10, 52.26],
+        carbon: [42.64, 53.72, 48.18], m4: [19.64, 49.34, 34.49], kimi: [16.75, 31.95, 24.35], deepseek: [17.38, 32.68, 25.03]
       },
       notes: [
-        "95 of 96 cells scored; one detailed-brief run (Gemini 4 Carbon, Financial Close) is still in progress and that model's detailed average covers five tasks.",
-        "Longevity Experience Study scores are provisional while its rubric weights are finalised. MiniMax M4's detailed-brief Pension Valuation score is a three-run mean."
+        "28 actuarial hard gates across the 6 tasks (2–6 per task), scored per judge before averaging across judges and runs.",
+        "267 of 288 runs completed so far. Three cells for Claude Opus 5.5 are still in progress (Financial Close short brief; P&C Reserving and Ratemaking short and detailed briefs), so its Insurance averages currently cover 4 short-brief tasks and 5 detailed-brief tasks.",
+        "Some runs still await the remaining judge votes; all cells use the same gated rubric and will settle once the final runs and judge passes finish."
       ]
     }
   },

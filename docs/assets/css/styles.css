@@ -930,3 +930,37 @@ html:lang(zh) .voice-tag { letter-spacing: .04em; }
   .voices { grid-template-columns: 1fr; }
   .voice { padding: 24px 22px 20px; }
 }
+
+
+/* ---------- Hard gates & vertical expert panel (Dec 3, 2026) ---------- */
+.rb-roles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.role.role-gate { border-top: 3px solid #D9465B; }
+.role.role-gate .role-k { color: #B42318; }
+.r-gate { background: #FDECEA; color: #B42318; border: 1px solid rgba(180, 35, 24, .22); }
+.hv-checks .gate b { background: #FDECEA; color: #B42318; }
+.hv-checks .gate i { background: #FDECEA; color: #B42318; font-weight: 600; }
+.heat-scale i { background: linear-gradient(90deg, rgb(249,238,236), rgb(252,233,184) 38%, rgb(168,220,196) 60%, rgb(43,174,122) 82%, rgb(14,122,82)); }
+
+/* Expert voices grouped by vertical */
+.panel-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 24px; margin-bottom: 24px; border-bottom: 1px solid var(--line); }
+.panel-top .panel-head { margin-bottom: 14px; }
+.panel-tabs { margin-bottom: -1px; }
+.panel-tabs .tab { padding: 10px 14px 14px; }
+.panel-tabs .tab-count { font-family: var(--mono); font-size: 10.5px; color: var(--muted); padding: 1px 6px; border-radius: 99px; background: var(--paper-2); }
+.panel-tabs .tab[aria-selected="true"] .tab-count { background: color-mix(in srgb, var(--vc, var(--accent)) 14%, #FFFFFF); color: var(--vc, var(--accent)); }
+.vpanel[hidden] { display: none; }
+.voices-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.voices-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.voice { border-top-color: var(--vc, var(--v-hf)); }
+.voice-tag { background: color-mix(in srgb, var(--vc, var(--v-hf)) 11%, #FFFFFF); color: color-mix(in srgb, var(--vc, var(--v-hf)) 82%, #0F172A); }
+.voice-short .voice-pull { font-size: 1.24rem; line-height: 1.48; font-weight: 450; margin-bottom: 0; }
+html:lang(zh) .voice-short .voice-pull { line-height: 1.65; }
+.vpanel .fineprint { margin-top: 16px; }
+
+@media (max-width: 1040px) {
+  .rb-roles { grid-template-columns: 1fr; }
+}
+@media (max-width: 900px) {
+  .voices-2, .voices-3 { grid-template-columns: 1fr; }
+  .panel-top { align-items: flex-start; }
+}

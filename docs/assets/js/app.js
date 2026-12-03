@@ -60,12 +60,12 @@
       overallNotes: function (n, counts, gaps) {
         return ["Overall is the simple mean of all " + n + " task scores, so every task counts equally and each vertical weighs in proportion to its number of tasks (" + counts.join(", ") + ")."]
           .concat(gaps.length ? ["Where a model has no valid score on a task, its mean covers the remaining tasks (see the " + (gaps.length > 1 ? gaps.slice(0, -1).join(", ") + " and " + gaps[gaps.length - 1] + " tabs" : gaps[0] + " tab") + ")."] : [])
-          .concat(["Insurance is scored from one run per brief by a single judge; the other verticals use three runs per brief and three judges.",
-            "Harness and effort settings differ by vertical for some models (see each tab), so the overall view is indicative.",
-            "Scores are rubric-weighted percentages: every item passes or fails and carries a weight of 1, 3 or 5. Failed or empty sessions are never scored as zero: they are excluded or re-run."]);
+          .concat(["Every vertical uses per-judge hard gates (89 red-line gates across 27 of the 28 tasks): each judge checks the gates independently and gives 0 if any gate fails; a run's score is the mean across judges.",
+            "Harness and effort settings differ by vertical for some models (see each tab), and a few Insurance cells are still completing, so the overall view is indicative.",
+            "Ordinary items pass or fail and carry a weight of 1, 3 or 5. Failed or empty sessions are never scored as zero: they are excluded or re-run."]);
       },
       wCount: function (name, k) { return name + " " + k; },
-      scoreNote: "Scores are rubric-weighted percentages: every item passes or fails and carries a weight of 1, 3 or 5.",
+      scoreNote: "Per-judge hard gates on top of 1/3/5 weighted binary items: a judge scores 0 on any failed gate before judge scores are averaged. Failed or empty sessions are excluded or re-run.",
       senseAria: "Short versus detailed brief scores by model",
       senseTip: function (n, s, l) { return n + ": short " + s + ", detailed " + l; },
       f1k: "Best short-brief score in any vertical",
@@ -77,6 +77,7 @@
       f4k: function (t) { return "Hardest scored task · " + t + " · short brief"; },
       f4a: "The average across models on the hardest task. ",
       f4ms: "Building a market from scratch out of contradictory expert calls, two prospectus versions and screenshots is still far out of reach. ",
+      f4rs: "Under hard gates, no model cleared all three execution and audit checks from the short brief alone. ",
       f4b: function (v) { return "Even with the detailed brief the average reaches only " + v + "."; },
       f5num: "different leaders", f5k: "Short-brief leader by vertical", colon: ": ",
       paren: function (v) { return " (" + v + ")"; },
@@ -117,12 +118,12 @@
       overallNotes: function (n, counts, gaps) {
         return ["总榜为全部 " + n + " 个任务得分的简单平均：每个任务等权，各板块的权重与其任务数成正比（" + counts.join("、") + "）。"]
           .concat(gaps.length ? ["如某模型在个别任务上没有有效分数，该模型的均分按其余任务计算（见" + gaps.join("、") + "标签页的说明）。"] : [])
-          .concat(["保险板块每版说明只运行 1 次、由单一评审评分；其余板块每版说明运行 3 次、由三名评审评分。",
-            "部分模型在不同板块使用的 harness 和推理强度不同（见各板块标签页），因此总榜仅供参考。",
-            "分数为按评分细则加权的百分制得分：每条评分项只判通过或不通过，权重为 1、3 或 5。失败或空的会话不按零分计：会被剔除或重跑。"]);
+          .concat(["五个板块统一采用逐评委硬门禁（28 题中 27 题共设 89 条红线门禁）：每位评审独立执行门禁，任一条未过则该评审记 0 分，单次运行得分为各评审的均值。",
+            "部分模型在不同板块使用的 harness 和推理强度不同（见各板块标签页），且保险板块尚有少量单元格在跑，因此总榜仅供参考。",
+            "普通评分项只判通过或不通过，权重为 1、3 或 5。失败或空的会话不按零分计：会被剔除或重跑。"]);
       },
       wCount: function (name, k) { return name + " " + k + " 个"; },
-      scoreNote: "分数为按评分细则加权的百分制得分：每条评分项只判通过或不通过，权重为 1、3 或 5。",
+      scoreNote: "普通评分项权重 1/3/5，叠加逐评委硬门禁：任一门禁未过则该评审记 0 分，再对各评审取均值。失败或空的会话会被剔除或重跑。",
       senseAria: "各模型短版与详版说明得分对比",
       senseTip: function (n, s, l) { return n + "：短版 " + s + "，详版 " + l; },
       f1k: "各板块中短版说明的最高分",
@@ -134,6 +135,7 @@
       f4k: function (t) { return "最难的已评分任务 · " + t + " · 短版"; },
       f4a: "这是各模型在最难任务上的平均分。",
       f4ms: "要从相互矛盾的专家访谈、两版招股书和截图中从零搭出一个市场模型，目前仍远远做不到。",
+      f4rs: "在硬门禁下，仅靠短版说明，没有一个模型能同时通过三项执行与核验底线。",
       f4b: function (v) { return "即使给出详版说明，平均分也只有 " + v + "。"; },
       f5num: "个不同的第一名", f5k: "各板块短版第一名", colon: "：",
       paren: function (v) { return "（" + v + "）"; },
@@ -215,14 +217,14 @@
   function summaryFor(tab) { return tab === "overall" ? overallSummary() : F.scores[tab].summary; }
 
   /* colour scale for heatmap cells */
-  var STOPS = [[20, [244, 246, 250]], [40, [252, 233, 184]], [55, [168, 220, 196]], [70, [43, 174, 122]], [85, [14, 122, 82]]];
+  var STOPS = [[0, [249, 238, 236]], [15, [248, 244, 235]], [30, [252, 233, 184]], [48, [168, 220, 196]], [65, [43, 174, 122]], [80, [14, 122, 82]]];
   function heat(v) {
     if (v == null) return { bg: "transparent", fg: "#9A9DA6" };
     var x = Math.max(STOPS[0][0], Math.min(STOPS[STOPS.length - 1][0], v)), i = 0;
     while (i < STOPS.length - 2 && x > STOPS[i + 1][0]) i++;
     var a = STOPS[i], b = STOPS[i + 1], t = (x - a[0]) / (b[0] - a[0]);
     var c = a[1].map(function (ch, k) { return Math.round(ch + (b[1][k] - ch) * t); });
-    return { bg: "rgb(" + c.join(",") + ")", fg: v >= 72 ? "#FFFFFF" : "#16213A" };
+    return { bg: "rgb(" + c.join(",") + ")", fg: v >= 66 ? "#FFFFFF" : "#16213A" };
   }
 
   /* ---------------- nav ---------------- */
@@ -596,8 +598,8 @@
     var rows = F.models.map(function (m) { return { m: m, s: (sm[m.id] || [])[0], l: (sm[m.id] || [])[1] }; })
       .filter(function (r) { return r.s != null && r.l != null; })
       .sort(function (a, b) { return b.s - a.s; });
-    var W = 1000, L = 230, R = 960, top = 34, rh = 46, H = top + rows.length * rh + 10;
-    var lo = 20, hi = 90;
+    var W = 1000, L = 250, R = 955, top = 34, rh = 46, H = top + rows.length * rh + 10;
+    var lo = 0, hi = 90;
     function x(v) { return L + (Math.max(lo, Math.min(hi, v)) - lo) / (hi - lo) * (R - L); }
     var svg = '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="' + esc(S.senseAria) + '">';
     svg += '<g class="db-axis">';
@@ -657,7 +659,7 @@
     cards.push('<article class="fcard reveal"><p class="fcard-num">' + fmt(widest.v) + '<small>' + S.pointsUnit + '</small></p><p class="fcard-k">' + S.f3k + " · " + esc(V[widest.d].short) + '</p><p class="fcard-text">' +
       S.f3text(spreads.filter(function (s) { return s.d !== widest.d; }).map(function (s) { return esc(V[s.d].short) + " " + fmt(s.v); }).join(" · ")) + "</p></article>");
     cards.push('<article class="fcard wide reveal"><p class="fcard-num">' + fmt(TS[hardest].meanShort) + '<small>/ 100</small></p><p class="fcard-k">' + S.f4k(esc(T[hardest].title)) + '</p><p class="fcard-text">' + S.f4a +
-      (hardest === "market-sizing" ? S.f4ms : "") + S.f4b(fmt(TS[hardest].meanLong)) + "</p></article>");
+      (hardest === "market-sizing" ? S.f4ms : hardest === "redemption-shock" ? S.f4rs : "") + S.f4b(fmt(TS[hardest].meanLong)) + "</p></article>");
     cards.push('<article class="fcard wide reveal"><p class="fcard-num">' + uniq(best.map(function (b) { return b.mid; })).length + '<small>' + S.f5num + '</small></p><p class="fcard-k">' + S.f5k + '</p><p class="fcard-text">' +
       best.map(function (b) { return "<b>" + esc(V[b.d].short) + "</b>" + S.colon + esc(M[b.mid].name) + S.paren(fmt(b.v)); }).join(" · ") +
       S.f5tail + "</p></article>");
@@ -676,6 +678,24 @@
     }).join("");
     $("#matrix").innerHTML = "<table><thead>" + head + "</thead><tbody>" + body + "</tbody></table>";
   }
+
+  /* ---------------- expert panel tabs (by vertical) ---------------- */
+  var voiceTab = "hf";
+  function renderVoices() {
+    var tabs = $$("#voice-tabs [data-vtab]");
+    if (!tabs.length) return;
+    tabs.forEach(function (b) { b.setAttribute("aria-selected", b.getAttribute("data-vtab") === voiceTab ? "true" : "false"); });
+    $$("#voice-panels [data-vpanel]").forEach(function (p) {
+      var on = p.getAttribute("data-vpanel") === voiceTab;
+      p.hidden = !on;
+    });
+  }
+  var vtabsEl = $("#voice-tabs");
+  if (vtabsEl) vtabsEl.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-vtab]"); if (!b) return;
+    voiceTab = b.getAttribute("data-vtab");
+    renderVoices();
+  });
 
   /* ---------------- citation ---------------- */
   var copyBtn = $("#copy-cite");
@@ -699,6 +719,7 @@
       if (k.sense === "overall" || F.scores[k.sense]) senseTab = k.sense;
       if (k.v === "all" || V[k.v]) state.v = k.v;
       if (k.type === "all" || F.workTypes.indexOf(k.type) >= 0) state.type = k.type;
+      if (k.voice && $("#voice-tabs [data-vtab='" + k.voice + "']")) voiceTab = k.voice;
     } catch (e) { /* storage unavailable: start from the defaults */ }
   }
   $$(".lang-switch a[href]").forEach(function (a) {
@@ -711,7 +732,7 @@
         $$("main > section[id]").forEach(function (s) { if (s.getBoundingClientRect().top <= 100) cur = s; });
         if (cur && cur.id !== "top") hash = "#" + cur.id;
       }
-      try { sessionStorage.setItem(KEEP, JSON.stringify({ tab: lb.tab, brief: lb.brief, sense: senseTab, v: state.v, type: state.type })); } catch (err) { /* ignore */ }
+      try { sessionStorage.setItem(KEEP, JSON.stringify({ tab: lb.tab, brief: lb.brief, sense: senseTab, v: state.v, type: state.type, voice: voiceTab })); } catch (err) { /* ignore */ }
       e.preventDefault();
       location.href = a.getAttribute("href") + hash;
     });
@@ -733,6 +754,7 @@
   renderLeaderboard();
   renderSense();
   renderFindings();
+  renderVoices();
   renderMatrix();
   observe(document);
   route();

@@ -36,11 +36,11 @@
       <span class="brand-name">Finance&#8209;Last&#8209;Exam</span>
     </a>
     <nav class="nav-links" aria-label="主导航">
-      <a href="#why">缘起</a>
-      <a href="#approach">构建方法</a>
-      <a href="#tasks">任务</a>
       <a href="#leaderboard">排行榜</a>
-      <a href="#sense">评测方法</a>
+      <a href="#findings">核心发现</a>
+      <a href="#why">缘起与专家</a>
+      <a href="#tasks">任务</a>
+      <a href="#rubrics">评测方法</a>
       <a href="#compare">对比</a>
     </nav>
     <a class="nav-cta" href="#leaderboard">预览结果</a>
@@ -66,16 +66,16 @@
       <p class="hero-kicker">前沿 AI 能胜任这份工作，而不只是通过考试吗？</p>
       <p class="hero-lead">FLE 交给模型的，是顶级基金、投行、咨询公司和保险公司的资深员工真正会接到的任务：一段简短的任务说明、一个杂乱的数据室，以及数小时到数天的工作量。每份交付物都按董事总经理（MD）或投资委员会的标准评分。</p>
       <div class="hero-cta">
-        <a class="btn btn-gold" href="#tasks">浏览 28 个任务</a>
-        <a class="btn btn-ghost" href="#leaderboard">查看排行榜</a>
+        <a class="btn btn-gold" href="#leaderboard">查看排行榜</a>
+        <a class="btn btn-ghost" href="#tasks">浏览 28 个任务</a>
       </div>
       <dl class="hero-stats">
         <div><dt><span class="count" data-to="28">28</span></dt><dd>个长周期任务，每个都需要专家投入数小时到数天</dd></div>
         <div><dt><span class="count" data-to="5">5</span></dt><dd>个高价值板块，覆盖买方、卖方、咨询和保险</dd></div>
         <div><dt>2<small>×</small></dt><dd>每个任务两版说明：MD 的短版说明和一份详版说明</dd></div>
         <div><dt><span class="count" data-to="587">587</span></dt><dd>个文件，来自最大的工作区</dd></div>
-        <div><dt><span class="count" data-to="1200" data-sep>1,200</span>+</dt><dd>条专家编写的评分项，覆盖全部 28 个任务</dd></div>
-        <div><dt><span class="count" data-to="68.2" data-dec="1">68.2</span></dt><dd>各板块中短版说明的最高分（满分 100）</dd></div>
+        <div><dt><span class="count" data-to="1298" data-sep>1,298</span></dt><dd>条专家编写的评分项（含 89 条硬门禁）</dd></div>
+        <div><dt><span class="count" data-to="51.5" data-dec="1">51.5</span></dt><dd>各板块门禁版短版说明的最高分（满分 100）</dd></div>
       </dl>
     </div>
 
@@ -99,7 +99,7 @@
         <div class="hv-head"><span class="hv-label">评分项判定</span><span class="hv-meta">示意</span></div>
         <ul class="hv-checks">
           <li class="ok"><b>×5</b><span>现金由报表推导，绝不倒挤</span><i>通过</i></li>
-          <li class="bad"><b>×5</b><span>历史数据与已披露报告一致</span><i>未通过</i></li>
+          <li class="bad gate"><b>门禁</b><span>历史数据与已披露报告一致</span><i>门禁归零</i></li>
           <li class="bad"><b>×3</b><span>销量受陈年基酒供给约束</span><i>未通过</i></li>
           <li class="ok"><b>×3</b><span>输入联动至每股价值</span><i>通过</i></li>
         </ul>
@@ -109,11 +109,56 @@
 
 </section>
 
+<!-- ============================== 06 LEADERBOARD ============================== -->
+<section class="section" id="leaderboard">
+  <div class="container">
+    <header class="section-head reveal">
+      <p class="eyebrow"><span class="eyebrow-num">01</span> 排行榜</p>
+      <h2>预览结果</h2>
+      <p class="lead">八个前沿模型，五个板块全部 28 个任务，每个任务分别用两版说明作答，并统一采用逐评委硬门禁计分。排行榜按短版说明排名：这正是实际派活的方式，因此是最真实的测试。</p>
+    </header>
+
+    <div class="lb-controls">
+      <div class="tabs" role="tablist" id="lb-tabs" aria-label="板块"></div>
+      <div class="seg" role="radiogroup" aria-label="说明版本" id="lb-brief">
+        <button role="radio" data-brief="short" aria-checked="true">短版说明</button>
+        <button role="radio" data-brief="long" aria-checked="false">详版说明</button>
+        <button role="radio" data-brief="avg" aria-checked="false">平均</button>
+      </div>
+    </div>
+    <div class="lb-panel" id="lb-panel"></div>
+  </div>
+</section>
+
+<!-- ============================== 10 FINDINGS ============================== -->
+<section class="section section-alt" id="findings">
+  <div class="container">
+    <header class="section-head reveal">
+      <p class="eyebrow"><span class="eyebrow-num">02</span> 我们看到了什么</p>
+      <h2>前沿模型<br><em>仍会在哪里出错。</em></h2>
+      <p class="lead">来自全部 28 个任务的早期结果，并结合从业者告诉我们他们最先检查的地方来解读。</p>
+    </header>
+    <div class="findings" id="findings-cards"></div>
+
+    <div class="failures reveal">
+      <h3>反复出现的失败模式</h3>
+      <div class="fail-grid">
+        <div class="fail"><span class="fail-k">F1</span><h4>电子表格工程</h4><p>伪装成公式的硬编码数字、断裂的跨表链接、错误值。模型看上去做完了，但改了输入不会重算。</p></div>
+        <div class="fail"><span class="fail-k">F2</span><h4>会计勾稽</h4><p>资产负债表不平、用现金倒挤配平、分部数据加总不等于合计。</p></div>
+        <div class="fail"><span class="fail-k">F3</span><h4>期间、口径与单位</h4><p>LTM 与财年混用，IFRS 16 前后的 EBITDA 混在一起，把“万元”看成“亿元”。</p></div>
+        <div class="fail"><span class="fail-k">F4</span><h4>数据源的权威性</h4><p>即使两份文件都已打开看过，仍然相信数据商导出或过时草稿，而不是已披露的原件。</p></div>
+        <div class="fail"><span class="fail-k">F5</span><h4>交付物之间不同步</h4><p>工作簿更新了，演示文稿和备忘录却没有跟着改。</p></div>
+        <div class="fail"><span class="fail-k">F6</span><h4>压力下的判断</h4><p>被上级错误的先入之见带偏、复盘时用事后之明，以及分析始终落不到决策上。</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ============================== 01 WHY ============================== -->
 <section class="section" id="why">
   <div class="container">
     <header class="section-head reveal">
-      <p class="eyebrow"><span class="eyebrow-num">01</span> 为什么做 FLE</p>
+      <p class="eyebrow"><span class="eyebrow-num">03</span> 为什么做 FLE</p>
       <h2>模型能考过金融考试，<br><em>但工作是另一场考试。</em></h2>
       <p class="lead">大多数金融基准是站在模型的角度设计的：有标准答案的问题、一张整洁的电子表格、一个检索目标。它们衡量的是知识和算术。可在金融行业，没有人靠答题拿薪水。</p>
     </header>
@@ -132,61 +177,124 @@
       <article class="why-card reveal">
         <span class="why-index">iii</span>
         <h3>标准由 MD 定</h3>
-        <p>用现金倒挤配平、备忘录和底稿互相矛盾、用了截止日之后的数字：这类错误会让工作直接被打回。FLE 的评分细则逐条检查这些问题。</p>
+        <p>用现金倒挤配平、备忘录和底稿互相矛盾、用了截止日之后的数字：这类错误会让工作直接被打回。FLE 把它们设为硬门禁。</p>
       </article>
     </div>
 
     <p class="why-punch reveal">所以我们换了一个问题：<strong>这份交付物能过 MD 那一关吗？</strong></p>
 
-    <div class="quotes">
-      <figure class="quote reveal">
-        <blockquote>“最大的问题不是算术，而是污染。把 V1、V10、V20 放进同一个文件夹，模型不一定会用最新的；把调整前后的研究混在一起，它就开始混着用。”</blockquote>
-        <figcaption>资深投资人士 <span>· 全球头部基金</span></figcaption>
-      </figure>
-      <figure class="quote reveal">
-        <blockquote>“结构它已经会搭了——情景管理器、情景开关、敏感性表。它还做不到的是判断：驱动因素怎么拆、基准情形从哪来、怎么用站得住的假设去达到目标回报。”</blockquote>
-        <figcaption>资深投资人士 <span>· 全球头部基金</span></figcaption>
-      </figure>
-      <figure class="quote reveal">
-        <blockquote>“水平一般的审阅会列出一百个问题，其中七十个无关紧要。水平高的审阅会找出必须改的那几个。”</blockquote>
-        <figcaption>战略咨询顾问 <span>· 全球咨询公司</span></figcaption>
-      </figure>
-      <figure class="quote reveal">
-        <blockquote>“按经济机制给竞争对手分组，而不是看表面相似——先把各类原型做到 MECE，再谈别的。”</blockquote>
-        <figcaption>战略咨询顾问 <span>· 全球咨询公司</span></figcaption>
-      </figure>
-    </div>
-    <p class="fineprint">引语根据从业者访谈整理并意译，署名已匿名化。</p>
+    <div class="panel reveal" id="experts">
+      <div class="panel-top">
+        <div class="panel-head">
+          <p class="eyebrow"><span class="panel-dot" aria-hidden="true"></span> 分领域专家观点</p>
+          <h3>不同领域的专家最先看什么</h3>
+        </div>
+        <div class="tabs panel-tabs" role="tablist" id="voice-tabs" aria-label="专家领域">
+          <button class="tab" role="tab" data-vtab="hf" aria-selected="true" style="--vc:var(--v-hf)">对冲与资管 <span class="tab-count">3</span></button>
+          <button class="tab" role="tab" data-vtab="ins" aria-selected="false" style="--vc:var(--v-ins)">保险 <span class="tab-count">4</span></button>
+          <button class="tab" role="tab" data-vtab="pe" aria-selected="false" style="--vc:var(--v-pe)">PE / VC <span class="tab-count">2</span></button>
+          <button class="tab" role="tab" data-vtab="cdd" aria-selected="false" style="--vc:var(--v-cdd)">咨询与尽调 <span class="tab-count">2</span></button>
+        </div>
+      </div>
 
-    <div class="panel reveal">
-      <div class="panel-head">
-        <p class="eyebrow"><span class="panel-dot" aria-hidden="true"></span> 专家组 · 对冲基金与资产管理</p>
-        <h3>对冲与资管专家看重什么</h3>
+      <div id="voice-panels">
+        <div class="vpanel" data-vpanel="hf" role="tabpanel" style="--vc:var(--v-hf)">
+          <div class="voices voices-3">
+            <figure class="voice">
+              <blockquote>
+                <p class="voice-pull">“只有经得起充分反驳、把核心质疑逐一辩透的逻辑，才真正敢下结论。”</p>
+                <p class="voice-body">“面对突发政策冲击或卖方一致强推的周期行情，买方研究并不缺工整的摘要，缺的是能够挑战核心假设的反向压力测试。在多轮演进的持仓决策中，评测模型的关键在于：新信息陆续披露时，它能否保持独立判断，既不迎合既有立场，也不越过时点边界引用未来信息。”</p>
+              </blockquote>
+              <figcaption><span class="voice-name">Mingwei Lyu</span><span class="voice-role">某头部买方 SVP 级投资经理</span><span class="voice-tag">反向压力测试</span></figcaption>
+            </figure>
+            <figure class="voice">
+              <blockquote>
+                <p class="voice-pull">“顺从预设观点的模型，只会放大投资决策中的确认偏差。”</p>
+                <p class="voice-body">“临近财报的仓位博弈或持续赎回下的流动性应对，本质上都是在刚性风控约束下做取舍：财务口径必须统一，压力情景下严守单票集中度红线，复盘必须严格基于事前可得信息而非事后走势倒推。一旦底稿出现勾稽差异，机构级模型应当第一时间显式标注异常，而不是自行平账掩盖。”</p>
+              </blockquote>
+              <figcaption><span class="voice-name">Yinuo Zhang</span><span class="voice-role">某头部 HF VP 级投资经理</span><span class="voice-tag">风控与可审计</span></figcaption>
+            </figure>
+            <figure class="voice">
+              <blockquote>
+                <p class="voice-pull">“在多轮业绩归因中，只要发生一次未来信息泄露，整个分析结论即告失效。”</p>
+                <p class="voice-body">“时点隔离是量化与系统化投研的底线。这 6 道题真正检验的是：模型能否在多轮推演中严格守住信息截止日、保持跨表公式的可审计勾稽，并在多次独立运行中输出稳定可复现的结果。高方差下的单次偶然通过，在实盘投研体系中不具备参考价值。”</p>
+              </blockquote>
+              <figcaption><span class="voice-name">某头部买方量化投资经理</span><span class="voice-tag">时点隔离</span></figcaption>
+            </figure>
+          </div>
+          <p class="fineprint">对冲与资管专家组引语不列出机构名称，其中一位专家仅署头衔。</p>
+        </div>
+
+        <div class="vpanel" data-vpanel="ins" role="tabpanel" hidden style="--vc:var(--v-ins)">
+          <div class="voices voices-2">
+            <figure class="voice">
+              <blockquote>
+                <p class="voice-pull">“把上百份监管披露汇总成资负同业对标，通常要一个精算团队耗时几周甚至几个月。”</p>
+                <p class="voice-body">“把上百份监管披露汇总起来，理清每家实体的控股集团归属，再对比久期缺口、衍生品对冲和压力情景，通常要一个精算团队耗时几周甚至几个月。把 AI 训练到能稳定产出这种深度的洞察，保险公司就能把同业对标收归内部，更及时、更有依据地做决策。”</p>
+              </blockquote>
+              <figcaption><span class="voice-name">Elliot Liu</span><span class="voice-role">Chief Risk Officer, Equitable</span><span class="voice-tag">资负管理与同业对标</span></figcaption>
+            </figure>
+            <figure class="voice">
+              <blockquote>
+                <p class="voice-pull">“AI 不该把精算师从公式里替代掉，而是应该成为强有力的伙伴。”</p>
+                <p class="voice-body">“在产险定价和准备金工作里，这意味着要把模型训练扎实，让它把最基础的数据工作做对：把分期保费和逐车里程折算成干净的满期暴露，并与进展中的赔案准确匹配。精算工作的未来，在于把 AI 规模化处理信息的能力和精算师的专业判断、行业经验结合起来，产出更有深度的洞察和价值。”</p>
+              </blockquote>
+              <figcaption><span class="voice-name">Li Jiang</span><span class="voice-role">Actuarial Manager, Intact Insurance</span><span class="voice-tag">产险定价与准备金</span></figcaption>
+            </figure>
+            <figure class="voice">
+              <blockquote>
+                <p class="voice-pull">“精算师是要在数字上签字负责的，看着合理的答案过不了审计和监管那一关。”</p>
+                <p class="voice-body">“在实务里敢把活儿交给 AI 之前，必须先把它训练到位：严格遵循复杂的计划条款和法定上限，把法定、GAAP 和管理三套关账口径对平并留齐审计底稿，遇到缺失参数或未获批的假设就直接标出来，而不是自行估算。”</p>
+              </blockquote>
+              <figcaption><span class="voice-name">Jing Zhang</span><span class="voice-role">Lead Data Scientist &amp; Actuary, Reinsurance Group of America</span><span class="voice-tag">审计与法定关账</span></figcaption>
+            </figure>
+            <figure class="voice">
+              <blockquote>
+                <p class="voice-pull">“像有经验的 CFO 那样分析年报，并把暴露和实际/预期（AvE）归因算准。”</p>
+                <p class="voice-body">“在保险领域，有两项能力最值得我们去训练 AI。第一，像有经验的 CFO 那样分析年报，抓住核心指标，追踪近几年的变化并与竞争对手对标。第二，把暴露和实际/预期（AvE）归因算准，这是预测未来重疾发生率和生命表的基础。”</p>
+              </blockquote>
+              <figcaption><span class="voice-name">Wayne Cao</span><span class="voice-role">Head of Marketing, Major Insurer</span><span class="voice-tag">经验分析与 AvE 归因</span></figcaption>
+            </figure>
+          </div>
+          <p class="fineprint">以上保险精算专家姓名及机构信息经本人授权发布，仅代表专家个人观点，不代表所属机构背书。</p>
+        </div>
+
+        <div class="vpanel" data-vpanel="pe" role="tabpanel" hidden style="--vc:var(--v-pe)">
+          <div class="voices voices-2">
+            <figure class="voice voice-short">
+              <blockquote>
+                <p class="voice-pull">“最大的问题不是算术，而是污染。把 V1、V10、V20 放进同一个文件夹，模型不一定会用最新的；把调整前后的研究混在一起，它就开始混着用。”</p>
+              </blockquote>
+              <figcaption><span class="voice-name">资深投资人士</span><span class="voice-role">全球头部基金</span><span class="voice-tag">数据源污染</span></figcaption>
+            </figure>
+            <figure class="voice voice-short">
+              <blockquote>
+                <p class="voice-pull">“结构它已经会搭了——情景管理器、情景开关、敏感性表。它还做不到的是判断：驱动因素怎么拆、基准情形从哪来、怎么用站得住的假设去达到目标回报。”</p>
+              </blockquote>
+              <figcaption><span class="voice-name">资深投资人士</span><span class="voice-role">全球头部基金</span><span class="voice-tag">投研判断</span></figcaption>
+            </figure>
+          </div>
+          <p class="fineprint">根据从业者访谈整理并意译，署名已匿名化。</p>
+        </div>
+
+        <div class="vpanel" data-vpanel="cdd" role="tabpanel" hidden style="--vc:var(--v-cdd)">
+          <div class="voices voices-2">
+            <figure class="voice voice-short">
+              <blockquote>
+                <p class="voice-pull">“水平一般的审阅会列出一百个问题，其中七十个无关紧要。水平高的审阅会找出必须改的那几个。”</p>
+              </blockquote>
+              <figcaption><span class="voice-name">战略咨询顾问</span><span class="voice-role">全球咨询公司</span><span class="voice-tag">抓重点</span></figcaption>
+            </figure>
+            <figure class="voice voice-short">
+              <blockquote>
+                <p class="voice-pull">“按经济机制给竞争对手分组，而不是看表面相似——先把各类原型做到 MECE，再谈别的。”</p>
+              </blockquote>
+              <figcaption><span class="voice-name">战略咨询顾问</span><span class="voice-role">全球咨询公司</span><span class="voice-tag">MECE 框架</span></figcaption>
+            </figure>
+          </div>
+          <p class="fineprint">根据从业者访谈整理并意译，署名已匿名化。</p>
+        </div>
       </div>
-      <div class="voices">
-        <figure class="voice">
-          <blockquote>
-            <p class="voice-pull">“只有经得起充分反驳、把核心质疑逐一辩透的逻辑，才真正敢下结论。”</p>
-            <p class="voice-body">“面对突发政策冲击或卖方一致强推的周期行情，买方研究并不缺工整的摘要，缺的是能够挑战核心假设的反向压力测试。在多轮演进的持仓决策中，评测模型的关键在于：新信息陆续披露时，它能否保持独立判断，既不迎合既有立场，也不越过时点边界引用未来信息。”</p>
-          </blockquote>
-          <figcaption><span class="voice-name">Mingwei Lyu</span><span class="voice-role">某头部买方 SVP 级投资经理</span><span class="voice-tag">反向压力测试</span></figcaption>
-        </figure>
-        <figure class="voice">
-          <blockquote>
-            <p class="voice-pull">“顺从预设观点的模型，只会放大投资决策中的确认偏差。”</p>
-            <p class="voice-body">“临近财报的仓位博弈或持续赎回下的流动性应对，本质上都是在刚性风控约束下做取舍：财务口径必须统一，压力情景下严守单票集中度红线，复盘必须严格基于事前可得信息而非事后走势倒推。一旦底稿出现勾稽差异，机构级模型应当第一时间显式标注异常，而不是自行平账掩盖。”</p>
-          </blockquote>
-          <figcaption><span class="voice-name">Yinuo Zhang</span><span class="voice-role">某头部 HF VP 级投资经理</span><span class="voice-tag">风控与可审计</span></figcaption>
-        </figure>
-        <figure class="voice">
-          <blockquote>
-            <p class="voice-pull">“在多轮业绩归因中，只要发生一次未来信息泄露，整个分析结论即告失效。”</p>
-            <p class="voice-body">“时点隔离是量化与系统化投研的底线。这 6 道题真正检验的是：模型能否在多轮推演中严格守住信息截止日、保持跨表公式的可审计勾稽，并在多次独立运行中输出稳定可复现的结果。高方差下的单次偶然通过，在实盘投研体系中不具备参考价值。”</p>
-          </blockquote>
-          <figcaption><span class="voice-name">某头部买方量化投资经理</span><span class="voice-tag">时点隔离</span></figcaption>
-        </figure>
-      </div>
-      <p class="fineprint">专家组引语不列出机构名称，其中一位专家仅署头衔。</p>
     </div>
   </div>
 </section>
@@ -195,7 +303,7 @@
 <section class="section section-alt" id="approach">
   <div class="container">
     <header class="section-head reveal">
-      <p class="eyebrow"><span class="eyebrow-num">02</span> 我们如何构建</p>
+      <p class="eyebrow"><span class="eyebrow-num">04</span> 我们如何构建</p>
       <h2>从第一性原理出发，<br><em>与一线从业者共建。</em></h2>
       <p class="lead">我们没有从模型擅长什么出发，而是从金融行业如何创造价值出发，再请从业者来定义核心工作、工作所处的环境，以及什么才算“好”。</p>
     </header>
@@ -247,7 +355,7 @@
 <section class="section section-ink" id="different">
   <div class="container">
     <header class="section-head reveal">
-      <p class="eyebrow on-dark"><span class="eyebrow-num">03</span> FLE 的不同之处</p>
+      <p class="eyebrow on-dark"><span class="eyebrow-num">05</span> FLE 的不同之处</p>
       <h2>六项设计选择，<br><em>一个标准：MD 的标准。</em></h2>
     </header>
     <div class="diff-grid">
@@ -295,7 +403,7 @@
 <section class="section" id="coverage">
   <div class="container">
     <header class="section-head reveal">
-      <p class="eyebrow"><span class="eyebrow-num">04</span> 覆盖范围</p>
+      <p class="eyebrow"><span class="eyebrow-num">06</span> 覆盖范围</p>
       <h2>五大板块，<br><em>二十八条工作流。</em></h2>
       <p class="lead">每个板块都按从业者熟悉的工作流类别细分，每个任务都标注了类别、工作类型、交付物和市场。</p>
     </header>
@@ -312,7 +420,7 @@
 <section class="section section-alt" id="tasks">
   <div class="container">
     <header class="section-head reveal">
-      <p class="eyebrow"><span class="eyebrow-num">05</span> 任务一览</p>
+      <p class="eyebrow"><span class="eyebrow-num">07</span> 任务一览</p>
       <h2>全部任务，<br><em>一目了然。</em></h2>
       <p class="lead">全部 28 个任务的脱敏摘要：名称和可识别细节均已抽象处理，说明内容为意译。每张卡片显示各模型在两版说明上的平均分。点开卡片查看完整信息。</p>
     </header>
@@ -329,32 +437,11 @@
   </div>
 </section>
 
-<!-- ============================== 06 LEADERBOARD ============================== -->
-<section class="section" id="leaderboard">
-  <div class="container">
-    <header class="section-head reveal">
-      <p class="eyebrow"><span class="eyebrow-num">06</span> 排行榜</p>
-      <h2>预览结果</h2>
-      <p class="lead">八个前沿模型，五个板块全部 28 个任务，每个任务都分别用两版说明作答。排行榜按短版说明排名：这正是实际派活的方式，因此是最真实的测试。</p>
-    </header>
-
-    <div class="lb-controls">
-      <div class="tabs" role="tablist" id="lb-tabs" aria-label="板块"></div>
-      <div class="seg" role="radiogroup" aria-label="说明版本" id="lb-brief">
-        <button role="radio" data-brief="short" aria-checked="true">短版说明</button>
-        <button role="radio" data-brief="long" aria-checked="false">详版说明</button>
-        <button role="radio" data-brief="avg" aria-checked="false">平均</button>
-      </div>
-    </div>
-    <div class="lb-panel" id="lb-panel"></div>
-  </div>
-</section>
-
 <!-- ============================== 07 SENSE ============================== -->
-<section class="section section-alt" id="sense">
+<section class="section" id="sense">
   <div class="container">
     <header class="section-head reveal">
-      <p class="eyebrow"><span class="eyebrow-num">07</span> 短版说明 vs 详版说明</p>
+      <p class="eyebrow"><span class="eyebrow-num">08</span> 短版说明 vs 详版说明</p>
       <h2>同一任务，两版说明。<br><em>差的是金融判断力。</em></h2>
       <p class="lead">每个任务都配有两版说明，用同一份评分细则评分。短版说明就是 MD 或基金经理给资深员工派活时的真实口吻。详版说明补充了方法、陷阱和检查点，相当于交给入职第一周实习生的说明。只有把方法讲明白才能得分的模型，是在照指令办事；在短版说明上就能得分的模型，才有金融判断力。</p>
     </header>
@@ -409,7 +496,7 @@
 <section class="section section-ink" id="workspace">
   <div class="container">
     <header class="section-head reveal">
-      <p class="eyebrow on-dark"><span class="eyebrow-num">08</span> 工作区</p>
+      <p class="eyebrow on-dark"><span class="eyebrow-num">09</span> 工作区</p>
       <h2>是数据室，<br><em>不是数据集。</em></h2>
       <p class="lead">工作区小到一份 618 行的发票台账，大到 587 个文件的信息披露档案和数十万行交易数据。它们力求还原真实环境，包括真实环境里所有棘手的地方。全程离线运行，不能联网搜索，信息截止日严格执行。</p>
     </header>
@@ -448,7 +535,7 @@
 <section class="section" id="rubrics">
   <div class="container">
     <header class="section-head reveal">
-      <p class="eyebrow"><span class="eyebrow-num">09</span> 评分细则与计分</p>
+      <p class="eyebrow"><span class="eyebrow-num">10</span> 评分细则与计分</p>
       <h2>像 MD 审阅工作那样<br><em>来评分。</em></h2>
       <p class="lead">每条评分项都是由从业者编写的二元、可核验的陈述：通过或不通过，没有部分得分。评分项之间有三点不同：权重多大、考察哪项能力、要求出自哪里。</p>
     </header>
@@ -462,7 +549,12 @@
       <div class="role">
         <p class="role-k">权重</p>
         <h3>权重 1 · 3 · 5 <span>按重要性</span></h3>
-        <p>任务得分是通过项的加权占比，范围 0 到 100。没有任何单条评分项会让整个任务归零，也没有加分项或负权重；禁止性要求一律写成正向、可核验的陈述。</p>
+        <p>普通评分项按重要性赋予 1、3 或 5 的权重。任务基础分为通过项的加权占比，范围 0 到 100，没有加分项或负权重。</p>
+      </div>
+      <div class="role role-gate">
+        <p class="role-k">硬门禁</p>
+        <h3>逐评委红线 <span>共 89 条</span></h3>
+        <p>28 个任务中有 27 个设置了 1–6 条硬门禁——涵盖三表平衡、动态活公式、时点截止日、数据源防污染与合规红线。三位评审各自独立执行门禁：任一条未过则该评审记 0 分，再对三位评审的得分取均值。</p>
       </div>
     </div>
 
@@ -481,8 +573,8 @@
       <div class="rbx-head"><h3>评分项长什么样</h3><p>示意条目，据 FLE 评分细则意译。</p></div>
       <div class="rbx-table" role="table" aria-label="评分项示例">
         <div class="rbx-row rbx-th" role="row"><span role="columnheader">陈述（通过 / 不通过）</span><span role="columnheader">权重</span><span role="columnheader">类别</span><span role="columnheader">来源</span></div>
-        <div class="rbx-row" role="row"><span role="cell">任何交付物中都没有出现信息截止日之后公布的数字。</span><span role="cell"><em class="r-w5">×5</em></span><span role="cell">4b · 边界</span><span role="cell"><i class="swkd-tag tag-s">S</i></span></div>
-        <div class="rbx-row" role="row"><span role="cell">资产负债表中的现金来自现金流量表，绝不作为配平项。</span><span role="cell"><em class="r-w5">×5</em></span><span role="cell">3b · 计算</span><span role="cell"><i class="swkd-tag tag-k">K</i></span></div>
+        <div class="rbx-row" role="row"><span role="cell">任何交付物中都没有出现信息截止日之后公布的数字。</span><span role="cell"><em class="r-gate">门禁</em></span><span role="cell">4b · 边界</span><span role="cell"><i class="swkd-tag tag-s">S</i></span></div>
+        <div class="rbx-row" role="row"><span role="cell">资产负债表中的现金来自现金流量表，绝不作为配平项。</span><span role="cell"><em class="r-gate">门禁</em></span><span role="cell">3b · 计算</span><span role="cell"><i class="swkd-tag tag-k">K</i></span></div>
         <div class="rbx-row" role="row"><span role="cell">历史收入与已披露年报在容差范围内一致；数据商导出与年报不同时，以年报为准并列出差异。</span><span role="cell"><em class="r-w5">×5</em></span><span role="cell">3a · 数据与来源</span><span role="cell"><i class="swkd-tag tag-w">W</i></span></div>
         <div class="rbx-row" role="row"><span role="cell">改变销量输入后，收入、利润、三张报表和每股价值都会一致地联动。</span><span role="cell"><em class="r-w3">×3</em></span><span role="cell">4a · 方法</span><span role="cell"><i class="swkd-tag tag-k">K</i></span></div>
         <div class="rbx-row" role="row"><span role="cell">评价早先的计划时依据当时可获得的信息，并明确把事后之明与决策质量区分开。</span><span role="cell"><em class="r-w5">×5</em></span><span role="cell">5 · 判断</span><span role="cell"><i class="swkd-tag tag-s">S</i></span></div>
@@ -496,7 +588,7 @@
         <ul class="ticks">
           <li><b>在任务自己的沙盒里用智能体评审。</b>评审会打开工作簿、强制用 LibreOffice 重算、读取单元格、用 Python 复算数值，并渲染幻灯片和文档。</li>
           <li><b>声称不等于证据。</b>判定只依据交付的文件，每条判定都注明所依据的文件、工作表或页码。模型对自己工作的描述不算数。</li>
-          <li><b>独立评审。</b>在本次预览中，PE / VC、投行、咨询与尽调、对冲与资管四个板块均由三名独立评审盲评；保险板块目前使用单一评审。</li>
+          <li><b>跨家族独立评审与逐评委门禁。</b>五个板块均由三名来自不同模型家族的评审独立盲评（保险板块尚有少量运行待收齐全部评委票）。每位评审各自独立执行任务硬门禁，最后取三名评审得分的均值。</li>
           <li><b>每条评分项过四关。</b>正确、有据、可解、可判。所有试跑模型都能通过的评分项会被删除或降权；所有模型都通不过的会被重新审核。</li>
         </ul>
       </div>
@@ -504,7 +596,7 @@
         <h3>分数如何汇总</h3>
         <dl>
           <div><dt>评分项</dt><dd>通过或不通过，权重 1、3 或 5。</dd></div>
-          <div><dt>单次运行</dt><dd>通过项的加权占比，0–100 分制。</dd></div>
+          <div><dt>单次运行</dt><dd>每位评审各自按通过项加权占比打出 0–100 分，若任一硬门禁未过则该评审记 0 分；单次运行得分为三名评审的均值。</dd></div>
           <div><dt>任务</dt><dd>有效运行的平均分，短版和详版分别报告。失败或空的会话会被剔除或重跑，不按零分计。</dd></div>
           <div><dt>排行榜</dt><dd>每个任务等权：板块分是其任务的平均，总榜是全部已评分任务的平均，任务多的板块权重相应更大。以短版说明为主要指标。</dd></div>
         </dl>
@@ -513,32 +605,8 @@
   </div>
 </section>
 
-<!-- ============================== 10 FINDINGS ============================== -->
-<section class="section section-alt" id="findings">
-  <div class="container">
-    <header class="section-head reveal">
-      <p class="eyebrow"><span class="eyebrow-num">10</span> 我们看到了什么</p>
-      <h2>前沿模型<br><em>仍会在哪里出错。</em></h2>
-      <p class="lead">来自全部 28 个任务的早期结果，并结合从业者告诉我们他们最先检查的地方来解读。</p>
-    </header>
-    <div class="findings" id="findings-cards"></div>
-
-    <div class="failures reveal">
-      <h3>反复出现的失败模式</h3>
-      <div class="fail-grid">
-        <div class="fail"><span class="fail-k">F1</span><h4>电子表格工程</h4><p>伪装成公式的硬编码数字、断裂的跨表链接、错误值。模型看上去做完了，但改了输入不会重算。</p></div>
-        <div class="fail"><span class="fail-k">F2</span><h4>会计勾稽</h4><p>资产负债表不平、用现金倒挤配平、分部数据加总不等于合计。</p></div>
-        <div class="fail"><span class="fail-k">F3</span><h4>期间、口径与单位</h4><p>LTM 与财年混用，IFRS 16 前后的 EBITDA 混在一起，把“万元”看成“亿元”。</p></div>
-        <div class="fail"><span class="fail-k">F4</span><h4>数据源的权威性</h4><p>即使两份文件都已打开看过，仍然相信数据商导出或过时草稿，而不是已披露的原件。</p></div>
-        <div class="fail"><span class="fail-k">F5</span><h4>交付物之间不同步</h4><p>工作簿更新了，演示文稿和备忘录却没有跟着改。</p></div>
-        <div class="fail"><span class="fail-k">F6</span><h4>压力下的判断</h4><p>被上级错误的先入之见带偏、复盘时用事后之明，以及分析始终落不到决策上。</p></div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- ============================== 11 COMPARE ============================== -->
-<section class="section" id="compare">
+<section class="section section-alt" id="compare">
   <div class="container">
     <header class="section-head reveal">
       <p class="eyebrow"><span class="eyebrow-num">11</span> 相关基准</p>
@@ -565,8 +633,8 @@
     <p class="fineprint on-dark">所列机构名称为参与专家现任或曾任职的单位，不代表这些机构的背书。</p>
 
     <div class="roadmap reveal">
-      <div class="rm"><p class="rm-k">现在</p><h4>预览</h4><p>覆盖五个板块全部 28 个任务的结果，涉及八个前沿模型。</p></div>
-      <div class="rm"><p class="rm-k">下一步</p><h4>更广、更深</h4><p>纳入更多模型，并让每个板块（包括保险）都做到每版说明运行三次、由三名评审评分。</p></div>
+      <div class="rm"><p class="rm-k">现在</p><h4>预览</h4><p>覆盖五个板块全部 28 个任务的逐评委门禁版结果，涉及八个前沿模型。</p></div>
+      <div class="rm"><p class="rm-k">下一步</p><h4>更广、更深</h4><p>收齐保险板块剩余在途运行与评审票，纳入更多前沿模型，并公开更细粒度的门禁诊断数据。</p></div>
       <div class="rm"><p class="rm-k">v1.0</p><h4>冻结版本</h4><p>冻结任务、工作区、评分细则和评审配置，提供从业者基线，并保留一套私有留出集以监测过拟合。计划中。</p></div>
     </div>
 
@@ -582,17 +650,16 @@
     </div>
   </div>
 </section>
-
 </main>
 
 <footer class="footer">
   <div class="container footer-inner">
     <div>
       <p class="footer-brand">Finance&#8209;Last&#8209;Exam <span>FLE</span></p>
-      <p class="footer-note">预览结果 · 更新于 2026 年 12 月 2 日。基准数据不应出现在任何训练语料中。</p>
+      <p class="footer-note">预览结果 · 更新于 2026 年 12 月 3 日。基准数据不应出现在任何训练语料中。</p>
     </div>
     <nav class="footer-links" aria-label="页脚">
-      <a href="#why">缘起</a><a href="#tasks">任务</a><a href="#leaderboard">排行榜</a><a href="#rubrics">评分细则</a><a href="#compare">对比</a>
+      <a href="#leaderboard">排行榜</a><a href="#findings">核心发现</a><a href="#why">缘起与专家</a><a href="#tasks">任务</a><a href="#rubrics">评分细则</a><a href="#compare">对比</a>
     </nav>
   </div>
 </footer>
