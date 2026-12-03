@@ -240,7 +240,7 @@ window.FLE = {
     /* ---------------- Hedge Funds & Asset Management ---------------- */
     {
       id: "policy-shock", v: "hf", title: "Biosecure Policy Shock Position Review", family: "Event-driven position review",
-      types: ["Decide", "Review"], markets: ["Mainland China", "United States"], rounds: 4,
+      types: ["Decide", "Review"], markets: ["Mainland China", "United States"],
       deliver: [["docx", "Round-by-round decision notes"]],
       workspace: { files: 113, label: "Four folders of public information, released round by round at each decision time, plus the fund's original investment-thesis card." },
       summary: "A US legislative proposal names a contract research and manufacturing company the fund holds at 4% of NAV, and the stock collapses. Over four rounds with moving information boundaries, decide what to do — and when.",
@@ -294,8 +294,8 @@ window.FLE = {
       rubric: { items: 20, points: 62 }
     },
     {
-      id: "fund-attribution", v: "hf", title: "Fund Performance Attribution (Four Rounds)", family: "Performance attribution",
-      types: ["Review", "Analyze"], markets: ["Mainland China", "Hong Kong"], rounds: 4,
+      id: "fund-attribution", v: "hf", title: "Fund Performance Attribution", family: "Performance attribution",
+      types: ["Review", "Analyze"], markets: ["Mainland China", "Hong Kong"],
       deliver: [["docx", "Review & attribution reports"], ["xlsx", "Live-formula calculation file"]],
       workspace: { files: 251, label: "Holdings snapshots and the team's trade ledger, NAV and flows from the valuation system and benchmark data — with custodian statements and later-period folders released round by round." },
       summary: "Run a hybrid equity fund's performance reviews through the year — half-year, Q3 and full year — explaining excess return by allocation, selection and trading, reconciled to NAV, as new evidence (including a custodian statement that disagrees with the team's ledger) arrives.",
@@ -510,7 +510,7 @@ window.FLE = {
       ["FrontierFinance",        ["y", "y", "y", "n", "p", "n", "y"]],
       ["BankerToolBench v1.1",   ["y", "y", "y", "n", "n", "p", "y"]],
       ["ATLAS-Finance",          ["y", "y", "y", "y", "n", "p", "y"]],
-      ["DAYJOB-Finance",         ["y", "y", "y", "y", "y", "n", "p"]],
+      ["DAYJOB-Finance",         ["y", "y", "y", "y", "y", "n", "n"]],
       ["APEX-Agents",            ["p", "p", "y", "p", "n", "n", "p"]],
       ["GDPval",                 ["y", "y", "p", "n", "p", "p", "n"]],
       ["Finance-Last-Exam",      ["y", "y", "y", "y", "y", "y", "y"]]
