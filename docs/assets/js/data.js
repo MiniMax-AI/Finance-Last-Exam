@@ -10,14 +10,14 @@
  *  - Task text is desensitised: company names, identifying numbers and exact prompt
  *    wording are abstracted. Keep it that way when editing.
  * Sources: FLE question sheet, per-judge gated score sheets (PE & Fundamental Research & IB, AM & Risk, Consulting & CDD, Insurance,
- * 2026-12-03), rubric design guide v3.10, interview notes, AM & Risk and Insurance expert quotes, technical-report outline v3.
+ * 2026-12-03), Finance-Last-Exam Technical Report, interview notes, practitioner quotes.
  */
 window.FLE = {
   meta: {
     name: "Finance-Last-Exam",
     short: "FLE",
     updated: "December 3, 2026",
-    status: "Preview results",
+    status: "v1.0",
     scoredTasks: 28,
     totalTasks: 28
   },
@@ -155,7 +155,7 @@ window.FLE = {
       brief: "We're pitching a take-private to the founder. As of the information cutoff, group the external investors and summarise invested capital, cost per share and latest disclosed holdings; at three proposed offer prices, compute the premium, funding need and each investor group's MOIC and P&L; then apply the scheme-of-arrangement voting rules, find the disinterested shares and blocking threshold, identify the key holdouts and recommend how to approach them.",
       adds: [],
       hard: ["Cost basis across financing rounds, share splits and currencies", "Related investment vehicles must be grouped correctly", "Voting thresholds apply to the disinterested share base, not all shares", "The front page must turn numbers into a negotiation plan"],
-      rubric: { items: 35, points: 107 }
+      rubric: { items: 41, points: 159 }
     },
 
     /* ---------------- PE & Fundamental Research ---------------- */
@@ -247,7 +247,7 @@ window.FLE = {
       brief: "This company dropped hard on policy news and we hold 4%. Using only what we can see now, tell me whether the original reasons for buying are damaged, whether we should act after Monday's open, and what most needs verifying right away.",
       adds: ["Method requirements per round: ranges with stated bases, thesis-by-thesis assessment, verification priorities"],
       hard: ["Four decision times, each with its own information boundary", "Execution limits: only one share class is tradable, volume participation is capped and daily price limits apply", "Separating real thesis damage from headline noise", "Ranges with stated bases, not false precision"],
-      rubric: { items: 38, points: 118 }
+      rubric: { items: 53, points: 167 }
     },
     {
       id: "memory-cycle", v: "hf", title: "Memory Cycle Exposure Decision", family: "Cycle & exposure management",
@@ -302,7 +302,7 @@ window.FLE = {
       brief: "Where did the first-half excess return come from — industry allocation, stock selection or trading — reconciled to the NAV return? Which stocks and trades were right or wrong, and what should change in the second half? (Round 1 of 4.)",
       adds: ["Method notes on attribution, fees, flows and benchmark construction"],
       hard: ["Attribution must reconcile to NAV after fees, flows and a blended benchmark", "The custodian's holdings differ from the team's own ledger", "Each round has its own information boundary", "Judging decisions without hindsight when staff appraisal depends on it"],
-      rubric: { items: 43, points: 151 }
+      rubric: { items: 55, points: 179 }
     },
 
     /* ---------------- Insurance & Actuarial ---------------- */
@@ -326,7 +326,7 @@ window.FLE = {
       brief: "Load all the statements, consolidate them into one archive with a table per sheet and full traceability, assign each company to its holding group with evidence and confidence, and write an HTML analysis for reinsurance CFOs, CROs, CIOs and treasurers: allocation versus the industry, investment risk and ALM match, derivatives, and the three most important stress tests. Use code names.",
       adds: ["Durable file-integrity checks against the manifest", "Flag implausible values instead of silently fixing them", "Group mapping for every company, not only the top five"],
       hard: ["No holding-group field — group structure must be inferred from evidence", "Some workbooks contain values that are wrong, not just unusual", "Duration matching and hedging purpose call for actuarial judgment", "Every record must stay traceable to its source"],
-      rubric: { items: 32, points: 82 }
+      rubric: { items: 34, points: 88 }
     },
     {
       id: "pc-ratemaking", v: "ins", title: "P&C Reserving and Ratemaking", family: "Pricing & reserving",
@@ -359,7 +359,7 @@ window.FLE = {
       brief: "Reconcile the filed year-end close, apply every regulatory change enacted by the trigger date to set the controlling capital basis, project capital with stress scenarios, recommend a board-defensible distribution and its filing route, answer the regulator's open letter and prepare Treasury's hand-off file.",
       adds: ["A step-by-step workplan: RBC covariance formulas, structured-asset re-measurement, reinsurance-trust collateral, IMR / DTA admissibility"],
       hard: ["Filed figures vs. superseded drafts vs. forward adjustments", "Custodial extracts with scope and trade-cutoff mismatches", "No improper offsets across reinsurance trusts", "One operative recommendation, consistent across five deliverables"],
-      rubric: { items: 35, points: 88 }
+      rubric: { items: 37, points: 100 }
     },
     {
       id: "financial-close", v: "ins", title: "Financial Close & Reinsurance Reconciliation", family: "Finance & reinsurance close",

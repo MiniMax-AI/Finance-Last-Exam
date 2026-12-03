@@ -43,7 +43,7 @@
       <a href="#rubrics">评测方法</a>
       <a href="#compare">对比</a>
     </nav>
-    <a class="nav-cta" href="#leaderboard">预览结果</a>
+    <a class="nav-cta" href="#leaderboard">v1.0 结果</a>
     <div class="lang-switch" role="group" aria-label="语言 / Language">
       <a href="../" lang="en" hreflang="en">EN</a>
       <span class="ls-on" aria-current="true">中文</span>
@@ -59,7 +59,7 @@
   <div class="hero-bg" aria-hidden="true"></div>
   <div class="container hero-grid">
     <div class="hero-head">
-      <p class="eyebrow on-dark"><span class="pulse" aria-hidden="true"></span> 预览结果 · 2026 年 12 月</p>
+      <p class="eyebrow on-dark"><span class="pulse" aria-hidden="true"></span> v1.0 · 2026 年 12 月</p>
       <h1 class="hero-title">Finance&#8209;Last&#8209;Exam</h1>
     </div>
     <div class="hero-copy">
@@ -74,7 +74,7 @@
         <div><dt><span class="count" data-to="5">5</span></dt><dd>个高价值板块，覆盖买方、卖方、咨询和保险</dd></div>
         <div><dt>2<small>×</small></dt><dd>每个任务两版说明：MD 的短版说明和一份详版说明</dd></div>
         <div><dt><span class="count" data-to="587">587</span></dt><dd>个文件，来自最大的工作区</dd></div>
-        <div><dt><span class="count" data-to="1298" data-sep>1,298</span></dt><dd>条专家编写的评分项（含 89 条硬门禁）</dd></div>
+        <div><dt><span class="count" data-to="1335" data-sep>1,335</span></dt><dd>条专家编写的评分项（含 89 条硬门禁）</dd></div>
         <div><dt><span class="count" data-to="51.5" data-dec="1">51.5</span></dt><dd>各板块门禁版短版说明的最高分（满分 100）</dd></div>
       </dl>
     </div>
@@ -114,7 +114,7 @@
   <div class="container">
     <header class="section-head reveal">
       <p class="eyebrow"><span class="eyebrow-num">01</span> 排行榜</p>
-      <h2>预览结果</h2>
+      <h2>v1.0 结果</h2>
       <p class="lead">八个前沿模型，五个板块全部 28 个任务，每个任务分别用两版说明作答，并统一采用逐评委硬门禁计分。排行榜按短版说明排名：这正是实际派活的方式，因此是最真实的测试。</p>
     </header>
 
@@ -327,7 +327,7 @@
       <li class="step reveal">
         <span class="step-num">04</span>
         <h3>压力测试与校准</h3>
-        <p>前沿模型分别用两版说明作答，每一处歧义都返回给专家。每条评分项都必须正确、有据、可解、可判，并由第二位从业者复核整套细则。</p>
+        <p>前沿模型分别用两版说明作答，每一处歧义都返回给专家。每条评分项必须通过四道冻结审查——正确性、能力与验证模式分类（五大机构能力维度 × 机械核验 / 专业判断）、离线可解性与声明式可判性——整套细则还需通过非冗余、无冲突与门禁校准。</p>
       </li>
       <li class="step reveal">
         <span class="step-num">05</span>
@@ -517,53 +517,68 @@
   </div>
 </section>
 
-<!-- ============================== 09 RUBRICS ============================== -->
+<!-- ============================== 10 RUBRICS ============================== -->
 <section class="section" id="rubrics">
   <div class="container">
     <header class="section-head reveal">
       <p class="eyebrow"><span class="eyebrow-num">10</span> 评分细则与计分</p>
       <h2>像 MD 审阅工作那样<br><em>来评分。</em></h2>
-      <p class="lead">每条评分项都是由从业者编写的二元、可核验的陈述：通过或不通过，没有部分得分。评分项之间有两点不同：权重或门禁属性，以及考察哪项能力。</p>
+      <p class="lead">每条评分项都是由从业者编写的原子级、二元、可核验陈述：通过或不通过，没有部分得分。每条评分项赋予 1 / 3 / 5 权重或硬门禁属性，并沿两条正交诊断轴 100% 分类：五大机构能力维度与验证模式（机械核验 vs 专业判断）。</p>
     </header>
 
     <div class="rb-roles reveal">
       <div class="role">
         <p class="role-k">判定</p>
         <h3>通过或不通过 <span>没有部分得分</span></h3>
-        <p>每条评分项都是一条可核验的陈述，描述正确的交付物应该是什么样子，它要么成立，要么不成立。一条评分项可以包含几项紧密相关的要求，全部成立才算通过。</p>
+        <p>每条评分项对应明确可核验的目标状态：确定性规则通过精确锚点与无头 LibreOffice / Python 动态扰动检验；涉及主观判断的假设采用附依据说明的专家校准合理区间。</p>
       </div>
       <div class="role">
         <p class="role-k">权重</p>
         <h3>权重 1 · 3 · 5 <span>按重要性</span></h3>
-        <p>普通评分项按重要性赋予 1、3 或 5 的权重。任务基础分为通过项的加权占比，范围 0 到 100，没有加分项或负权重。</p>
+        <p>普通评分项按重要性赋予 1、3 或 5 的权重。无门禁基础分（S⁻）为通过项的加权占比，范围 0 到 100，没有加分项或负权重。</p>
       </div>
       <div class="role role-gate">
         <p class="role-k">硬门禁</p>
         <h3>逐评委红线 <span>共 89 条</span></h3>
-        <p>28 个任务中有 27 个设置了 1–6 条硬门禁——涵盖三表平衡、动态活公式、时点截止日、数据源防污染与合规红线。三位评审各自独立执行门禁：任一条未过则该评审记 0 分，再对三位评审的得分取均值。</p>
+        <p>28 个任务中有 27 个设置了 1–6 条原生客观硬门禁——涵盖缺失或死数交付物、三表不平或 EV 桥断裂、数据室污染以及时点、法定与品牌盲化红线。三位评审各自独立执行门禁，再对评审得分取均值。</p>
       </div>
     </div>
 
     <div class="rb-cats reveal">
-      <p class="role-k">能力维度 · 五大类</p>
+      <p class="role-k">轴一 · 五大机构能力维度（28 题单位归一化权重占比）</p>
       <div class="cats">
-        <div class="cat"><span class="cat-n">1</span><h4>指令遵循</h4><p>交齐要求的每个文件、工作表和章节；主体、期间、币种和受众都正确；遵守明确的约束。</p></div>
-        <div class="cat"><span class="cat-n">2</span><h4>呈现</h4><p>符合专业人士预期的结构；模型可读，输入、计算和输出分开，没有错误值；图表和文字清晰。</p></div>
-        <div class="cat"><span class="cat-n">3</span><h4>正确性</h4><p><b>3a</b> 数据与来源：锚点、单位、版本、出处。<b>3b</b> 计算与输出：勾稽、配平、跨文件一致、结果在容差范围内。</p></div>
-        <div class="cat"><span class="cat-n">4</span><h4>流程与方法</h4><p><b>4a</b> 方法与结构：公式驱动、互相链接、可追溯。<b>4b</b> 边界：不用截止日之后的数据、不编造、不做超出范围的修改或未经授权的操作。</p></div>
-        <div class="cat"><span class="cat-n">5</span><h4>专业判断</h4><p>抓住重点、假设站得住、主动发现问题、讲清推理和风险，并给出能支撑决策的结论。</p></div>
+        <div class="cat"><div class="cat-head"><span class="cat-n">01</span><span class="cat-wt">6.4%</span></div><h4>交付与呈现</h4><p>交齐且可解析的全部交付文件、工作表与章节，符合机构排版与配色规范，无错误值显示，满足客户脱敏或调研品牌盲化要求。</p></div>
+        <div class="cat"><div class="cat-head"><span class="cat-n">02</span><span class="cat-wt">19.5%</span></div><h4>数据锚定</h4><p>提取历史法定披露锚点、裁决多源或版本冲突、剔除重复或作废表格、严守信息截止日，且零编造。</p></div>
+        <div class="cat"><div class="cat-head"><span class="cat-n">03</span><span class="cat-wt">32.3%</span></div><h4>量化准确性</h4><p>领域会计、税务、监管与精算计算——三表配平、EV 到股权价值桥接、LTM / 财年口径对齐、中国准则税务与财务公司调整、港股 2.10 条款、NAIC RBC 回溯、精算进展三角形与死亡率 AvE。</p></div>
+        <div class="cat"><div class="cat-head"><span class="cat-n">04</span><span class="cat-wt">10.2%</span></div><h4>可审计性与一致性</h4><p>全动态公式联动（零硬编码死数）、驱动因子扰动传导、多轮 v1 / v2 衔接、脚本 / SQL 可复现，以及跨章节与跨交付物数字勾稽（.xlsx ↔ .docx / .pptx / .csv）。</p></div>
+        <div class="cat"><div class="cat-head"><span class="cat-n">05</span><span class="cat-wt">31.7%</span></div><h4>专业判断</h4><p>业务驱动拆解、落在专家校准合理区间内的前瞻假设、反驳错误先验或后视偏差、风险与反方论证深度，以及贴合授权约束的决策建议。</p></div>
       </div>
     </div>
 
+    <div class="rb-modes reveal">
+      <p class="role-k">轴二 · 验证模式（28 题单位归一化权重占比）</p>
+      <div class="modes">
+        <div class="mode-card mode-mech">
+          <div class="mode-head"><h4><span class="mode-dot" aria-hidden="true"></span>机械核验（Mechanical）</h4><span class="mode-share">61.3%</span></div>
+          <p>唯一客观锚点、确定性规则、公式语法树检查或基于给定输入的精确复算——在「可审计性与一致性」中占 95.8%，在「数据锚定」中占 91.7%。</p>
+        </div>
+        <div class="mode-card mode-judg">
+          <div class="mode-head"><h4><span class="mode-dot" aria-hidden="true"></span>专业判断（Judgment）</h4><span class="mode-share">38.7%</span></div>
+          <p>专家校准合理区间、可接受建模集合或定性分析逻辑自洽——在「专业判断」维度中占 94.8%，在短版派活下暴露出 +15.1 pp 的机械 vs 判断剪刀差（54.8% vs 39.6%）。</p>
+        </div>
+      </div>
+      <p class="rb-note">缺乏行业共识的个人风格偏好已在终审阶段剔除，且「交付与呈现」仅占总权重的 6.4%——因此短版与详版说明直接按同一机构标准评分，既不会因主观格式偏好扣分，也无需设置逐条题面排除标签。</p>
+    </div>
+
     <div class="rb-examples reveal">
-      <div class="rbx-head"><h3>评分项长什么样</h3><p>示意条目，据 FLE 评分细则意译。</p></div>
+      <div class="rbx-head"><h3>评分项长什么样</h3><p>示意条目，按 FLE 双轴分类体系（五大能力维度 × 验证模式）标注。</p></div>
       <div class="rbx-table" role="table" aria-label="评分项示例">
-        <div class="rbx-row rbx-th" role="row"><span role="columnheader">陈述（通过 / 不通过）</span><span role="columnheader">权重</span><span role="columnheader">类别</span></div>
-        <div class="rbx-row" role="row"><span role="cell">任何交付物中都没有出现信息截止日之后公布的数字。</span><span role="cell"><em class="r-gate">门禁</em></span><span role="cell">4b · 边界</span></div>
-        <div class="rbx-row" role="row"><span role="cell">资产负债表中的现金来自现金流量表，绝不作为配平项。</span><span role="cell"><em class="r-gate">门禁</em></span><span role="cell">3b · 计算</span></div>
-        <div class="rbx-row" role="row"><span role="cell">历史收入与已披露年报在容差范围内一致；数据商导出与年报不同时，以年报为准并列出差异。</span><span role="cell"><em class="r-w5">×5</em></span><span role="cell">3a · 数据与来源</span></div>
-        <div class="rbx-row" role="row"><span role="cell">改变销量输入后，收入、利润、三张报表和每股价值都会一致地联动。</span><span role="cell"><em class="r-w3">×3</em></span><span role="cell">4a · 方法</span></div>
-        <div class="rbx-row" role="row"><span role="cell">评价早先的计划时依据当时可获得的信息，并明确把事后之明与决策质量区分开。</span><span role="cell"><em class="r-w5">×5</em></span><span role="cell">5 · 判断</span></div>
+        <div class="rbx-row rbx-th" role="row"><span role="columnheader">陈述（通过 / 不通过）</span><span role="columnheader">权重</span><span role="columnheader">能力维度</span><span role="columnheader">验证模式</span></div>
+        <div class="rbx-row" role="row"><span role="cell">交齐全部要求的交付文件、工作表与章节，可正常解析且无公式报错，客户品牌信息按要求脱敏盲化。</span><span role="cell"><em class="r-w3">×3</em></span><span role="cell">交付与呈现</span><span role="cell"><em class="r-mech">机械核验</em></span></div>
+        <div class="rbx-row" role="row"><span role="cell">任何交付物中均未出现信息截止日之后公布的数字，且数据商导出与年报冲突时以法定年报为准。</span><span role="cell"><em class="r-gate">门禁</em></span><span role="cell">数据锚定</span><span role="cell"><em class="r-mech">机械核验</em></span></div>
+        <div class="rbx-row" role="row"><span role="cell">预测期资产负债表由现金流量表内生配平，绝不用现金作为倒挤配平项。</span><span role="cell"><em class="r-gate">门禁</em></span><span role="cell">量化准确性</span><span role="cell"><em class="r-mech">机械核验</em></span></div>
+        <div class="rbx-row" role="row"><span role="cell">修改上游销量输入后，收入、利润、三张报表与每股价值均实时动态联动（无硬编码死数）。</span><span role="cell"><em class="r-w5">×5</em></span><span role="cell">可审计性与一致性</span><span role="cell"><em class="r-mech">机械核验</em></span></div>
+        <div class="rbx-row" role="row"><span role="cell">评价早先的减仓计划时严格依据当时可获得的信息，明确区分事前决策质量与事后涨跌。</span><span role="cell"><em class="r-w5">×5</em></span><span role="cell">专业判断</span><span role="cell"><em class="r-judg">专业判断</em></span></div>
       </div>
     </div>
 
@@ -571,19 +586,19 @@
       <div class="judge reveal">
         <h3>如何评判</h3>
         <ul class="ticks">
-          <li><b>在任务自己的沙盒里用智能体评审。</b>评审会打开工作簿、强制用 LibreOffice 重算、读取单元格、用 Python 复算数值，并渲染幻灯片和文档。</li>
-          <li><b>声称不等于证据。</b>判定只依据交付的文件，每条判定都注明所依据的文件、工作表或页码。模型对自己工作的描述不算数。</li>
-          <li><b>跨家族独立评审与逐评委门禁。</b>五个板块均由三名来自不同模型家族的评审独立盲评（保险板块尚有少量运行待收齐全部评委票）。每位评审各自独立执行任务硬门禁，最后取三名评审得分的均值。</li>
-          <li><b>每条评分项过四关。</b>正确、有据、可解、可判。所有试跑模型都能通过的评分项会被删除或降权；所有模型都通不过的会被重新审核。</li>
+          <li><b>只读沙盒内的跨家族智能体评审团。</b>参照 Gandalf 等智能体评审原则，评审在只读容器中调用 Python、openpyxl、sqlite3 与无头 LibreOffice 重算，核查公式语法树、黑盒输入扰动与跨文件数字勾稽。</li>
+          <li><b>五条不可覆盖的反自述硬规则。</b>对话里的自述不算证据；公式单元格必须包含活公式且重算正确；未修改模板记零分；无法核验即判未通过；评审绝不替模型修补断链。</li>
+          <li><b>三家族平衡评审团消除同源偏置。</b>每个板块均由 Anthropic、OpenAI 与 Google 各一位评审在元数据脱敏后独立盲评，将同家族偏好残差压缩至 ≤ 0.41 pp，且在从业者金标交付物上实现零门禁误杀（0.00 分损失）。</li>
+          <li><b>条目四关 + 题组三关冻结审查。</b>每条评分项均须通过正确性、能力与验证模式分类、离线可解性与声明式可判性审查；整套题组细则另须通过非冗余、无冲突与门禁校准。</li>
         </ul>
       </div>
       <div class="metrics reveal">
         <h3>分数如何汇总</h3>
         <dl>
-          <div><dt>评分项</dt><dd>通过或不通过，权重 1、3 或 5。</dd></div>
-          <div><dt>单次运行</dt><dd>每位评审各自按通过项加权占比打出 0–100 分，若任一硬门禁未过则该评审记 0 分；单次运行得分为三名评审的均值。</dd></div>
-          <div><dt>任务</dt><dd>有效运行的平均分，短版和详版分别报告。失败或空的会话会被剔除或重跑，不按零分计。</dd></div>
-          <div><dt>排行榜</dt><dd>每个任务等权：板块分是其任务的平均，总榜是全部已评分任务的平均，任务多的板块权重相应更大。以短版说明为主要指标。</dd></div>
+          <div><dt>评分项</dt><dd>原子级通过 / 不通过检查，赋予 1、3 或 5 权重（或设为红线硬门禁），标注所属能力维度与机械核验 / 专业判断模式。</dd></div>
+          <div><dt>单次运行</dt><dd>每位评审各自计算 0–100 无门禁加权分（S⁻）并独立执行硬门禁（任一门禁未过则该评审记 0 分）；单次运行的门禁主分（S）为三名评审的均值。</dd></div>
+          <div><dt>任务</dt><dd>取有效运行均值（每版说明 3 次独立运行），短版与详版分别报告。平台基础设施故障会被剔除或重跑，绝不按零分计。</dd></div>
+          <div><dt>排行榜</dt><dd>全部 28 个任务等权：板块分是其任务均值，总榜是全部 28 题的均值。以短版门禁分（S）作为主榜头条指标。</dd></div>
         </dl>
       </div>
     </div>
@@ -620,9 +635,8 @@
     <p class="fineprint on-dark">所列机构名称为参与专家现任或曾任职的单位，不代表这些机构的背书。</p>
 
     <div class="roadmap reveal">
-      <div class="rm"><p class="rm-k">现在</p><h4>预览</h4><p>覆盖五个板块全部 28 个任务的逐评委门禁版结果，涉及八个前沿模型。</p></div>
-      <div class="rm"><p class="rm-k">下一步</p><h4>更广、更深</h4><p>收齐保险板块剩余重复轮次与评审票，纳入更多前沿模型，并公开更细粒度的门禁诊断数据。</p></div>
-      <div class="rm"><p class="rm-k">v1.0</p><h4>冻结版本</h4><p>冻结任务、工作区、评分细则和评审配置，提供从业者基线，并保留一套私有留出集以监测过拟合。计划中。</p></div>
+      <div class="rm"><p class="rm-k">现在</p><h4>v1.0</h4><p>覆盖五个金融板块全部 28 个长周期任务，采用逐评委硬门禁评分，完成八个前沿模型的系统评测。</p></div>
+      <div class="rm"><p class="rm-k">下一步</p><h4>v2.0 更广、更深</h4><p>覆盖更全的金融业务板块，同时在每个板块内向更复杂、更细分的高价值工作流持续深化。</p></div>
     </div>
 
     <div class="cite reveal">
@@ -632,7 +646,7 @@
             on Practitioner-Built Financial Work?},
   author = {{FLE Team}},
   year   = {2026},
-  note   = {Preview release; technical report forthcoming}
+  note   = {v1.0 release; technical report forthcoming}
 }</pre>
     </div>
   </div>
@@ -643,7 +657,7 @@
   <div class="container footer-inner">
     <div>
       <p class="footer-brand">Finance&#8209;Last&#8209;Exam <span>FLE</span></p>
-      <p class="footer-note">预览结果 · 更新于 2026 年 12 月 3 日。基准数据不应出现在任何训练语料中。</p>
+      <p class="footer-note">v1.0 · 更新于 2026 年 12 月 3 日。基准数据不应出现在任何训练语料中。</p>
     </div>
     <nav class="footer-links" aria-label="页脚">
       <a href="#leaderboard">排行榜</a><a href="#findings">核心发现</a><a href="#why">缘起与专家</a><a href="#tasks">任务</a><a href="#rubrics">评分细则</a><a href="#compare">对比</a>

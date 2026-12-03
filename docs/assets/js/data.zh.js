@@ -7,7 +7,7 @@
  * Same desensitisation rules as data.js: no company names, identifying figures or prompt wording.
  */
 window.FLE_ZH = {
-  meta: { updated: "2026 年 12 月 3 日", status: "预览结果" },
+  meta: { updated: "2026 年 12 月 3 日", status: "v1.0" },
 
   verticals: {
     pe:  { name: "PE & 基本面", short: "PE & 基本面",
