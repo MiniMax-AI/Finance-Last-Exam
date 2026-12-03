@@ -61,7 +61,7 @@
         return ["Overall is the simple mean of all " + n + " task scores, so every task counts equally and each vertical weighs in proportion to its number of tasks (" + counts.join(", ") + ")."]
           .concat(gaps.length ? ["Where a model has no valid score on a task, its mean covers the remaining tasks (see the " + (gaps.length > 1 ? gaps.slice(0, -1).join(", ") + " and " + gaps[gaps.length - 1] + " tabs" : gaps[0] + " tab") + ")."] : [])
           .concat(["Every vertical uses per-judge hard gates (89 red-line gates across 27 of the 28 tasks): each judge checks the gates independently and gives 0 if any gate fails; a run's score is the mean across judges.",
-            "Harness and effort settings differ by vertical for some models (see each tab), and a few Insurance cells are still completing, so the overall view is indicative.",
+            "Harness and effort settings differ by vertical for some models (see each tab), so the overall view is indicative.",
             "Ordinary items pass or fail and carry a weight of 1, 3 or 5. Failed or empty sessions are never scored as zero: they are excluded or re-run."]);
       },
       wCount: function (name, k) { return name + " " + k; },
@@ -119,7 +119,7 @@
         return ["总榜为全部 " + n + " 个任务得分的简单平均：每个任务等权，各板块的权重与其任务数成正比（" + counts.join("、") + "）。"]
           .concat(gaps.length ? ["如某模型在个别任务上没有有效分数，该模型的均分按其余任务计算（见" + gaps.join("、") + "标签页的说明）。"] : [])
           .concat(["五个板块统一采用逐评委硬门禁（28 题中 27 题共设 89 条红线门禁）：每位评审独立执行门禁，任一条未过则该评审记 0 分，单次运行得分为各评审的均值。",
-            "部分模型在不同板块使用的 harness 和推理强度不同（见各板块标签页），且保险板块尚有少量单元格在跑，因此总榜仅供参考。",
+            "部分模型在不同板块使用的 harness 和推理强度不同（见各板块标签页），因此总榜仅供参考。",
             "普通评分项只判通过或不通过，权重为 1、3 或 5。失败或空的会话不按零分计：会被剔除或重跑。"]);
       },
       wCount: function (name, k) { return name + " " + k + " 个"; },

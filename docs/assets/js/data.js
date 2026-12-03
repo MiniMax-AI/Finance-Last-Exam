@@ -460,17 +460,17 @@ window.FLE = {
         neon:     { h: "Codex",       short: [0.00, 28.10, 31.11, 0.00, 58.06, 36.72], long: [50.00, 24.40, 46.72, 69.20, 60.85, 55.46] },
         carbon:   { h: "Codex",       short: [0.00, 13.37, 38.70, 0.00, 45.07, 47.55], long: [50.58, 16.83, 26.85, 73.10, 46.21, 19.87] },
         m4:       { h: "Claude Code", short: [13.67, 12.00, 39.44, 0.00, 29.54, 6.03], long: [19.81, 7.57, 36.85, 63.16, 46.32, 34.04] },
-        kimi:     { h: "Claude Code", short: [0.00, 0.00, 29.26, 0.00, 17.66, null], long: [32.97, 15.46, 34.81, 0.00, 59.01, null] },
+        kimi:     { h: "Claude Code", short: [0.00, 0.00, 29.26, 0.00, 17.66, 0.00], long: [32.97, 15.46, 34.81, 0.00, 59.01, 0.00] },
         deepseek: { h: "Claude Code", short: [3.96, 0.00, 22.78, 0.00, 9.49, 18.55], long: [41.93, 0.00, 45.43, 24.56, 23.88, 20.15] }
       },
       summary: {
         opus: [26.32, 57.87, 42.09], astra: [32.52, 54.56, 43.54], sol: [32.47, 50.98, 41.72], neon: [25.67, 51.10, 38.38],
-        carbon: [24.11, 38.91, 31.51], m4: [16.78, 34.62, 25.70], kimi: [9.38, 28.45, 18.92], deepseek: [9.13, 25.99, 17.56]
+        carbon: [24.11, 38.91, 31.51], m4: [16.78, 34.62, 25.70], kimi: [7.82, 23.71, 15.76], deepseek: [9.13, 25.99, 17.56]
       },
       notes: [
         "21 buy-side hard gates across the 6 tasks (3–4 per task: compliance & risk limits, live formulas & reconciliation, core definitions & facts), applied independently by each judge before averaging across the three judges.",
-        "276 of 288 sessions valid; empty or failed sessions are excluded.",
-        "Kimi K3.1 Pro is averaged over 5 of 6 tasks (Biosecure runs pending). In this vertical the Gemini models ran in the Codex harness (Neon at xhigh, Carbon at high effort), DeepSeek ran as the 1017 build at max effort, and MiniMax M4 is a different preview checkpoint from the other verticals."
+        "280 of 288 sessions valid; all 8 models cover all 6 tasks on both briefs (96 of 96 cells scored). Empty or failed sessions are excluded.",
+        "In this vertical the Gemini models ran in the Codex harness (Neon at xhigh, Carbon at high effort), DeepSeek ran as the 1017 build at max effort, and MiniMax M4 is a different preview checkpoint from the other verticals."
       ]
     },
     ins: {
@@ -478,23 +478,22 @@ window.FLE = {
       tasks: ["pension-valuation", "life-rbc", "financial-close", "pc-ratemaking", "longevity-study", "alm-analysis"],
       runs: "up to 3 runs per brief", judges: "up to three judges, per-judge gates",
       models: {
-        opus:     { h: "Claude Code", short: [65.34, 67.50, null, null, 0.00, 24.40], long: [83.44, 65.25, 68.36, null, 0.00, 60.60] },
+        opus:     { h: "Claude Code", short: [65.34, 67.50, 57.35, 49.83, 0.00, 24.40], long: [83.44, 65.25, 68.36, 63.93, 0.00, 60.60] },
         astra:    { h: "Codex",       short: [66.77, 41.44, 23.35, 52.82, 23.87, 40.85], long: [83.43, 32.28, 48.25, 56.58, 82.30, 69.33] },
-        sol:      { h: "Codex",       short: [20.45, 58.67, 56.90, 38.20, 0.00, 43.90], long: [81.59, 63.50, 70.37, 48.90, 54.32, 72.77] },
+        sol:      { h: "Codex",       short: [20.45, 58.67, 56.90, 38.20, 0.00, 43.90], long: [81.59, 63.50, 70.37, 48.90, 55.35, 72.77] },
         neon:     { h: "Claude Code", short: [10.53, 69.83, 70.06, 51.93, 0.00, 46.15], long: [80.27, 63.67, 51.34, 56.68, 52.47, 74.20] },
         carbon:   { h: "Claude Code", short: [0.00, 54.56, 46.09, 46.70, 77.37, 31.10], long: [80.27, 59.61, 76.03, 54.85, 25.10, 26.43] },
-        m4:       { h: "Claude Code", short: [0.00, 29.67, 22.07, 18.67, 25.10, 22.33], long: [59.51, 45.67, 45.22, 32.63, 68.72, 44.30] },
-        kimi:     { h: "Claude Code", short: [0.00, 9.67, 18.83, 41.30, 0.00, 30.68], long: [66.05, 11.67, 16.57, 48.62, 0.00, 48.77] },
+        m4:       { h: "Claude Code", short: [0.00, 16.17, 14.71, 25.08, 25.72, 22.33], long: [59.51, 38.83, 30.14, 43.22, 70.78, 44.30] },
+        kimi:     { h: "Claude Code", short: [0.00, 9.67, 18.83, 42.48, 0.00, 30.68], long: [66.05, 11.67, 16.57, 50.90, 0.00, 48.77] },
         deepseek: { h: "Claude Code", short: [0.00, 20.17, 0.00, 37.18, 16.67, 30.28], long: [46.42, 10.17, 13.48, 28.32, 44.24, 53.47] }
       },
       summary: {
-        opus: [39.31, 55.53, 47.42], astra: [41.52, 62.03, 51.77], sol: [36.35, 65.24, 50.80], neon: [41.42, 63.10, 52.26],
-        carbon: [42.64, 53.72, 48.18], m4: [19.64, 49.34, 34.49], kimi: [16.75, 31.95, 24.35], deepseek: [17.38, 32.68, 25.03]
+        opus: [44.07, 56.93, 50.50], astra: [41.52, 62.03, 51.77], sol: [36.35, 65.41, 50.88], neon: [41.42, 63.10, 52.26],
+        carbon: [42.64, 53.72, 48.18], m4: [17.34, 47.80, 32.57], kimi: [16.94, 32.33, 24.63], deepseek: [17.38, 32.68, 25.03]
       },
       notes: [
         "28 actuarial hard gates across the 6 tasks (2–6 per task), scored per judge before averaging across judges and runs.",
-        "267 of 288 runs completed so far. Three cells for Claude Opus 5.5 are still in progress (Financial Close short brief; P&C Reserving and Ratemaking short and detailed briefs), so its Insurance averages currently cover 4 short-brief tasks and 5 detailed-brief tasks.",
-        "Some runs still await the remaining judge votes; all cells use the same gated rubric and will settle once the final runs and judge passes finish."
+        "272 of 288 runs completed; all 96 cells (8 models × 6 tasks × 2 briefs) are now scored. Some cells for Claude Opus 5.5 currently average 1–2 completed runs while the remaining repeats and judge passes finish."
       ]
     }
   },
