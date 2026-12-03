@@ -2,9 +2,8 @@
  * Finance-Last-Exam (FLE) — site data
  * ------------------------------------------------------------
  * Everything the page renders comes from this file.
- *  - To update scores: edit SCORES.<domain>.models (per-task short / long arrays,
- *    in the order of SCORES.<domain>.tasks) and SCORES.<domain>.summary
- *    (the domain averages exactly as reported in the score sheets).
+ *  - To update scores: edit SCORES.<domain>.summary (vertical-level [short, long, avg]
+ *    means) and SCORES.<domain>.models (harness metadata). Per-task scores are omitted.
  *  - Every vertical in VERTICALS with "scored: true" needs a SCORES.<id> block of the same shape;
  *    the leaderboard shows the scored verticals in VERTICALS order.
  *  - Task text is desensitised: company names, identifying numbers and exact prompt
@@ -374,29 +373,29 @@ window.FLE = {
     }
   ],
 
-  /* Scores: 0–100, rubric-weighted score (weights 1/3/5) with per-judge hard gates,
-     mean over valid runs. Arrays follow the order of "tasks". null = not available. */
+  /* Scores: 0–100, vertical-level means (per-judge hard gates on 1/3/5 weighted items,
+     averaged over valid runs). Per-task scores are intentionally omitted from the public site. */
   scores: {
     pe: {
       label: "PE & Fundamental Research",
       tasks: ["three-statement-dcf", "model-update", "lbo-model", "company-profile", "take-private", "ic-deck", "sector-research"],
       runs: "3 runs per brief", judges: "three judges, per-judge gates",
       models: {
-        opus:     { h: "Claude Code", short: [36.54, 0.00, 69.73, 0.00, 54.17, 53.32, 7.89], long: [80.44, 72.38, 61.45, 17.58, 59.33, 64.40, 9.62] },
-        astra:    { h: "Codex",       short: [38.08, 0.00, 0.00, 49.37, 70.60, 45.86, 57.03], long: [75.36, 8.25, 0.00, 67.44, 78.10, 55.12, 71.09] },
-        sol:      { h: "Codex",       short: [42.03, 26.19, 12.81, 48.99, 69.01, 48.15, 58.69], long: [66.31, 71.11, 0.00, 51.11, 74.11, 60.38, 74.71] },
-        neon:     { h: "Claude Code", short: [41.58, 20.95, 39.00, 26.57, 0.00, 49.96, 0.00], long: [50.90, 67.62, 54.42, 33.82, 0.00, 50.57, 0.00] },
-        carbon:   { h: "Claude Code", short: [48.39, 7.14, 62.59, 7.92, 15.20, 36.78, 0.00], long: [52.08, 69.05, 22.68, 17.20, 15.52, 44.42, 0.00] },
-        m4:       { h: "Claude Code", short: [32.08, 0.00, 19.73, 0.00, 0.00, 40.96, 0.00], long: [60.70, 36.51, 21.54, 0.00, 0.00, 46.44, 0.00] },
-        kimi:     { h: "Claude Code", short: [23.46, 0.00, 3.29, 0.00, 10.26, 38.14, 33.34], long: [61.74, 46.67, 4.65, 0.00, 0.00, 44.39, 9.29] },
-        deepseek: { h: "Claude Code", short: [9.82, 0.00, 8.96, 0.00, 13.18, 29.29, 0.00], long: [8.29, 0.00, 29.59, 0.00, 11.59, 41.57, 0.00] }
+        opus: { h: "Claude Code" }, astra: { h: "Codex" }, sol: { h: "Codex" }, neon: { h: "Claude Code" },
+        carbon: { h: "Claude Code" }, m4: { h: "Claude Code" }, kimi: { h: "Claude Code" }, deepseek: { h: "Claude Code" }
       },
       summary: {
-        opus: [31.66, 52.17, 41.92], astra: [37.28, 50.77, 44.02], sol: [43.70, 56.82, 50.26], neon: [25.44, 36.76, 31.10],
-        carbon: [25.43, 31.56, 28.50], m4: [13.25, 23.60, 18.43], kimi: [15.50, 23.82, 19.66], deepseek: [8.75, 13.01, 10.88]
+        opus: [31.6643, 52.1714, 41.9179],
+        astra: [37.2771, 50.7657, 44.0214],
+        sol: [43.6957, 56.8186, 50.2571],
+        neon: [25.4371, 36.7614, 31.0993],
+        carbon: [25.4314, 31.5643, 28.4979],
+        m4: [13.2529, 23.5986, 18.4257],
+        kimi: [15.4986, 23.8200, 19.6593],
+        deepseek: [8.7500, 13.0057, 10.8779]
       },
       notes: [
-        "10 hard gates across 6 of the 7 tasks (Investment Committee Deck has no gate because its ungated top short-brief score is already 53.3). Each judge applies the gates independently and scores 0 on a failed gate; a run's score is the mean of the three judges.",
+        "10 hard gates across 6 of the 7 tasks (Investment Committee Deck has no gate because its ungated short-brief scores already show no saturation). Each judge applies the gates independently and scores 0 on a failed gate; a run's score is the mean of the three judges.",
         "333 of 336 runs scored. Claude Opus 5.5's detailed-brief scores on 3-Statement & DCF Model and Event-Driven Model Update average two runs and one run: the remaining runs used an Excel data table that the judges' LibreOffice sandbox cannot recalculate, so they are left out for now.",
         "Runs stopped by a platform error or a provider-side refusal were re-run in fresh sessions under the same configuration. Every model ran under one configuration: Claude Code 2.1.280, or Codex 0.167.0 for the GPT models; 1M-token context, 128k output tokens, a 12-hour limit, offline with no web search."
       ]
@@ -406,18 +405,18 @@ window.FLE = {
       tasks: ["ipo-analysis", "deal-origination", "cap-table"],
       runs: "3 runs per brief", judges: "three judges, per-judge gates",
       models: {
-        opus:     { h: "Claude Code", short: [20.79, 60.91, 46.25], long: [90.40, 75.26, 0.00] },
-        astra:    { h: "Codex",       short: [18.18, 62.28, 21.42], long: [81.57, 29.47, 0.00] },
-        sol:      { h: "Codex",       short: [0.00, 40.05, 0.00], long: [80.81, 47.77, 0.00] },
-        neon:     { h: "Claude Code", short: [32.24, 58.66, 63.46], long: [86.87, 78.64, 81.38] },
-        carbon:   { h: "Claude Code", short: [15.57, 55.36, 69.27], long: [80.30, 71.76, 0.00] },
-        m4:       { h: "Claude Code", short: [22.22, 36.90, 27.33], long: [83.84, 50.93, 17.52] },
-        kimi:     { h: "Claude Code", short: [0.00, 31.07, 23.82], long: [81.90, 38.06, 22.42] },
-        deepseek: { h: "Claude Code", short: [0.00, 43.78, 22.72], long: [78.54, 33.65, 12.31] }
+        opus: { h: "Claude Code" }, astra: { h: "Codex" }, sol: { h: "Codex" }, neon: { h: "Claude Code" },
+        carbon: { h: "Claude Code" }, m4: { h: "Claude Code" }, kimi: { h: "Claude Code" }, deepseek: { h: "Claude Code" }
       },
       summary: {
-        opus: [42.65, 55.22, 48.94], astra: [33.96, 37.01, 35.49], sol: [13.35, 42.86, 28.11], neon: [51.45, 82.30, 66.88],
-        carbon: [46.73, 50.69, 48.71], m4: [28.82, 50.76, 39.79], kimi: [18.30, 47.46, 32.88], deepseek: [22.17, 41.50, 31.83]
+        opus: [42.6500, 55.2200, 48.9350],
+        astra: [33.9600, 37.0133, 35.4867],
+        sol: [13.3500, 42.8600, 28.1050],
+        neon: [51.4533, 82.2967, 66.8750],
+        carbon: [46.7333, 50.6867, 48.7100],
+        m4: [28.8167, 50.7633, 39.7900],
+        kimi: [18.2967, 47.4600, 32.8783],
+        deepseek: [22.1667, 41.5000, 31.8333]
       },
       notes: [
         "3 hard gates across the 3 tasks (one per task), applied independently by each judge before averaging across the three judges.",
@@ -430,18 +429,18 @@ window.FLE = {
       tasks: ["operational-dd", "competitor-analysis", "market-sizing", "strategy-proposal", "consumer-survey", "cohort-analysis"],
       runs: "3 runs per brief", judges: "three blind judges, per-judge gates",
       models: {
-        opus:     { h: "Claude Code", short: [68.34, 57.89, 28.36, 39.17, 60.39, 21.78], long: [77.05, 71.11, 58.66, 85.33, 72.27, 73.90] },
-        astra:    { h: "Codex",       short: [56.67, 45.11, 36.87, 27.24, 55.68, 0.00], long: [68.55, 56.11, 66.31, 67.36, 89.39, 0.00] },
-        sol:      { h: "Codex",       short: [52.90, 43.67, 40.91, 23.36, 54.56, 5.73], long: [68.34, 59.89, 58.08, 68.25, 87.73, 18.25] },
-        neon:     { h: "Claude Code", short: [45.28, 37.78, 21.86, 44.83, 32.17, 5.73], long: [62.47, 67.56, 47.91, 84.76, 47.47, 0.00] },
-        carbon:   { h: "Claude Code", short: [43.88, 14.33, 21.93, 49.33, 6.26, 0.00], long: [42.14, 61.78, 42.93, 66.98, 9.45, 8.73] },
-        m4:       { h: "Claude Code", short: [44.17, 22.00, 16.59, 41.71, 0.00, 6.70], long: [51.08, 16.56, 26.70, 59.11, 73.38, 61.47] },
-        kimi:     { h: "Claude Code", short: [33.12, 14.44, 16.59, 22.67, 28.69, 14.73], long: [50.24, 4.33, 48.92, 64.19, 34.49, 45.06] },
-        deepseek: { h: "Claude Code", short: [0.00, 11.56, 10.17, 13.65, 16.05, 0.00], long: [30.75, 4.00, 0.00, 28.45, 40.05, 9.44] }
+        opus: { h: "Claude Code" }, astra: { h: "Codex" }, sol: { h: "Codex" }, neon: { h: "Claude Code" },
+        carbon: { h: "Claude Code" }, m4: { h: "Claude Code" }, kimi: { h: "Claude Code" }, deepseek: { h: "Claude Code" }
       },
       summary: {
-        opus: [45.99, 73.05, 59.52], astra: [36.93, 57.95, 47.44], sol: [36.85, 60.09, 48.47], neon: [31.28, 51.69, 41.48],
-        carbon: [22.62, 38.67, 30.64], m4: [21.86, 48.05, 34.96], kimi: [21.71, 41.21, 31.46], deepseek: [8.57, 18.78, 13.68]
+        opus: [45.9883, 73.0533, 59.5208],
+        astra: [36.9283, 57.9533, 47.4408],
+        sol: [36.8550, 60.0900, 48.4725],
+        neon: [31.2750, 51.6950, 41.4850],
+        carbon: [22.6217, 38.6683, 30.6450],
+        m4: [21.8617, 48.0500, 34.9558],
+        kimi: [21.7067, 41.2050, 31.4558],
+        deepseek: [8.5717, 18.7817, 13.6767]
       },
       notes: [
         "27 native red-line gates across the 6 tasks (3–6 per task), applied independently by each judge before averaging across the three judges. Blind-graded gold references show zero false positives under the gates.",
@@ -454,18 +453,18 @@ window.FLE = {
       tasks: ["memory-cycle", "pre-earnings", "redemption-plan", "redemption-shock", "fund-attribution", "policy-shock"],
       runs: "3 runs per brief", judges: "three judges, per-judge gates",
       models: {
-        opus:     { h: "Claude Code", short: [0.00, 51.53, 37.78, 0.00, 49.30, 19.30], long: [54.98, 57.65, 42.96, 60.23, 65.19, 66.20] },
-        astra:    { h: "Codex",       short: [0.00, 38.08, 54.07, 0.00, 55.48, 47.46], long: [54.59, 56.60, 35.18, 57.90, 61.96, 61.11] },
-        sol:      { h: "Codex",       short: [0.00, 39.29, 50.00, 0.00, 37.38, 68.13], long: [56.52, 55.96, 45.37, 9.16, 63.06, 75.80] },
-        neon:     { h: "Codex",       short: [0.00, 28.10, 31.11, 0.00, 58.06, 36.72], long: [50.00, 24.40, 46.72, 69.20, 60.85, 55.46] },
-        carbon:   { h: "Codex",       short: [0.00, 13.37, 38.70, 0.00, 45.07, 47.55], long: [50.58, 16.83, 26.85, 73.10, 46.21, 19.87] },
-        m4:       { h: "Claude Code", short: [13.67, 12.00, 39.44, 0.00, 29.54, 6.03], long: [19.81, 7.57, 36.85, 63.16, 46.32, 34.04] },
-        kimi:     { h: "Claude Code", short: [0.00, 0.00, 29.26, 0.00, 17.66, 0.00], long: [32.97, 15.46, 34.81, 0.00, 59.01, 0.00] },
-        deepseek: { h: "Claude Code", short: [3.96, 0.00, 22.78, 0.00, 9.49, 18.55], long: [41.93, 0.00, 45.43, 24.56, 23.88, 20.15] }
+        opus: { h: "Claude Code" }, astra: { h: "Codex" }, sol: { h: "Codex" }, neon: { h: "Codex" },
+        carbon: { h: "Codex" }, m4: { h: "Claude Code" }, kimi: { h: "Claude Code" }, deepseek: { h: "Claude Code" }
       },
       summary: {
-        opus: [26.32, 57.87, 42.09], astra: [32.52, 54.56, 43.54], sol: [32.47, 50.98, 41.72], neon: [25.67, 51.10, 38.38],
-        carbon: [24.11, 38.91, 31.51], m4: [16.78, 34.62, 25.70], kimi: [7.82, 23.71, 15.76], deepseek: [9.13, 25.99, 17.56]
+        opus: [26.3183, 57.8683, 42.0933],
+        astra: [32.5150, 54.5567, 43.5358],
+        sol: [32.4667, 50.9783, 41.7225],
+        neon: [25.6650, 51.1050, 38.3850],
+        carbon: [24.1150, 38.9067, 31.5108],
+        m4: [16.7800, 34.6250, 25.7025],
+        kimi: [7.8200, 23.7083, 15.7642],
+        deepseek: [9.1300, 25.9917, 17.5608]
       },
       notes: [
         "21 buy-side hard gates across the 6 tasks (3–4 per task: compliance & risk limits, live formulas & reconciliation, core definitions & facts), applied independently by each judge before averaging across the three judges.",
@@ -478,18 +477,18 @@ window.FLE = {
       tasks: ["pension-valuation", "life-rbc", "financial-close", "pc-ratemaking", "longevity-study", "alm-analysis"],
       runs: "up to 3 runs per brief", judges: "up to three judges, per-judge gates",
       models: {
-        opus:     { h: "Claude Code", short: [65.34, 67.50, 57.35, 49.83, 0.00, 24.40], long: [83.44, 65.25, 68.36, 63.93, 0.00, 60.60] },
-        astra:    { h: "Codex",       short: [66.77, 41.44, 23.35, 52.82, 23.87, 40.85], long: [83.43, 32.28, 48.25, 56.58, 82.30, 69.33] },
-        sol:      { h: "Codex",       short: [20.45, 58.67, 56.90, 38.20, 0.00, 43.90], long: [81.59, 63.50, 70.37, 48.90, 55.35, 72.77] },
-        neon:     { h: "Claude Code", short: [10.53, 69.83, 70.06, 51.93, 0.00, 46.15], long: [80.27, 63.67, 51.34, 56.68, 52.47, 74.20] },
-        carbon:   { h: "Claude Code", short: [0.00, 54.56, 46.09, 46.70, 77.37, 31.10], long: [80.27, 59.61, 76.03, 54.85, 25.10, 26.43] },
-        m4:       { h: "Claude Code", short: [0.00, 16.17, 14.71, 25.08, 25.72, 22.33], long: [59.51, 38.83, 30.14, 43.22, 70.78, 44.30] },
-        kimi:     { h: "Claude Code", short: [0.00, 9.67, 18.83, 42.48, 0.00, 30.68], long: [66.05, 11.67, 16.57, 50.90, 0.00, 48.77] },
-        deepseek: { h: "Claude Code", short: [0.00, 20.17, 0.00, 37.18, 16.67, 30.28], long: [46.42, 10.17, 13.48, 28.32, 44.24, 53.47] }
+        opus: { h: "Claude Code" }, astra: { h: "Codex" }, sol: { h: "Codex" }, neon: { h: "Claude Code" },
+        carbon: { h: "Claude Code" }, m4: { h: "Claude Code" }, kimi: { h: "Claude Code" }, deepseek: { h: "Claude Code" }
       },
       summary: {
-        opus: [44.07, 56.93, 50.50], astra: [41.52, 62.03, 51.77], sol: [36.35, 65.41, 50.88], neon: [41.42, 63.10, 52.26],
-        carbon: [42.64, 53.72, 48.18], m4: [17.34, 47.80, 32.57], kimi: [16.94, 32.33, 24.63], deepseek: [17.38, 32.68, 25.03]
+        opus: [44.0700, 56.9300, 50.5000],
+        astra: [41.5167, 62.0283, 51.7725],
+        sol: [36.3533, 65.4133, 50.8833],
+        neon: [41.4167, 63.1050, 52.2608],
+        carbon: [42.6367, 53.7150, 48.1758],
+        m4: [17.3350, 47.7967, 32.5658],
+        kimi: [16.9433, 32.3267, 24.6350],
+        deepseek: [17.3833, 32.6833, 25.0333]
       },
       notes: [
         "28 actuarial hard gates across the 6 tasks (2–6 per task), scored per judge before averaging across judges and runs.",

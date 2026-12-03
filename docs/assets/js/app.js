@@ -74,11 +74,8 @@
       f2text: "Same task, same rubric: scores jump once the method is spelled out. That gap is the financial sense models do not yet bring on their own.",
       f3k: "Short-brief spread, first to last",
       f3text: function (o) { return "Wide gaps between the strongest and weakest model in every vertical (" + o + "). The benchmark separates models at the frontier instead of saturating."; },
-      f4k: function (t) { return "Hardest scored task · " + t + " · short brief"; },
-      f4a: "The average across models on the hardest task. ",
-      f4ms: "Building a market from scratch out of contradictory expert calls, two prospectus versions and screenshots is still far out of reach. ",
-      f4rs: "Under hard gates, no model cleared all three execution and audit checks from the short brief alone. ",
-      f4b: function (v) { return "Even with the detailed brief the average reaches only " + v + "."; },
+      f4k: function (v) { return "Hardest vertical · " + v + " · short brief"; },
+      f4text: function (l, others) { return "The eight-model short-brief mean in the toughest vertical, rising to " + l + " on the detailed brief. Other vertical means: " + others + "."; },
       f5num: "different leaders", f5k: "Short-brief leader by vertical", colon: ": ",
       paren: function (v) { return " (" + v + ")"; },
       f5tail: ". No model leads everywhere; each vertical exposes different strengths and blind spots.",
@@ -132,11 +129,8 @@
       f2text: "同一任务、同一评分细则：一旦把方法讲清楚，分数就大幅上升。这段差距，正是模型自己还拿不出来的金融判断力。",
       f3k: "短版首尾分差",
       f3text: function (o) { return "每个板块中，最强与最弱模型之间都有明显差距（" + o + "）。这个基准能把前沿模型区分开，而不是趋于饱和。"; },
-      f4k: function (t) { return "最难的已评分任务 · " + t + " · 短版"; },
-      f4a: "这是各模型在最难任务上的平均分。",
-      f4ms: "要从相互矛盾的专家访谈、两版招股书和截图中从零搭出一个市场模型，目前仍远远做不到。",
-      f4rs: "在硬门禁下，仅靠短版说明，没有一个模型能同时通过三项执行与核验底线。",
-      f4b: function (v) { return "即使给出详版说明，平均分也只有 " + v + "。"; },
+      f4k: function (v) { return "最难板块 · " + v + " · 短版"; },
+      f4text: function (l, others) { return "八个模型在最难板块上的短版均分，给出详版说明后升至 " + l + "。其余板块短版均分：" + others + "。"; },
       f5num: "个不同的第一名", f5k: "各板块短版第一名", colon: "：",
       paren: function (v) { return "（" + v + "）"; },
       f5tail: "。没有哪个模型在所有板块都领先，每个板块暴露出的长处和盲区各不相同。",
@@ -173,47 +167,24 @@
   /* scored verticals, in the order of F.verticals (PE & Fundamental Research, IBD, AM & Risk, Consulting & CDD, Insurance) */
   var DOMAINS = F.verticals.map(function (v) { return v.id; }).filter(function (d) { return F.scores[d]; });
 
-  /* per-task score lookup */
-  var TS = {};
-  DOMAINS.forEach(function (d) {
-    var S = F.scores[d];
-    S.tasks.forEach(function (tid, i) {
-      var o = { domain: d, short: {}, long: {} };
-      Object.keys(S.models).forEach(function (mid) {
-        o.short[mid] = S.models[mid].short[i];
-        o.long[mid] = S.models[mid].long[i];
-      });
-      o.meanShort = mean(vals(o.short));
-      o.meanLong = mean(vals(o.long));
-      TS[tid] = o;
-    });
-  });
-
-  /* overall = mean over every scored task, so each task counts equally and a vertical weighs in
-     proportion to its number of tasks. As within a vertical, a task without a valid score for a
-     model is left out of that model's mean. Average = mean of the short and detailed scores. */
+  /* overall = task-weighted mean of the vertical summaries (every task counts equally, so each
+     vertical weighs in proportion to its number of tasks). Per-task scores are not published. */
   function overallSummary() {
     var res = {};
     F.models.forEach(function (m) {
-      var s = [], l = [];
+      var ws = 0, wl = 0, ns = 0, nl = 0;
       DOMAINS.forEach(function (d) {
-        var r = F.scores[d].models[m.id];
-        if (r) { s = s.concat(r.short || []); l = l.concat(r.long || []); }
+        var sc = F.scores[d], sm = sc.summary[m.id], w = sc.tasks.length;
+        if (!sm) return;
+        if (sm[0] != null) { ws += sm[0] * w; ns += w; }
+        if (sm[1] != null) { wl += sm[1] * w; nl += w; }
       });
-      var ms = mean(s), ml = mean(l);
+      var ms = ns ? ws / ns : null, ml = nl ? wl / nl : null;
       res[m.id] = [ms, ml, ms != null && ml != null ? (ms + ml) / 2 : null];
     });
     return res;
   }
-  /* scored verticals where some model has no valid score on a task (named in the overall notes) */
-  function gapVerticals() {
-    return DOMAINS.filter(function (d) {
-      var sc = F.scores[d];
-      return Object.keys(sc.models).some(function (mid) {
-        return (sc.models[mid].short || []).concat(sc.models[mid].long || []).some(function (v) { return v == null; });
-      });
-    });
-  }
+  function gapVerticals() { return []; }
   function summaryFor(tab) { return tab === "overall" ? overallSummary() : F.scores[tab].summary; }
 
   /* colour scale for heatmap cells */
@@ -337,22 +308,17 @@
     }).join("");
   }
   function cardHTML(t) {
-    var v = V[t.v], sc = TS[t.id];
+    var v = V[t.v];
     var meta = deliverChips(t) +
       (t.workspace && t.workspace.files ? '<span class="dchip files">' + S.filesChip(t.workspace.files) + "</span>" : "") +
       (t.rounds ? '<span class="dchip rounds">' + S.roundsChip(t.rounds) + "</span>" : "") +
       (t.rubric && t.rubric.items ? '<span class="dchip files">' + S.itemsChip(t.rubric.items) + "</span>" : "");
-    var scores = sc
-      ? '<div class="tcard-scores" aria-label="' + esc(S.avgAria) + '">' +
-        '<div class="sbar"><span>' + S.short + '</span><span class="sbar-track"><span class="sbar-fill" data-w="' + fmt(sc.meanShort, 2) + '"></span></span><span class="sbar-val">' + fmt(sc.meanShort) + "</span></div>" +
-        '<div class="sbar long"><span>' + S.detailed + '</span><span class="sbar-track"><span class="sbar-fill" data-w="' + fmt(sc.meanLong, 2) + '"></span></span><span class="sbar-val">' + fmt(sc.meanLong) + "</span></div></div>"
-      : '<div class="tcard-pending">' + S.scoresSoon + "</div>";
     return '<a class="tcard reveal" href="#task/' + t.id + '" style="--vc:' + v.color + '">' +
       '<div class="tcard-top"><span class="tcard-v">' + esc(v.short) + "</span><span>" + esc(typesOf(t).join(" · ")) + "</span></div>" +
       '<h3 class="tcard-title">' + esc(t.title) + "</h3>" +
       '<p class="tcard-fam">' + esc(t.family) + " · " + esc(marketsOf(t).join(S.listSep)) + "</p>" +
       '<p class="tcard-sum">' + esc(t.summary) + "</p>" +
-      '<div class="tcard-meta">' + meta + "</div>" + scores + "</a>";
+      '<div class="tcard-meta">' + meta + "</div></a>";
   }
   function matches(t) {
     if (state.v !== "all" && t.v !== state.v) return false;
@@ -384,7 +350,7 @@
     var list = F.tasks.filter(matches);
     var grid = $("#task-grid");
     grid.innerHTML = list.length ? list.map(cardHTML).join("") : '<div class="empty">' + S.noMatch + "</div>";
-    var scored = list.filter(function (t) { return TS[t.id]; }).length;
+    var scored = list.filter(function (t) { return V[t.v] && V[t.v].scored; }).length;
     $("#task-count").textContent = S.count(list.length, scored, list.length - scored);
     observe(grid);
   }
@@ -405,7 +371,7 @@
   /* ---------------- task dialog ---------------- */
   var dlg = $("#task-dialog"), dlgInner = $("#td-inner");
   function taskDialogHTML(t) {
-    var v = V[t.v], sc = TS[t.id];
+    var v = V[t.v];
     var tags = typesOf(t).map(function (x) { return '<span class="td-tag type">' + esc(x) + "</span>"; }).join("") +
       marketsOf(t).map(function (x) { return '<span class="td-tag">' + esc(x) + "</span>"; }).join("") +
       (t.rounds ? '<span class="td-tag">' + S.decisionRounds(t.rounds) + "</span>" : "");
@@ -432,24 +398,9 @@
       '<div class="td-fact"><p class="td-k">' + S.kRubric + '</p><div class="v">' + (rub ? (rub.items ? rub.items + "<small>" + S.itemsWord + "</small>" : rub.points + "<small>" + S.pointsWord + "</small>") : S.inCalib) + "</div><p>" +
       (rub ? (rub.items ? S.rubricPts(rub.points) : S.rubricBin) : S.rubricPending) + "</p></div></div>";
 
-    var scores = "";
-    if (sc) {
-      var rows = F.models.map(function (m) { return { m: m, s: sc.short[m.id], l: sc.long[m.id] }; })
-        .filter(function (r) { return r.s != null || r.l != null; })
-        .sort(function (a, b) { return (b.s == null ? -1 : b.s) - (a.s == null ? -1 : a.s); });
-      scores = '<div><p class="td-k">' + S.kScores(fmt(sc.meanShort), fmt(sc.meanLong)) + '</p><div class="td-scores">' +
-        '<div class="tds-row th"><span>' + S.model + "</span><span></span><span>" + S.short + "</span><span>" + S.detailed + "</span></div>" +
-        rows.map(function (r) {
-          return '<div class="tds-row"><span class="tds-name"><span class="lb-dot" style="--mc:' + r.m.color + '"></span>' + esc(r.m.name) + "</span>" +
-            '<span class="tds-bars"><i class="s" style="width:' + (r.s || 0) + '%"></i><i class="l" style="width:' + (r.l || 0) + '%"></i></span>' +
-            '<span class="tds-v">' + fmt(r.s) + '</span><span class="tds-v l">' + fmt(r.l) + "</span></div>";
-        }).join("") + "</div></div>";
-    } else {
-      scores = '<div class="tcard-pending">' + S.vertPending + "</div>";
-    }
     var note = t.note ? '<p class="td-foot">' + esc(t.note) + "</p>" : "";
     var foot = '<p class="td-foot">' + S.dlgFoot + "</p>";
-    return head + '<div class="td-body" style="--vc:' + v.color + '"><div class="td-cols">' + briefBlock + second + "</div>" + facts + hardBlock + scores + note + foot + "</div>";
+    return head + '<div class="td-body" style="--vc:' + v.color + '"><div class="td-cols">' + briefBlock + second + "</div>" + facts + hardBlock + note + foot + "</div>";
   }
   function openTask(id) {
     var t = T[id]; if (!t) return;
@@ -510,29 +461,7 @@
     return '<div class="lb-table" role="table">' + head + body + "</div>" +
       '<p class="lb-caption">' + esc(S.ranked(BRIEF_LABEL[lb.brief])) + '<span class="lb-cap-bar">' + esc(S.capBar) + "</span></p>";
   }
-  function cellVal(sc, mid) {
-    if (lb.brief === "short") return sc.short[mid];
-    if (lb.brief === "long") return sc.long[mid];
-    var s = sc.short[mid], l = sc.long[mid];
-    return s != null && l != null ? (s + l) / 2 : null;
-  }
-  function heatDomain(d, order) {
-    var S = F.scores[d];
-    var head = "<tr><th>" + STR[LANG].model + "</th>" + S.tasks.map(function (tid) {
-      return '<th><a href="#task/' + tid + '">' + esc(T[tid].title) + "</a></th>";
-    }).join("") + "</tr>";
-    var body = order.map(function (mid) {
-      return "<tr><th>" + esc(M[mid].name) + "</th>" + S.tasks.map(function (tid) {
-        var v = cellVal(TS[tid], mid), c = heat(v);
-        return '<td><div class="heat-cell" style="background:' + c.bg + ";color:" + c.fg + '">' + fmt(v) + "</div></td>";
-      }).join("") + "</tr>";
-    }).join("");
-    var foot = "<tr><th>" + STR[LANG].modelMean + "</th>" + S.tasks.map(function (tid) {
-      var sc = TS[tid], v = lb.brief === "short" ? sc.meanShort : lb.brief === "long" ? sc.meanLong : mean([sc.meanShort, sc.meanLong]);
-      return '<td><div class="heat-cell">' + fmt(v) + "</div></td>";
-    }).join("") + "</tr>";
-    return '<table class="heat-tasks"><thead>' + head + "</thead><tbody>" + body + "</tbody><tfoot>" + foot + "</tfoot></table>";
-  }
+
   function heatOverall(order) {
     var idx = BRIEF_IDX[lb.brief];
     var head = "<tr><th>" + S.model + "</th>" + DOMAINS.map(function (d) { return "<th>" + esc(V[d].short) + "</th>"; }).join("") + "<th>" + S.allTasks + "</th></tr>";
@@ -568,10 +497,12 @@
       : S.domainMeta(F.scores[lb.tab].tasks.length, esc(F.scores[lb.tab].runs), esc(F.scores[lb.tab].judges));
     var notes = isOverall ? S.overallNotes(nTasks, DOMAINS.map(function (d) { return S.wCount(V[d].short, F.scores[d].tasks.length); }), gapVerticals().map(function (d) { return V[d].short; }))
       : F.scores[lb.tab].notes.concat([S.scoreNote]);
-    var heatHTML = isOverall ? heatOverall(order) : heatDomain(lb.tab, order);
+    var heatBlock = isOverall
+      ? '<div class="heat-wrap"><div class="heat-title"><h3>' + S.byVertical + ' <span style="font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:.04em">· ' + esc(S.lower(BRIEF_LABEL[lb.brief])) + "</span></h3>" + '<span class="heat-scale">0<i></i>100</span></div><div class="heat">' + heatOverall(order) + "</div></div>"
+      : "";
     panel.innerHTML = '<div class="lb-head"><div><p class="lb-title">' + title + '</p></div><p class="lb-meta">' + meta + "</p></div>" +
       lbTable(summary, isOverall ? null : lb.tab) +
-      '<div class="heat-wrap"><div class="heat-title"><h3>' + (isOverall ? S.byVertical : S.byTask) + ' <span style="font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:.04em">· ' + esc(S.lower(BRIEF_LABEL[lb.brief])) + "</span></h3>" + '<span class="heat-scale">0<i></i>100</span></div><div class="heat">' + heatHTML + "</div></div>" +
+      heatBlock +
       '<div class="lb-notes">' + notes.map(function (n) { return "<p>" + esc(n) + "</p>"; }).join("") + "</div>";
     observe(panel);
   }
@@ -647,8 +578,11 @@
       return { d: d, v: Math.max.apply(null, a) - Math.min.apply(null, a) };
     });
     var widest = spreads.reduce(function (a, b) { return b.v > a.v ? b : a; });
-    var hardest = null;
-    Object.keys(TS).forEach(function (tid) { if (!hardest || TS[tid].meanShort < TS[hardest].meanShort) hardest = tid; });
+    var vMeans = DOMAINS.map(function (d) {
+      var a = vals(F.scores[d].summary);
+      return { d: d, s: mean(a.map(function (x) { return x[0]; })), l: mean(a.map(function (x) { return x[1]; })) };
+    });
+    var hardestV = vMeans.reduce(function (a, b) { return b.s < a.s ? b : a; });
     var gmax = Math.max.apply(null, gaps.map(function (g) { return g.v; }));
 
     var cards = [];
@@ -658,8 +592,8 @@
       gaps.map(function (g) { return '<div class="fb"><span>' + esc(V[g.d].short) + '</span><span class="fb-track"><span class="fb-fill" data-w="' + (g.v / gmax * 100).toFixed(1) + '"></span></span><span class="fb-val">+' + fmt(g.v) + "</span></div>"; }).join("") + "</div></article>");
     cards.push('<article class="fcard reveal"><p class="fcard-num">' + fmt(widest.v) + '<small>' + S.pointsUnit + '</small></p><p class="fcard-k">' + S.f3k + " · " + esc(V[widest.d].short) + '</p><p class="fcard-text">' +
       S.f3text(spreads.filter(function (s) { return s.d !== widest.d; }).map(function (s) { return esc(V[s.d].short) + " " + fmt(s.v); }).join(" · ")) + "</p></article>");
-    cards.push('<article class="fcard wide reveal"><p class="fcard-num">' + fmt(TS[hardest].meanShort) + '<small>/ 100</small></p><p class="fcard-k">' + S.f4k(esc(T[hardest].title)) + '</p><p class="fcard-text">' + S.f4a +
-      (hardest === "market-sizing" ? S.f4ms : hardest === "redemption-shock" ? S.f4rs : "") + S.f4b(fmt(TS[hardest].meanLong)) + "</p></article>");
+    cards.push('<article class="fcard wide reveal"><p class="fcard-num">' + fmt(hardestV.s) + '<small>/ 100</small></p><p class="fcard-k">' + S.f4k(esc(V[hardestV.d].short)) + '</p><p class="fcard-text">' +
+      S.f4text(fmt(hardestV.l), vMeans.filter(function (x) { return x.d !== hardestV.d; }).map(function (x) { return esc(V[x.d].short) + " " + fmt(x.s); }).join(" · ")) + "</p></article>");
     cards.push('<article class="fcard wide reveal"><p class="fcard-num">' + uniq(best.map(function (b) { return b.mid; })).length + '<small>' + S.f5num + '</small></p><p class="fcard-k">' + S.f5k + '</p><p class="fcard-text">' +
       best.map(function (b) { return "<b>" + esc(V[b.d].short) + "</b>" + S.colon + esc(M[b.mid].name) + S.paren(fmt(b.v)); }).join(" · ") +
       S.f5tail + "</p></article>");
