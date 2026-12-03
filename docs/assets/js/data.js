@@ -481,18 +481,18 @@ window.FLE = {
         carbon: { h: "Claude Code" }, m4: { h: "Claude Code" }, kimi: { h: "Claude Code" }, deepseek: { h: "Claude Code" }
       },
       summary: {
-        opus: [44.0700, 56.9300, 50.5000],
-        astra: [41.5167, 62.0283, 51.7725],
-        sol: [36.3533, 65.4133, 50.8833],
-        neon: [41.4167, 63.1050, 52.2608],
-        carbon: [42.6367, 53.7150, 48.1758],
-        m4: [17.3350, 47.7967, 32.5658],
-        kimi: [16.9433, 32.3267, 24.6350],
-        deepseek: [17.3833, 32.6833, 25.0333]
+        opus: [48.1161, 70.4083, 59.2622],
+        astra: [41.5167, 62.9006, 52.2086],
+        sol: [33.1294, 63.6400, 48.3847],
+        neon: [50.4383, 63.6550, 57.0467],
+        carbon: [42.6361, 62.9067, 52.7714],
+        m4: [17.4433, 48.0117, 32.7275],
+        kimi: [16.9433, 32.3256, 24.6344],
+        deepseek: [17.3833, 32.6817, 25.0325]
       },
       notes: [
         "28 actuarial hard gates across the 6 tasks (2–6 per task), scored per judge before averaging across judges and runs.",
-        "272 of 288 runs completed; all 96 cells (8 models × 6 tasks × 2 briefs) are now scored. Some cells for Claude Opus 5.5 currently average 1–2 completed runs while the remaining repeats and judge passes finish."
+        "273 of 288 runs completed; all 96 cells (8 models × 6 tasks × 2 briefs) are now scored. Some cells for Claude Opus 5.5 currently average 1–2 completed runs while the remaining repeats and judge passes finish."
       ]
     }
   },
