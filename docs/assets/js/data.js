@@ -500,20 +500,20 @@ window.FLE = {
   },
 
   comparison: {
-    columns: ["Real file deliverables", "Long-horizon work", "Messy multi-file workspace", "Seeded conflicts & stale versions", "Multiple finance verticals", "Paired short / detailed briefs"],
+    columns: ["Real file deliverables", "Long-horizon work", "Messy multi-file workspace", "Seeded conflicts & stale versions", "Multiple finance verticals", "Paired short / detailed briefs", "Hard-gated scoring"],
     rows: [
-      ["FinSearchComp",          ["n", "n", "n", "n", "n", "n"]],
-      ["Finance Agent v2.1",     ["n", "n", "n", "n", "n", "n"]],
-      ["BigFinanceBench",        ["n", "u", "p", "n", "p", "n"]],
-      ["BlueFin",                ["y", "p", "p", "n", "p", "n"]],
-      ["GAUGE v2",               ["y", "y", "p", "n", "n", "n"]],
-      ["FrontierFinance",        ["y", "y", "y", "n", "p", "n"]],
-      ["BankerToolBench v1.1",   ["y", "y", "y", "n", "n", "p"]],
-      ["ATLAS-Finance",          ["y", "y", "y", "y", "n", "p"]],
-      ["DAYJOB-Finance",         ["y", "y", "y", "y", "y", "n"]],
-      ["APEX-Agents",            ["p", "p", "y", "p", "n", "n"]],
-      ["GDPval",                 ["y", "y", "p", "n", "p", "p"]],
-      ["Finance-Last-Exam",      ["y", "y", "y", "y", "y", "y"]]
+      ["FinSearchComp",          ["n", "n", "n", "n", "n", "n", "n"]],
+      ["Finance Agent v2.1",     ["n", "n", "n", "n", "n", "n", "y"]],
+      ["BigFinanceBench",        ["n", "u", "p", "n", "p", "n", "p"]],
+      ["BlueFin",                ["y", "p", "p", "n", "p", "n", "p"]],
+      ["GAUGE v2",               ["y", "y", "p", "n", "n", "n", "y"]],
+      ["FrontierFinance",        ["y", "y", "y", "n", "p", "n", "y"]],
+      ["BankerToolBench v1.1",   ["y", "y", "y", "n", "n", "p", "y"]],
+      ["ATLAS-Finance",          ["y", "y", "y", "y", "n", "p", "y"]],
+      ["DAYJOB-Finance",         ["y", "y", "y", "y", "y", "n", "p"]],
+      ["APEX-Agents",            ["p", "p", "y", "p", "n", "n", "p"]],
+      ["GDPval",                 ["y", "y", "p", "n", "p", "p", "n"]],
+      ["Finance-Last-Exam",      ["y", "y", "y", "y", "y", "y", "y"]]
     ]
   }
 };
