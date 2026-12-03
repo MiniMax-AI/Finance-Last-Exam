@@ -34,7 +34,15 @@
       itemsChip: function (n) { return n + " rubric items"; },
       avgAria: "Average across models", short: "Short", detailed: "Detailed", average: "Average",
       scoresSoon: "Scores coming soon", listSep: ", ",
-      allVerticals: "All verticals", anyType: "Any work type", noMatch: "No task matches these filters.",
+      allVerticals: "All verticals", anyType: "All", noMatch: "No task matches these filters.",
+      resetFilters: "Reset filters", resetAll: "Reset all filters",
+      sortLabel: { files: "Most files", items: "Most rubric items" },
+      instAll: "All institutions", instPrev: "Previous institutions", instNext: "Next institutions",
+      instPause: "Pause carousel", instPlay: "Resume carousel",
+      voicePrev: "Previous quote", voiceNext: "Next quote",
+      lbNotesTitle: "Methodology & scoring notes",
+      instCats: { pe: "Buy-side mega-funds", ib: "Bulge-bracket banks", cdd: "Strategy consultancies", ins: "Insurers & reinsurers" },
+      instCatShort: { pe: "Buy-side", ib: "Banks", cdd: "Consulting", ins: "Insurance" },
       count: function (n, s, e) { return n + (n === 1 ? " task" : " tasks") + (e ? " · " + s + " scored · " + e + " in evaluation" : n ? " · all scored" : ""); },
       decisionRounds: function (n) { return n + " decision rounds"; }, close: "Close",
       kShortBrief: "The short brief · paraphrased", kAdds: "What the detailed brief adds", kHard: "What makes it hard",
@@ -69,16 +77,16 @@
       senseAria: "Short versus detailed brief scores by model",
       senseTip: function (n, s, l) { return n + ": short " + s + ", detailed " + l; },
       f1k: "Best short-brief score in any vertical",
-      f1text: function (list, left) { return "Given the brief a real MD would write, even the strongest model leaves " + left + "% of the expert-defined value on the table. Best by vertical: " + list + "."; },
+      f1text: function (left) { return "Given the brief a real MD would write, even the strongest model leaves " + left + "% of the expert-defined value on the table."; },
       pointsUnit: "points", f2k: "Average gain from the detailed brief",
       f2text: "Same task, same rubric: scores jump once the method is spelled out. That gap is the financial sense models do not yet bring on their own.",
-      f3k: "Short-brief spread, first to last",
-      f3text: function (o) { return "Wide gaps between the strongest and weakest model in every vertical (" + o + "). The benchmark separates models at the frontier instead of saturating."; },
-      f4k: function (v) { return "Hardest vertical · " + v + " · short brief"; },
-      f4text: function (l, others) { return "The eight-model short-brief mean in the toughest vertical, rising to " + l + " on the detailed brief. Other vertical means: " + others + "."; },
-      f5num: "different leaders", f5k: "Short-brief leader by vertical", colon: ": ",
-      paren: function (v) { return " (" + v + ")"; },
-      f5tail: ". No model leads everywhere; each vertical exposes different strengths and blind spots.",
+      f3k: "Widest short-brief gap",
+      f3text: "Wide gaps between the strongest and weakest model in every vertical — separating models at the frontier instead of saturating.",
+      f4k: function (v) { return "Hardest vertical · " + v; },
+      f4text: function (others) { return "The eight-model mean in the toughest vertical. Other vertical short-brief means: " + others + "."; },
+      f4ShortLab: "Short brief mean", f4LongLab: "Detailed brief mean",
+      f5num: "different leaders", f5k: "Short-brief leader by vertical",
+      f5lead: "No model leads everywhere; each vertical exposes different strengths and blind spots.",
       benchmark: "Benchmark", mxY: "Yes", mxP: "Partial", mxN: "No", mxU: "Not reported",
       copied: "Copied", copyBib: "Copy BibTeX"
     },
@@ -89,7 +97,15 @@
       itemsChip: function (n) { return n + " 条评分项"; },
       avgAria: "各模型平均分", short: "短版", detailed: "详版", average: "平均",
       scoresSoon: "评分即将公布", listSep: "、",
-      allVerticals: "全部板块", anyType: "全部工作类型", noMatch: "没有符合筛选条件的任务。",
+      allVerticals: "全部板块", anyType: "全部", noMatch: "没有符合筛选条件的任务。",
+      resetFilters: "重置筛选", resetAll: "重置全部筛选",
+      sortLabel: { files: "文件最多", items: "评分项最多" },
+      instAll: "全部机构", instPrev: "向左切换", instNext: "向右切换",
+      instPause: "暂停轮播", instPlay: "继续轮播",
+      voicePrev: "上一条观点", voiceNext: "下一条观点",
+      lbNotesTitle: "计分与评测说明",
+      instCats: { pe: "买方巨头", ib: "顶级投行", cdd: "战略咨询", ins: "保险与再保险" },
+      instCatShort: { pe: "买方巨头", ib: "顶级投行", cdd: "战略咨询", ins: "保险与再保险" },
       count: function (n, s, e) { return "共 " + n + " 个任务" + (e ? " · " + s + " 个已评分 · " + e + " 个评测中" : n ? " · 全部已评分" : ""); },
       decisionRounds: function (n) { return n + " 轮决策"; }, close: "关闭",
       kShortBrief: "短版说明 · 意译", kAdds: "详版说明补充了什么", kHard: "难点",
@@ -124,16 +140,16 @@
       senseAria: "各模型短版与详版说明得分对比",
       senseTip: function (n, s, l) { return n + "：短版 " + s + "，详版 " + l; },
       f1k: "各板块中短版说明的最高分",
-      f1text: function (list, left) { return "面对真实 MD 会写的那种简短说明，即便是最强的模型，也有 " + left + "% 的专家定义价值没能拿到。各板块最高分：" + list + "。"; },
+      f1text: function (left) { return "面对真实 MD 会写的那种简短说明，即便是最强的模型，也有 " + left + "% 的专家定义价值没能拿到。"; },
       pointsUnit: "分", f2k: "详版说明带来的平均提升",
       f2text: "同一任务、同一评分细则：一旦把方法讲清楚，分数就大幅上升。这段差距，正是模型自己还拿不出来的金融判断力。",
-      f3k: "短版首尾分差",
-      f3text: function (o) { return "每个板块中，最强与最弱模型之间都有明显差距（" + o + "）。这个基准能把前沿模型区分开，而不是趋于饱和。"; },
-      f4k: function (v) { return "最难板块 · " + v + " · 短版"; },
-      f4text: function (l, others) { return "八个模型在最难板块上的短版均分，给出详版说明后升至 " + l + "。其余板块短版均分：" + others + "。"; },
-      f5num: "个不同的第一名", f5k: "各板块短版第一名", colon: "：",
-      paren: function (v) { return "（" + v + "）"; },
-      f5tail: "。没有哪个模型在所有板块都领先，每个板块暴露出的长处和盲区各不相同。",
+      f3k: "最大板块首尾分差",
+      f3text: "每个板块中，最强与最弱模型之间都有明显差距，能够有效区分前沿模型，而非趋于饱和。",
+      f4k: function (v) { return "最难板块 · " + v; },
+      f4text: function (others) { return "八个模型在最难板块上的短版与详版均分对比。其余板块短版均分：" + others + "。"; },
+      f4ShortLab: "短版说明均分", f4LongLab: "详版说明均分",
+      f5num: "个不同的第一名", f5k: "各板块短版第一名",
+      f5lead: "没有哪个模型在所有板块都领先，每个板块暴露出的长处和盲区各不相同。",
       benchmark: "基准", mxY: "是", mxP: "部分", mxN: "否", mxU: "未报告",
       copied: "已复制", copyBib: "复制 BibTeX"
     }
@@ -187,15 +203,15 @@
   function gapVerticals() { return []; }
   function summaryFor(tab) { return tab === "overall" ? overallSummary() : F.scores[tab].summary; }
 
-  /* colour scale for heatmap cells */
-  var STOPS = [[0, [249, 238, 236]], [15, [248, 244, 235]], [30, [252, 233, 184]], [48, [168, 220, 196]], [65, [43, 174, 122]], [80, [14, 122, 82]]];
+  /* colour scale for heatmap cells (lively fresh mint-emerald) */
+  var STOPS = [[0, [255, 241, 240]], [15, [248, 248, 250]], [30, [230, 247, 240]], [48, [168, 228, 204]], [65, [58, 178, 132]], [80, [20, 134, 92]]];
   function heat(v) {
-    if (v == null) return { bg: "transparent", fg: "#9A9DA6" };
+    if (v == null) return { bg: "transparent", fg: "#A09CAE" };
     var x = Math.max(STOPS[0][0], Math.min(STOPS[STOPS.length - 1][0], v)), i = 0;
     while (i < STOPS.length - 2 && x > STOPS[i + 1][0]) i++;
     var a = STOPS[i], b = STOPS[i + 1], t = (x - a[0]) / (b[0] - a[0]);
     var c = a[1].map(function (ch, k) { return Math.round(ch + (b[1][k] - ch) * t); });
-    return { bg: "rgb(" + c.join(",") + ")", fg: v >= 66 ? "#FFFFFF" : "#16213A" };
+    return { bg: "rgb(" + c.join(",") + ")", fg: v >= 62 ? "#FFFFFF" : "#1C1B22" };
   }
 
   /* ---------------- nav ---------------- */
@@ -204,9 +220,8 @@
     if (window.scrollY < 30) { nav.classList.remove("is-solid", "is-ink"); return; }
     var el = document.elementFromPoint(window.innerWidth / 2, 80);
     var sec = el && el.closest ? el.closest("section, footer") : null;
-    var ink = !!sec && (sec.classList.contains("hero") || sec.classList.contains("section-ink") || sec.tagName === "FOOTER");
-    nav.classList.toggle("is-ink", ink);
-    nav.classList.toggle("is-solid", !ink);
+    nav.classList.remove("is-ink");
+    nav.classList.add("is-solid");
   }
   var ticking = false;
   window.addEventListener("scroll", function () {
@@ -223,8 +238,8 @@
     a.addEventListener("click", function () { nav.classList.remove("menu-open"); toggle.setAttribute("aria-expanded", "false"); });
   });
 
-  var SECTION_TO_LINK = { why: "#why", approach: "#approach", different: "#approach", coverage: "#tasks", tasks: "#tasks",
-    leaderboard: "#leaderboard", sense: "#sense", workspace: "#sense", rubrics: "#sense", findings: "#sense", compare: "#compare", "built-with": "#compare" };
+  var SECTION_TO_LINK = { leaderboard: "#leaderboard", findings: "#findings", why: "#why", approach: "#why", different: "#why",
+    coverage: "#tasks", tasks: "#tasks", sense: "#rubrics", workspace: "#rubrics", rubrics: "#rubrics", compare: "#compare", "built-with": "#compare" };
   if ("IntersectionObserver" in window) {
     var secObs = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
@@ -277,31 +292,75 @@
   }
 
   /* ---------------- taxonomy ---------------- */
-  function renderTaxonomy() {
-    $("#taxonomy").innerHTML = F.verticals.map(function (v) {
-      var tasks = F.tasks.filter(function (t) { return t.v === v.id; });
-      var fams = uniq(tasks.map(function (t) { return t.family; }));
-      var body = fams.map(function (f) {
-        return '<div class="tax-fam"><p class="tax-fam-name">' + esc(f) + "</p>" +
-          tasks.filter(function (t) { return t.family === f; }).map(function (t) {
-            return '<a class="tax-task" href="#task/' + t.id + '">' + esc(t.title) + "</a>";
-          }).join("") + "</div>";
-      }).join("");
-      return '<div class="tax-col" style="--vc:' + v.color + '"><div class="tax-head"><p class="tax-name">' + esc(v.name) +
-        '</p><div class="tax-sub"><span>' + S.nTasks(tasks.length) + '</span><span class="tax-status' + (v.scored ? " live" : "") + '">' +
-        (v.scored ? S.scored : S.inEval) + '</span></div><p class="tax-blurb">' + esc(v.blurb) + '</p></div><div class="tax-body">' + body + "</div></div>";
+  var taxTab = F.verticals[0] ? F.verticals[0].id : "pe";
+  function renderTaxPanel() {
+    var root = $("#taxonomy");
+    if (!root) return;
+    var active = F.verticals.filter(function (v) { return v.id === taxTab; })[0] || F.verticals[0];
+    var rail = F.verticals.map(function (v) {
+      var n = F.tasks.filter(function (t) { return t.v === v.id; }).length;
+      var on = v.id === active.id;
+      return '<button class="tax-nav" type="button" role="tab" data-tv="' + v.id + '" aria-selected="' + (on ? "true" : "false") + '" style="--vc:' + v.color + '">' +
+        '<span class="tax-nav-name">' + esc(v.name) + '</span>' +
+        '<span class="tax-nav-n">' + S.nTasks(n) + '</span></button>';
     }).join("");
+    var tasks = F.tasks.filter(function (t) { return t.v === active.id; });
+    var fams = uniq(tasks.map(function (t) { return t.family; }));
+    var famsHTML = fams.map(function (f) {
+      return '<div class="tax-fam"><p class="tax-fam-name">' + esc(f) + "</p>" +
+        tasks.filter(function (t) { return t.family === f; }).map(function (t) {
+          return '<a class="tax-task" href="#task/' + t.id + '"><span>' + esc(t.title) + '</span><span class="tax-arrow" aria-hidden="true">→</span></a>';
+        }).join("") + "</div>";
+    }).join("");
+    root.innerHTML = '<div class="tax-explorer" style="--vc:' + active.color + '">' +
+      '<div class="tax-rail" role="tablist" aria-orientation="vertical">' + rail + '</div>' +
+      '<div class="tax-pane" role="tabpanel">' +
+        '<div class="tax-pane-head">' +
+          '<h3>' + esc(active.name) + '</h3>' +
+          '<p class="tax-pane-blurb">' + esc(active.blurb) + '</p>' +
+        '</div>' +
+        '<div class="tax-fams">' + famsHTML + '</div>' +
+      '</div></div>';
+  }
+  function renderTaxonomy() {
+    renderTaxPanel();
+    var taxRoot = $("#taxonomy");
+    if (taxRoot && !taxRoot._bound) {
+      taxRoot._bound = true;
+      taxRoot.addEventListener("click", function (e) {
+        var btn = e.target.closest("[data-tv]");
+        if (!btn) return;
+        taxTab = btn.getAttribute("data-tv");
+        renderTaxPanel();
+      });
+    }
 
     var order = ["United States", "United Kingdom", "Europe", "Canada", "Bermuda", "Mainland China", "Hong Kong", "South Korea"];
     var counts = {};
     F.tasks.forEach(function (t) { t.markets.forEach(function (m) { counts[m] = (counts[m] || 0) + 1; }); });
-    $("#markets-list").innerHTML = order.filter(function (m) { return counts[m]; }).map(function (m) {
-      return esc(term("markets", m)) + ' <span style="color:var(--faint);font-family:var(--mono);font-size:12px">' + counts[m] + "</span>";
-    }).join(" · ");
+    var sortedMarkets = order.filter(function (m) { return counts[m]; }).sort(function (a, b) { return counts[b] - counts[a]; });
+    var maxM = Math.max.apply(null, sortedMarkets.map(function (m) { return counts[m]; })) || 1;
+    $("#markets-list").innerHTML = sortedMarkets.map(function (m) {
+      var pct = Math.max(4, Math.round((counts[m] / maxM) * 100));
+      return '<li><span class="cov-name">' + esc(term("markets", m)) + '</span><span class="cov-bar" aria-hidden="true"><i style="width:' + pct + '%"></i></span><span class="cov-val">' + counts[m] + "</span></li>";
+    }).join("");
+
+    var wtEl = $("#worktypes-list");
+    if (wtEl) {
+      var wtCounts = {};
+      F.tasks.forEach(function (t) { t.types.forEach(function (ty) { wtCounts[ty] = (wtCounts[ty] || 0) + 1; }); });
+      var sortedTypes = F.workTypes.slice().sort(function (a, b) { return (wtCounts[b] || 0) - (wtCounts[a] || 0); });
+      var maxW = Math.max.apply(null, sortedTypes.map(function (ty) { return wtCounts[ty] || 0; })) || 1;
+      wtEl.innerHTML = sortedTypes.map(function (ty) {
+        var v = wtCounts[ty] || 0;
+        var pct = Math.max(4, Math.round((v / maxW) * 100));
+        return '<li><span class="cov-name">' + esc(term("types", ty)) + '</span><span class="cov-bar" aria-hidden="true"><i style="width:' + pct + '%"></i></span><span class="cov-val">' + v + "</span></li>";
+      }).join("");
+    }
   }
 
   /* ---------------- task explorer ---------------- */
-  var state = { v: "all", type: "all", q: "" };
+  var state = { v: "all", type: "all", q: "", sort: "default" };
   function deliverChips(t) {
     return uniq(t.deliver.map(function (d) { return d[0]; })).map(function (k) {
       return '<span class="dchip">' + esc(F.deliverableTypes[k] || k) + "</span>";
@@ -314,44 +373,96 @@
       (t.rounds ? '<span class="dchip rounds">' + S.roundsChip(t.rounds) + "</span>" : "") +
       (t.rubric && t.rubric.items ? '<span class="dchip files">' + S.itemsChip(t.rubric.items) + "</span>" : "");
     return '<a class="tcard reveal" href="#task/' + t.id + '" style="--vc:' + v.color + '">' +
-      '<div class="tcard-top"><span class="tcard-v">' + esc(v.short) + "</span><span>" + esc(typesOf(t).join(" · ")) + "</span></div>" +
+      '<div class="tcard-top"><span class="tcard-v">' + esc(v.short) + "</span></div>" +
       '<h3 class="tcard-title">' + esc(t.title) + "</h3>" +
       '<p class="tcard-fam">' + esc(t.family) + " · " + esc(marketsOf(t).join(S.listSep)) + "</p>" +
       '<p class="tcard-sum">' + esc(t.summary) + "</p>" +
       '<div class="tcard-meta">' + meta + "</div></a>";
   }
+  function matchesQuery(t) {
+    if (!state.q) return true;
+    var hay = [t.title, t.family, t.summary, t.brief, V[t.v].name, V[t.v].short, t.types.join(" "), t.markets.join(" "),
+      t.deliver.map(function (d) { return (F.deliverableTypes[d[0]] || d[0]) + " " + d[1]; }).join(" "),
+      (t.hard || []).join(" "), (t.adds || []).join(" ")];
+    if (Z) hay.push(t.en.title, t.en.family, typesOf(t).join(" "), marketsOf(t).join(" "), V[t.v].en.name, V[t.v].en.short);
+    hay = hay.join(" ").toLowerCase();
+    var words = state.q.toLowerCase().split(/\s+/).filter(Boolean);
+    for (var i = 0; i < words.length; i++) if (hay.indexOf(words[i]) < 0) return false;
+    return true;
+  }
   function matches(t) {
     if (state.v !== "all" && t.v !== state.v) return false;
     if (state.type !== "all" && t.types.indexOf(state.type) < 0) return false;
-    if (state.q) {
-      var hay = [t.title, t.family, t.summary, t.brief, V[t.v].name, V[t.v].short, t.types.join(" "), t.markets.join(" "),
-        t.deliver.map(function (d) { return (F.deliverableTypes[d[0]] || d[0]) + " " + d[1]; }).join(" "),
-        (t.hard || []).join(" "), (t.adds || []).join(" ")];
-      if (Z) hay.push(t.en.title, t.en.family, typesOf(t).join(" "), marketsOf(t).join(" "), V[t.v].en.name, V[t.v].en.short);
-      hay = hay.join(" ").toLowerCase();
-      var words = state.q.toLowerCase().split(/\s+/).filter(Boolean);
-      for (var i = 0; i < words.length; i++) if (hay.indexOf(words[i]) < 0) return false;
-    }
-    return true;
+    return matchesQuery(t);
+  }
+  function sortTasks(list) {
+    if (state.sort === "default") return list;
+    return list.slice().sort(function (a, b) {
+      if (state.sort === "files") {
+        var fa = (a.workspace && a.workspace.files) || 0, fb = (b.workspace && b.workspace.files) || 0;
+        return fb - fa;
+      }
+      if (state.sort === "items") {
+        var ia = (a.rubric && a.rubric.items) || 0, ib = (b.rubric && b.rubric.items) || 0;
+        return ib - ia;
+      }
+      return 0;
+    });
   }
   function renderFilters() {
-    var vchips = [{ id: "all", label: S.allVerticals, n: F.tasks.length }].concat(F.verticals.map(function (v) {
-      return { id: v.id, label: v.short, n: F.tasks.filter(function (t) { return t.v === v.id; }).length, color: v.color };
+    var qPool = F.tasks.filter(matchesQuery);
+    var vPool = qPool.filter(function (t) { return state.v === "all" || t.v === state.v; });
+    var vtabs = [{ id: "all", label: S.allVerticals, n: qPool.length }].concat(F.verticals.map(function (v) {
+      return { id: v.id, label: v.short, n: qPool.filter(function (t) { return t.v === v.id; }).length, color: v.color };
     }));
-    $("#filter-vertical").innerHTML = vchips.map(function (c) {
-      return '<button class="chip' + (state.v === c.id ? " active" : "") + '" data-v="' + c.id + '"' + (c.color ? ' style="--vc:' + c.color + '"' : "") + ">" +
-        (c.color ? '<span class="chip-dot"></span>' : "") + esc(c.label) + ' <span class="chip-count">' + c.n + "</span></button>";
+    $("#filter-vertical").innerHTML = vtabs.map(function (c) {
+      var on = state.v === c.id;
+      return '<button class="vtab" role="tab" aria-selected="' + (on ? "true" : "false") + '" data-v="' + c.id + '"' + (c.color ? ' style="--vc:' + c.color + '"' : "") + ">" +
+        esc(c.label) + '<span class="vtab-n">' + c.n + "</span></button>";
     }).join("");
     $("#filter-type").innerHTML = ["all"].concat(F.workTypes).map(function (ty) {
-      return '<button class="chip sm' + (state.type === ty ? " active" : "") + '" data-type="' + ty + '">' + (ty === "all" ? esc(S.anyType) : esc(term("types", ty))) + "</button>";
+      var n = ty === "all" ? vPool.length : vPool.filter(function (t) { return t.types.indexOf(ty) >= 0; }).length;
+      var on = state.type === ty;
+      var label = ty === "all" ? S.anyType : term("types", ty);
+      return '<button class="wt-btn' + (on ? " active" : "") + (!on && n === 0 ? " is-zero" : "") + '" type="button" aria-pressed="' + (on ? "true" : "false") + '" data-type="' + ty + '" title="' + esc(label + " (" + n + ")") + '">' +
+        esc(label) + "</button>";
     }).join("");
+    var sortEl = $("#task-sort");
+    if (sortEl && sortEl.value !== state.sort) sortEl.value = state.sort;
+    var clearQ = $("#task-search-clear");
+    if (clearQ) clearQ.hidden = !state.q;
+  }
+  function renderActiveStatus() {
+    var tags = [];
+    if (state.v !== "all" && V[state.v]) tags.push({ k: "v", label: V[state.v].short });
+    if (state.type !== "all") tags.push({ k: "type", label: term("types", state.type) });
+    if (state.q) tags.push({ k: "q", label: "“" + state.q + "”" });
+    if (state.sort !== "default" && S.sortLabel[state.sort]) tags.push({ k: "sort", label: S.sortLabel[state.sort] });
+    var tagsEl = $("#task-active-tags");
+    if (tagsEl) {
+      tagsEl.innerHTML = tags.map(function (t) {
+        return '<button class="active-tag" type="button" data-clear="' + t.k + '">' + esc(t.label) + "<i>×</i></button>";
+      }).join("");
+    }
+    var resetEl = $("#task-reset");
+    if (resetEl) resetEl.hidden = tags.length === 0;
+    var statusEl = $("#task-status");
+    if (statusEl) statusEl.hidden = tags.length === 0;
+  }
+  function resetTaskFilters() {
+    state.v = "all"; state.type = "all"; state.q = ""; state.sort = "default";
+    var inp = $("#task-search"); if (inp) inp.value = "";
+    renderFilters(); renderTasks();
   }
   function renderTasks() {
-    var list = F.tasks.filter(matches);
+    var list = sortTasks(F.tasks.filter(matches));
     var grid = $("#task-grid");
-    grid.innerHTML = list.length ? list.map(cardHTML).join("") : '<div class="empty">' + S.noMatch + "</div>";
+    grid.innerHTML = list.length
+      ? list.map(cardHTML).join("")
+      : '<div class="empty"><p>' + S.noMatch + '</p><button class="empty-reset" type="button" data-reset-all="1">' + esc(S.resetAll) + "</button></div>";
     var scored = list.filter(function (t) { return V[t.v] && V[t.v].scored; }).length;
     $("#task-count").textContent = S.count(list.length, scored, list.length - scored);
+    renderActiveStatus();
     observe(grid);
   }
   $("#filter-vertical").addEventListener("click", function (e) {
@@ -360,12 +471,41 @@
   });
   $("#filter-type").addEventListener("click", function (e) {
     var b = e.target.closest("[data-type]"); if (!b) return;
-    state.type = b.getAttribute("data-type"); renderFilters(); renderTasks();
+    var next = b.getAttribute("data-type");
+    state.type = state.type === next && next !== "all" ? "all" : next;
+    renderFilters(); renderTasks();
   });
   var qTimer;
   $("#task-search").addEventListener("input", function (e) {
+    var val = e.target.value;
+    var clearQ = $("#task-search-clear");
+    if (clearQ) clearQ.hidden = !val.trim();
     clearTimeout(qTimer);
-    qTimer = setTimeout(function () { state.q = e.target.value.trim(); renderTasks(); }, 120);
+    qTimer = setTimeout(function () { state.q = val.trim(); renderFilters(); renderTasks(); }, 100);
+  });
+  var clearQBtn = $("#task-search-clear");
+  if (clearQBtn) clearQBtn.addEventListener("click", function () {
+    var inp = $("#task-search"); if (inp) { inp.value = ""; inp.focus(); }
+    state.q = ""; renderFilters(); renderTasks();
+  });
+  var sortSel = $("#task-sort");
+  if (sortSel) sortSel.addEventListener("change", function (e) {
+    state.sort = e.target.value; renderTasks();
+  });
+  var activeTagsEl = $("#task-active-tags");
+  if (activeTagsEl) activeTagsEl.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-clear]"); if (!b) return;
+    var k = b.getAttribute("data-clear");
+    if (k === "v") state.v = "all";
+    else if (k === "type") state.type = "all";
+    else if (k === "q") { state.q = ""; var inp = $("#task-search"); if (inp) inp.value = ""; }
+    else if (k === "sort") state.sort = "default";
+    renderFilters(); renderTasks();
+  });
+  var resetBtn = $("#task-reset");
+  if (resetBtn) resetBtn.addEventListener("click", resetTaskFilters);
+  $("#task-grid").addEventListener("click", function (e) {
+    if (e.target.closest("[data-reset-all]")) resetTaskFilters();
   });
 
   /* ---------------- task dialog ---------------- */
@@ -397,6 +537,7 @@
       t.deliver.map(function (d) { return '<span class="dchip" title="' + esc(d[1]) + '">' + esc(F.deliverableTypes[d[0]] || d[0]) + "</span>"; }).join("") + "</div><p>" + esc(t.deliver.map(function (d) { return d[1]; }).join(" · ")) + "</p></div>" +
       '<div class="td-fact"><p class="td-k">' + S.kRubric + '</p><div class="v">' + (rub ? (rub.items ? rub.items + "<small>" + S.itemsWord + "</small>" : rub.points + "<small>" + S.pointsWord + "</small>") : S.inCalib) + "</div><p>" +
       (rub ? (rub.items ? S.rubricPts(rub.points) : S.rubricBin) : S.rubricPending) + "</p></div></div>";
+
 
     var note = t.note ? '<p class="td-foot">' + esc(t.note) + "</p>" : "";
     var foot = '<p class="td-foot">' + S.dlgFoot + "</p>";
@@ -453,7 +594,7 @@
       var harness = domain ? (F.scores[domain].models[r.m.id] || {}).h : "";
       return '<div class="lb-row' + (i === 0 ? " top1" : "") + '" role="row" style="--mc:' + r.m.color + '">' +
         '<span class="lb-rank">' + (i + 1) + "</span>" +
-        '<span class="lb-model"><span class="lb-dot"></span><span><span class="lb-name">' + esc(r.m.name) + '</span><span class="lb-lab">' + esc(r.m.lab) +
+        '<span class="lb-model"><span><span class="lb-name">' + esc(r.m.name) + '</span><span class="lb-lab">' + esc(r.m.lab) +
         (harness ? ' · <span class="lb-harness">' + esc(harness) + "</span>" : "") + (r.m.note ? ' · <span class="lb-note">' + esc(r.m.note) + "</span>" : "") + "</span></span></span>" +
         '<span class="lb-bar" aria-hidden="true"><span class="lb-scale"><span class="lb-fill" data-w="' + val.toFixed(2) + '"></span></span></span>' +
         COLS.map(function (c, k) { return '<span class="lb-num' + (c[0] === lb.brief ? " on" : "") + '">' + fmt(r.s[k]) + "</span>"; }).join("") + "</div>";
@@ -472,7 +613,7 @@
         return '<td><div class="heat-cell" style="background:' + c.bg + ";color:" + c.fg + '">' + fmt(v) + "</div></td>";
       }).join("") + (function () { var v = ov[mid][idx], c = heat(v); return '<td><div class="heat-cell" style="background:' + c.bg + ";color:" + c.fg + ';font-weight:700">' + fmt(v) + "</div></td>"; })() + "</tr>";
     }).join("");
-    return "<table><thead>" + head + "</thead><tbody>" + body + "</tbody></table>";
+    return '<table class="heat-overall"><thead>' + head + "</thead><tbody>" + body + "</tbody></table>";
   }
   function renderLeaderboard() {
     renderTabs();
@@ -503,7 +644,9 @@
     panel.innerHTML = '<div class="lb-head"><div><p class="lb-title">' + title + '</p></div><p class="lb-meta">' + meta + "</p></div>" +
       lbTable(summary, isOverall ? null : lb.tab) +
       heatBlock +
-      '<div class="lb-notes">' + notes.map(function (n) { return "<p>" + esc(n) + "</p>"; }).join("") + "</div>";
+      '<div class="lb-notes-box"><p class="lb-notes-k">' + esc(S.lbNotesTitle) + '</p><ol class="lb-notes' + (notes.length === 3 ? " cols-3" : "") + '">' +
+        notes.map(function (n, i) { return '<li><span class="lb-note-n">' + (i < 9 ? "0" : "") + (i + 1) + "</span><span>" + esc(n) + "</span></li>"; }).join("") +
+      "</ol></div>";
     observe(panel);
   }
   $("#lb-tabs").addEventListener("click", function (e) {
@@ -587,16 +730,20 @@
 
     var cards = [];
     cards.push('<article class="fcard dark reveal"><p class="fcard-num">' + fmt(bestAll.v) + '<small>/ 100</small></p><p class="fcard-k">' + S.f1k + '</p><p class="fcard-text">' +
-      S.f1text(best.map(function (b) { return esc(V[b.d].short) + " " + fmt(b.v); }).join(" · "), Math.round(100 - bestAll.v)) + "</p></article>");
+      S.f1text(Math.round(100 - bestAll.v)) + '</p><ul class="fcard-list">' +
+      best.map(function (b) { return '<li' + (b.d === bestAll.d ? ' class="is-hi"' : '') + '><span>' + esc(V[b.d].short) + '</span><b>' + fmt(b.v) + '</b></li>'; }).join("") + "</ul></article>");
     cards.push('<article class="fcard reveal"><p class="fcard-num">+' + fmt(gapAll) + '<small>' + S.pointsUnit + '</small></p><p class="fcard-k">' + S.f2k + '</p><p class="fcard-text">' + S.f2text + '</p><div class="fcard-bars">' +
       gaps.map(function (g) { return '<div class="fb"><span>' + esc(V[g.d].short) + '</span><span class="fb-track"><span class="fb-fill" data-w="' + (g.v / gmax * 100).toFixed(1) + '"></span></span><span class="fb-val">+' + fmt(g.v) + "</span></div>"; }).join("") + "</div></article>");
     cards.push('<article class="fcard reveal"><p class="fcard-num">' + fmt(widest.v) + '<small>' + S.pointsUnit + '</small></p><p class="fcard-k">' + S.f3k + " · " + esc(V[widest.d].short) + '</p><p class="fcard-text">' +
-      S.f3text(spreads.filter(function (s) { return s.d !== widest.d; }).map(function (s) { return esc(V[s.d].short) + " " + fmt(s.v); }).join(" · ")) + "</p></article>");
+      S.f3text + '</p><ul class="fcard-list">' +
+      spreads.map(function (s) { return '<li' + (s.d === widest.d ? ' class="is-hi"' : '') + '><span>' + esc(V[s.d].short) + '</span><b>' + fmt(s.v) + '</b></li>'; }).join("") + "</ul></article>");
     cards.push('<article class="fcard wide reveal"><p class="fcard-num">' + fmt(hardestV.s) + '<small>/ 100</small></p><p class="fcard-k">' + S.f4k(esc(V[hardestV.d].short)) + '</p><p class="fcard-text">' +
-      S.f4text(fmt(hardestV.l), vMeans.filter(function (x) { return x.d !== hardestV.d; }).map(function (x) { return esc(V[x.d].short) + " " + fmt(x.s); }).join(" · ")) + "</p></article>");
+      S.f4text(vMeans.filter(function (x) { return x.d !== hardestV.d; }).map(function (x) { return esc(V[x.d].short) + " " + fmt(x.s); }).join(" · ")) + '</p><div class="fcard-pair">' +
+      '<div class="fcard-stat"><span>' + S.f4ShortLab + '</span><b>' + fmt(hardestV.s) + '</b><span class="fcard-bar" aria-hidden="true"><i style="width:' + fmt(hardestV.s, 1) + '%"></i></span></div>' +
+      '<div class="fcard-stat is-hi"><span>' + S.f4LongLab + '</span><b>' + fmt(hardestV.l) + '</b><span class="fcard-bar" aria-hidden="true"><i style="width:' + fmt(hardestV.l, 1) + '%"></i></span></div></div></article>');
     cards.push('<article class="fcard wide reveal"><p class="fcard-num">' + uniq(best.map(function (b) { return b.mid; })).length + '<small>' + S.f5num + '</small></p><p class="fcard-k">' + S.f5k + '</p><p class="fcard-text">' +
-      best.map(function (b) { return "<b>" + esc(V[b.d].short) + "</b>" + S.colon + esc(M[b.mid].name) + S.paren(fmt(b.v)); }).join(" · ") +
-      S.f5tail + "</p></article>");
+      S.f5lead + '</p><ul class="fcard-leaders">' +
+      best.map(function (b) { return '<li><span class="fl-v">' + esc(V[b.d].short) + '</span><span class="fl-m">' + esc(M[b.mid].name) + '</span><span class="fl-s">' + fmt(b.v) + '</span></li>'; }).join("") + "</ul></article>");
     $("#findings-cards").innerHTML = cards.join("");
     observe($("#findings-cards"));
   }
@@ -613,15 +760,168 @@
     $("#matrix").innerHTML = "<table><thead>" + head + "</thead><tbody>" + body + "</tbody></table>";
   }
 
-  /* ---------------- expert panel tabs (by vertical) ---------------- */
+  /* ---------------- expert panel tabs & centered peeking carousel (by vertical) ---------------- */
   var voiceTab = "hf";
+  var voiceIdx = {};
+  function initVoiceSliders() {
+    $$("#voice-panels [data-vpanel]").forEach(function (panel) {
+      var key = panel.getAttribute("data-vpanel");
+      var origWrap = $(".voices", panel);
+      if (!origWrap || origWrap.dataset.sliderInit) return;
+      origWrap.dataset.sliderInit = "1";
+      var cards = $$(".voice", origWrap);
+      var total = cards.length;
+      if (!total) return;
+      voiceIdx[key] = 0;
+
+      /* Restructure each card cleanly: top header (tag + 01/03), quote body, bottom author footer */
+      cards.forEach(function (card, i) {
+        var cap = $("figcaption", card);
+        var nameEl = $(".voice-name", cap);
+        var roleEl = $(".voice-role", cap);
+        var tagEl = $(".voice-tag", cap);
+        var num = (i < 9 ? "0" : "") + (i + 1);
+        var tot = (total < 9 ? "0" : "") + total;
+
+        var head = document.createElement("div");
+        head.className = "voice-meta-top";
+        if (tagEl) head.appendChild(tagEl);
+        var idxSpan = document.createElement("span");
+        idxSpan.className = "voice-idx";
+        idxSpan.textContent = num + " / " + tot;
+        head.appendChild(idxSpan);
+        card.insertBefore(head, card.firstChild);
+
+        if (cap) {
+          var author = document.createElement("div");
+          author.className = "voice-author";
+          if (nameEl) author.appendChild(nameEl);
+          if (roleEl) author.appendChild(roleEl);
+          cap.innerHTML = "";
+          cap.appendChild(author);
+        }
+      });
+
+      /* Wrap into a centered stage with 2 head + 2 tail clones so prev & next always peek cleanly */
+      var stage = document.createElement("div");
+      stage.className = "voices-stage";
+      var track = document.createElement("div");
+      track.className = "voices-track";
+      var PAD = 2;
+      function makeClone(idx) {
+        var c = cards[((idx % total) + total) % total].cloneNode(true);
+        c.setAttribute("aria-hidden", "true");
+        c.dataset.vclone = "1";
+        return c;
+      }
+      track.appendChild(makeClone(total - 2));
+      track.appendChild(makeClone(total - 1));
+      cards.forEach(function (c) { track.appendChild(c); });
+      track.appendChild(makeClone(0));
+      track.appendChild(makeClone(1));
+      stage.appendChild(track);
+      origWrap.parentNode.replaceChild(stage, origWrap);
+
+      var allItems = $$(".voice", track);
+      var pos = PAD;
+      var settleT = 0;
+
+      var navBar = document.createElement("div");
+      navBar.className = "voice-nav";
+      var fine = $(".fineprint", panel);
+      if (fine) navBar.appendChild(fine);
+      var arrows = document.createElement("div");
+      arrows.className = "voice-arrows";
+      arrows.innerHTML =
+        '<button class="voice-arrow" type="button" data-vstep="-1" aria-label="' + esc(S.voicePrev) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>' +
+        '<button class="voice-arrow" type="button" data-vstep="1" aria-label="' + esc(S.voiceNext) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>';
+      navBar.appendChild(arrows);
+      stage.insertAdjacentElement("afterend", navBar);
+
+      function markActive(p) {
+        allItems.forEach(function (el, i) { el.classList.toggle("is-active", i === p); });
+      }
+      function offsetFor(p) {
+        var sw = stage.clientWidth;
+        var card = allItems[p];
+        if (!sw || !card) return 0;
+        var gap = parseFloat(getComputedStyle(track).gap) || 24;
+        var cw = card.offsetWidth;
+        return (sw - cw) / 2 - p * (cw + gap);
+      }
+      function applyTransform(p, instant) {
+        track.style.transition = instant || reduceMotion ? "none" : "transform .44s cubic-bezier(.22, .8, .25, 1)";
+        track.style.transform = "translate3d(" + offsetFor(p).toFixed(1) + "px, 0, 0)";
+        markActive(p);
+      }
+      function normalizePos() {
+        var canonical = ((pos - PAD) % total + total) % total + PAD;
+        if (canonical !== pos) {
+          pos = canonical;
+          /* Snap silently to canonical real slide without re-triggering scale/opacity transitions */
+          track.classList.add("is-snapping");
+          applyTransform(pos, true);
+          track.offsetHeight;
+          track.classList.remove("is-snapping");
+        }
+      }
+      function stepBy(delta) {
+        clearTimeout(settleT);
+        normalizePos();
+        pos += delta;
+        voiceIdx[key] = ((pos - PAD) % total + total) % total;
+        applyTransform(pos, false);
+        settleT = setTimeout(normalizePos, reduceMotion ? 0 : 460);
+      }
+      function goTo(idx, instant) {
+        clearTimeout(settleT);
+        var next = ((idx % total) + total) % total;
+        voiceIdx[key] = next;
+        pos = PAD + next;
+        applyTransform(pos, !!instant);
+      }
+
+      navBar.addEventListener("click", function (e) {
+        var stepBtn = e.target.closest("[data-vstep]");
+        if (stepBtn) stepBy(parseInt(stepBtn.getAttribute("data-vstep"), 10));
+      });
+      stage.addEventListener("click", function (e) {
+        var clicked = e.target.closest(".voice");
+        if (!clicked) return;
+        var idx = allItems.indexOf(clicked);
+        if (idx >= 0 && idx !== pos) stepBy(idx - pos);
+      });
+      var touchX = null;
+      stage.addEventListener("touchstart", function (e) {
+        if (e.touches && e.touches.length === 1) touchX = e.touches[0].clientX;
+      }, { passive: true });
+      stage.addEventListener("touchend", function (e) {
+        if (touchX == null || !e.changedTouches || !e.changedTouches.length) return;
+        var dx = e.changedTouches[0].clientX - touchX;
+        touchX = null;
+        if (Math.abs(dx) > 42) stepBy(dx < 0 ? 1 : -1);
+      }, { passive: true });
+
+      panel._goTo = goTo;
+      panel._recenter = function () { applyTransform(pos, true); };
+    });
+    if (!window._voiceResizeBound) {
+      window._voiceResizeBound = true;
+      window.addEventListener("resize", function () {
+        var cur = $("#voice-panels [data-vpanel='" + voiceTab + "']");
+        if (cur && cur._recenter) cur._recenter();
+      });
+    }
+  }
   function renderVoices() {
+    initVoiceSliders();
     var tabs = $$("#voice-tabs [data-vtab]");
     if (!tabs.length) return;
     tabs.forEach(function (b) { b.setAttribute("aria-selected", b.getAttribute("data-vtab") === voiceTab ? "true" : "false"); });
     $$("#voice-panels [data-vpanel]").forEach(function (p) {
       var on = p.getAttribute("data-vpanel") === voiceTab;
       p.hidden = !on;
+      if (on && p._goTo) requestAnimationFrame(function () { p._goTo(voiceIdx[voiceTab] || 0, true); });
     });
   }
   var vtabsEl = $("#voice-tabs");
@@ -630,6 +930,151 @@
     voiceTab = b.getAttribute("data-vtab");
     renderVoices();
   });
+
+  /* ---------------- 12 Built with: institution logo showcase & dual-row carousel ---------------- */
+  var INST_COLORS = { pe: "#1F8A65", ib: "#2E6DA8", cdd: "#7B6691", ins: "#C75D54" };
+  var INSTITUTIONS = [
+    { id: "blackstone", name: "Blackstone", zh: "黑石", cat: "pe",
+      svg: '<svg viewBox="0 0 184 34" aria-hidden="true"><rect x="1" y="7" width="4" height="20" rx="1" fill="#1A1D24"/><text x="12" y="25" font-family="Georgia, Times, serif" font-size="22.5" font-weight="700" letter-spacing="-0.4" fill="#1A1D24">Blackstone</text></svg>' },
+    { id: "goldman", name: "Goldman Sachs", zh: "高盛", cat: "ib",
+      svg: '<svg viewBox="0 0 202 34" aria-hidden="true"><rect x="1" y="2" width="34" height="30" rx="2.5" fill="#2E6DA8"/><text x="31.5" y="15" text-anchor="end" font-family="Georgia, Times, serif" font-size="6.1" font-weight="600" fill="#FFFFFF">Goldman</text><text x="31.5" y="24.5" text-anchor="end" font-family="Georgia, Times, serif" font-size="6.1" font-weight="600" fill="#FFFFFF">Sachs</text><text x="44" y="23.5" font-family="Georgia, Times, serif" font-size="18.5" font-weight="600" letter-spacing="-0.2" fill="#1A1D24">Goldman Sachs</text></svg>' },
+    { id: "mckinsey", name: "McKinsey & Company", zh: "麦肯锡", cat: "cdd",
+      svg: '<svg viewBox="0 0 124 36" aria-hidden="true"><text x="2" y="15" font-family="Georgia, Times, serif" font-size="16" font-weight="500" letter-spacing="-0.1" fill="#1A1D24">McKinsey</text><text x="18" y="31" font-family="Georgia, Times, serif" font-size="16" font-weight="500" letter-spacing="-0.1" fill="#1A1D24">&amp; Company</text></svg>' },
+    { id: "equitable", name: "Equitable", zh: "Equitable", cat: "ins",
+      svg: '<svg viewBox="0 0 176 34" aria-hidden="true"><circle cx="15" cy="17" r="11" fill="none" stroke="#2E6DA8" stroke-width="2"/><path d="M8 20.5a8.5 8.5 0 0 1 14 0" fill="none" stroke="#2E6DA8" stroke-width="1.9"/><line x1="6.5" y1="20.5" x2="23.5" y2="20.5" stroke="#1A1D24" stroke-width="1.5"/><text x="35" y="22.5" font-family="Inter, Helvetica Neue, Arial, sans-serif" font-size="16.5" font-weight="600" letter-spacing="2.2" fill="#1A1D24">EQUITABLE</text></svg>' },
+    { id: "tpg", name: "TPG", zh: "TPG", cat: "pe",
+      svg: '<svg viewBox="0 0 104 34" aria-hidden="true"><rect x="1" y="6.5" width="21" height="21" rx="4.5" fill="#1A1D24"/><path d="M6.5 13h10M11.5 13v9.5" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/><text x="31" y="24" font-family="Inter, Helvetica Neue, Arial, sans-serif" font-size="21" font-weight="700" letter-spacing="2" fill="#1A1D24">TPG</text></svg>' },
+    { id: "morganstanley", name: "Morgan Stanley", zh: "摩根士丹利", cat: "ib",
+      svg: '<svg viewBox="0 0 184 34" aria-hidden="true"><text x="2" y="24" font-family="Georgia, Times, serif" font-size="21" font-weight="700" letter-spacing="-0.4" fill="#1A1D24">Morgan Stanley</text></svg>' },
+    { id: "bcg", name: "BCG", zh: "BCG", cat: "cdd",
+      svg: '<svg viewBox="0 0 88 34" aria-hidden="true"><text x="2" y="25" font-family="Inter, Helvetica Neue, Arial, sans-serif" font-size="23.5" font-weight="800" letter-spacing="1.2" fill="#1F8A65">BCG</text></svg>' },
+    { id: "baincapital", name: "Bain Capital", zh: "贝恩资本", cat: "pe",
+      svg: '<svg viewBox="0 0 176 34" aria-hidden="true"><path d="M13 5 24 17 13 29 2 17Z" fill="none" stroke="#2E6DA8" stroke-width="2.1"/><circle cx="13" cy="17" r="3" fill="#2E6DA8"/><text x="33" y="24" font-family="Inter, Helvetica Neue, Arial, sans-serif" font-size="20.5" font-weight="700" letter-spacing="-0.3" fill="#1A1D24">Bain</text><text x="79" y="24" font-family="Inter, Helvetica Neue, Arial, sans-serif" font-size="20.5" font-weight="400" letter-spacing="-0.2" fill="#4D5260">Capital</text></svg>' },
+    { id: "jpmorgan", name: "J.P. Morgan", zh: "摩根大通", cat: "ib",
+      svg: '<svg viewBox="0 0 164 34" aria-hidden="true"><text x="2" y="24.5" font-family="Georgia, Times, serif" font-size="22.5" font-weight="600" letter-spacing="-0.3" fill="#1A1D24">J.P.</text><text x="41" y="24.5" font-family="Georgia, Times, serif" font-size="22.5" font-weight="500" letter-spacing="-0.3" fill="#1A1D24">Morgan</text></svg>' },
+    { id: "bainco", name: "Bain & Company", zh: "贝恩", cat: "cdd",
+      svg: '<svg viewBox="0 0 196 34" aria-hidden="true"><circle cx="13" cy="17" r="10.5" fill="none" stroke="#C94A4A" stroke-width="2.2"/><path d="M13 10.5v13M9.5 14l3.5-3.5 3.5 3.5" fill="none" stroke="#C94A4A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><text x="32" y="22.5" font-family="Inter, Helvetica Neue, Arial, sans-serif" font-size="15.5" font-weight="700" letter-spacing="1.1" fill="#1A1D24">BAIN &amp; COMPANY</text></svg>' },
+    { id: "intact", name: "Intact Insurance", zh: "Intact Insurance", cat: "ins",
+      svg: '<svg viewBox="0 0 186 34" aria-hidden="true"><rect x="2" y="6" width="9" height="9" rx="1.8" fill="#1F8A65"/><rect x="13" y="6" width="9" height="9" rx="1.8" fill="#5BB090"/><rect x="2" y="17" width="9" height="9" rx="1.8" fill="#5BB090"/><rect x="13" y="17" width="9" height="9" rx="1.8" fill="#1A1D24"/><text x="31" y="22" font-family="Inter, Helvetica Neue, Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="-0.4" fill="#1A1D24">intact</text><text x="90" y="22" font-family="Inter, Helvetica Neue, Arial, sans-serif" font-size="11.5" font-weight="500" letter-spacing="1.3" fill="#717787">INSURANCE</text></svg>' },
+    { id: "warburg", name: "Warburg Pincus", zh: "华平", cat: "pe",
+      svg: '<svg viewBox="0 0 188 34" aria-hidden="true"><line x1="2" y1="6" x2="2" y2="28" stroke="#4F5A8E" stroke-width="2.4"/><line x1="7" y1="6" x2="7" y2="28" stroke="#9BA5CC" stroke-width="1.4"/><text x="16" y="23.5" font-family="Georgia, Times, serif" font-size="19.5" font-weight="600" letter-spacing="-0.2" fill="#1A1D24">Warburg Pincus</text></svg>' },
+    { id: "citi", name: "Citi", zh: "花旗", cat: "ib",
+      svg: '<svg viewBox="0 0 76 34" aria-hidden="true"><path d="M27 12.5C32.5 6.5 44.5 6.5 50 12.5" fill="none" stroke="#C94A4A" stroke-width="2.8" stroke-linecap="round"/><text x="8" y="26.5" font-family="Inter, Helvetica Neue, Arial, sans-serif" font-size="23.5" font-weight="600" letter-spacing="0.4" fill="#2E6DA8">citi</text></svg>' },
+    { id: "rga", name: "RGA", zh: "RGA", cat: "ins",
+      svg: '<svg viewBox="0 0 104 34" aria-hidden="true"><path d="M4 24.5 13 8.5l9 16H4Z" fill="none" stroke="#4F5A8E" stroke-width="2" stroke-linejoin="round"/><path d="M10 21 13 15.2 16 21h-6Z" fill="#4F5A8E"/><text x="30" y="24" font-family="Inter, Helvetica Neue, Arial, sans-serif" font-size="21" font-weight="700" letter-spacing="2" fill="#1A1D24">RGA</text></svg>' }
+  ];
+
+  var instState = { cat: "all", paused: false, hover: false, raf: 0, offsets: [0, 0], targets: [0, 0], lastTs: 0 };
+  function instCardHTML(item) {
+    var title = LANG === "zh" && item.zh !== item.name ? item.name + "（" + item.zh + "）" : item.name;
+    return '<article class="inst-card" title="' + esc(title) + '">' +
+      '<div class="inst-logo" role="img" aria-label="' + esc(title) + '">' + item.svg + "</div></article>";
+  }
+  function renderInstitutions() {
+    var root = $("#inst-showcase");
+    if (!root) return;
+    if (instState.raf) { cancelAnimationFrame(instState.raf); instState.raf = 0; }
+    var cats = [
+      { id: "all", label: S.instAll, n: INSTITUTIONS.length },
+      { id: "pe",  label: S.instCatShort.pe,  n: INSTITUTIONS.filter(function (x) { return x.cat === "pe"; }).length },
+      { id: "ib",  label: S.instCatShort.ib,  n: INSTITUTIONS.filter(function (x) { return x.cat === "ib"; }).length },
+      { id: "cdd", label: S.instCatShort.cdd, n: INSTITUTIONS.filter(function (x) { return x.cat === "cdd"; }).length },
+      { id: "ins", label: S.instCatShort.ins, n: INSTITUTIONS.filter(function (x) { return x.cat === "ins"; }).length }
+    ];
+    var isCarousel = instState.cat === "all";
+    var row1 = INSTITUTIONS.slice(0, 7);
+    var row2 = INSTITUTIONS.slice(7, 14);
+    var filtered = isCarousel ? INSTITUTIONS : INSTITUTIONS.filter(function (x) { return x.cat === instState.cat; });
+
+    var pauseIcon = instState.paused
+      ? '<svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="7 5 19 12 7 19 7 5" fill="currentColor" stroke="none"/></svg>'
+      : '<svg viewBox="0 0 24 24" aria-hidden="true"><line x1="9" y1="6" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="18"/></svg>';
+
+    root.innerHTML =
+      '<div class="inst-bar">' +
+        '<div class="inst-cats" role="tablist">' +
+          cats.map(function (c) {
+            return '<button class="inst-cat" type="button" role="tab" data-icat="' + c.id + '" aria-selected="' + (instState.cat === c.id ? "true" : "false") + '">' +
+              esc(c.label) + '<span class="inst-cat-n">' + c.n + "</span></button>";
+          }).join("") +
+        "</div>" +
+        '<div class="inst-ctrl"' + (isCarousel ? "" : " hidden") + ">" +
+          '<button class="inst-btn" type="button" data-inst-step="-1" aria-label="' + esc(S.instPrev) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>' +
+          '<button class="inst-btn" type="button" data-inst-toggle="1" aria-pressed="' + (instState.paused ? "true" : "false") + '" aria-label="' + esc(instState.paused ? S.instPlay : S.instPause) + '">' + pauseIcon + "</button>" +
+          '<button class="inst-btn" type="button" data-inst-step="1" aria-label="' + esc(S.instNext) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>' +
+        "</div>" +
+      "</div>" +
+      (isCarousel
+        ? '<div class="inst-marquee" id="inst-marquee">' +
+            '<div class="inst-row"><div class="inst-track" data-row="0">' + row1.map(instCardHTML).join("") + row1.map(instCardHTML).join("") + "</div></div>" +
+            '<div class="inst-row"><div class="inst-track" data-row="1">' + row2.map(instCardHTML).join("") + row2.map(instCardHTML).join("") + "</div></div>" +
+          "</div>"
+        : '<div class="inst-grid">' + filtered.map(instCardHTML).join("") + "</div>");
+
+    if (isCarousel) startInstCarousel();
+  }
+  function startInstCarousel() {
+    var tracks = $$("#inst-marquee .inst-track");
+    if (tracks.length < 2) return;
+    var speeds = [28, -24]; /* px per second: row 0 left, row 1 right */
+    instState.lastTs = 0;
+    /* initialise row 1 halfway so right-scroll starts filled */
+    requestAnimationFrame(function () {
+      var w1 = tracks[1].scrollWidth / 2;
+      if (w1 > 0 && instState.offsets[1] === 0 && instState.targets[1] === 0) {
+        instState.offsets[1] = w1 * 0.5;
+        instState.targets[1] = w1 * 0.5;
+      }
+    });
+    function tick(ts) {
+      if (!instState.lastTs) instState.lastTs = ts;
+      var dt = Math.min(0.05, (ts - instState.lastTs) / 1000);
+      instState.lastTs = ts;
+      var moving = !reduceMotion && !instState.paused && !instState.hover;
+      for (var i = 0; i < 2; i++) {
+        var half = tracks[i].scrollWidth / 2;
+        if (!half) continue;
+        if (moving) instState.targets[i] += speeds[i] * dt;
+        var diff = instState.targets[i] - instState.offsets[i];
+        instState.offsets[i] += Math.abs(diff) < 0.15 ? diff : diff * 0.14;
+        var wrapped = ((instState.offsets[i] % half) + half) % half;
+        tracks[i].style.transform = "translate3d(" + (-wrapped).toFixed(2) + "px, 0, 0)";
+      }
+      instState.raf = requestAnimationFrame(tick);
+    }
+    instState.raf = requestAnimationFrame(tick);
+  }
+  var instRoot = $("#inst-showcase");
+  if (instRoot) {
+    instRoot.addEventListener("click", function (e) {
+      var catBtn = e.target.closest("[data-icat]");
+      if (catBtn) {
+        instState.cat = catBtn.getAttribute("data-icat");
+        renderInstitutions();
+        return;
+      }
+      var togBtn = e.target.closest("[data-inst-toggle]");
+      if (togBtn) {
+        instState.paused = !instState.paused;
+        togBtn.setAttribute("aria-pressed", instState.paused ? "true" : "false");
+        togBtn.setAttribute("aria-label", instState.paused ? S.instPlay : S.instPause);
+        togBtn.innerHTML = instState.paused
+          ? '<svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="7 5 19 12 7 19 7 5" fill="currentColor" stroke="none"/></svg>'
+          : '<svg viewBox="0 0 24 24" aria-hidden="true"><line x1="9" y1="6" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="18"/></svg>';
+        return;
+      }
+      var stepBtn = e.target.closest("[data-inst-step]");
+      if (stepBtn) {
+        var dir = parseInt(stepBtn.getAttribute("data-inst-step"), 10);
+        instState.targets[0] += dir * 320;
+        instState.targets[1] -= dir * 320;
+      }
+    });
+    instRoot.addEventListener("mouseenter", function () { instState.hover = true; });
+    instRoot.addEventListener("mouseleave", function () { instState.hover = false; });
+    instRoot.addEventListener("focusin", function () { instState.hover = true; });
+    instRoot.addEventListener("focusout", function () { instState.hover = false; });
+  }
 
   /* ---------------- citation ---------------- */
   var copyBtn = $("#copy-cite");
@@ -653,6 +1098,7 @@
       if (k.sense === "overall" || F.scores[k.sense]) senseTab = k.sense;
       if (k.v === "all" || V[k.v]) state.v = k.v;
       if (k.type === "all" || F.workTypes.indexOf(k.type) >= 0) state.type = k.type;
+      if (k.sort && ["default", "hardest", "highest", "files"].indexOf(k.sort) >= 0) state.sort = k.sort;
       if (k.voice && $("#voice-tabs [data-vtab='" + k.voice + "']")) voiceTab = k.voice;
     } catch (e) { /* storage unavailable: start from the defaults */ }
   }
@@ -666,7 +1112,7 @@
         $$("main > section[id]").forEach(function (s) { if (s.getBoundingClientRect().top <= 100) cur = s; });
         if (cur && cur.id !== "top") hash = "#" + cur.id;
       }
-      try { sessionStorage.setItem(KEEP, JSON.stringify({ tab: lb.tab, brief: lb.brief, sense: senseTab, v: state.v, type: state.type, voice: voiceTab })); } catch (err) { /* ignore */ }
+      try { sessionStorage.setItem(KEEP, JSON.stringify({ tab: lb.tab, brief: lb.brief, sense: senseTab, v: state.v, type: state.type, sort: state.sort, voice: voiceTab })); } catch (err) { /* ignore */ }
       e.preventDefault();
       location.href = a.getAttribute("href") + hash;
     });
@@ -688,8 +1134,122 @@
   renderLeaderboard();
   renderSense();
   renderFindings();
+  /* ---------------- 04 Approach: interactive step progression animation ---------------- */
+  function initPipeline() {
+    var pipe = $(".pipeline");
+    if (!pipe) return;
+    var steps = $$(".step", pipe);
+    if (!steps.length) return;
+    var active = 0, timer = 0, paused = false, inView = false;
+
+    function setStep(idx) {
+      active = ((idx % steps.length) + steps.length) % steps.length;
+      var frac = steps.length > 1 ? active / (steps.length - 1) : 1;
+      pipe.style.setProperty("--pipe-p", frac.toFixed(4));
+      steps.forEach(function (st, i) {
+        st.classList.toggle("is-active", i === active);
+        st.classList.toggle("is-done", i < active);
+      });
+    }
+    function start() {
+      if (reduceMotion || timer || paused || !inView) return;
+      timer = setInterval(function () { setStep(active + 1); }, 2200);
+    }
+    function stop() {
+      if (timer) { clearInterval(timer); timer = 0; }
+    }
+
+    steps.forEach(function (st, i) {
+      st.addEventListener("mouseenter", function () { paused = true; stop(); setStep(i); });
+      st.addEventListener("click", function () { setStep(i); });
+    });
+    pipe.addEventListener("mouseleave", function () { paused = false; start(); });
+
+    setStep(0);
+    if ("IntersectionObserver" in window && !reduceMotion) {
+      var po = new IntersectionObserver(function (entries) {
+        inView = entries[0].isIntersecting;
+        if (inView) { setStep(active); start(); }
+        else stop();
+      }, { threshold: 0.25 });
+      po.observe(pipe);
+    }
+  }
+
+  /* ---------------- 03 Why: fast scroll-triggered typewriter reveal on .why-punch ---------------- */
+  function initWhyTypewriter() {
+    var el = $(".why-punch");
+    if (!el || reduceMotion) return;
+    var fullText = el.textContent.trim();
+    el.setAttribute("aria-label", fullText);
+    var chars = [];
+    function wrapNode(node) {
+      if (node.nodeType === 3) {
+        var frag = document.createDocumentFragment();
+        var str = node.nodeValue || "";
+        for (var i = 0; i < str.length; i++) {
+          var sp = document.createElement("span");
+          sp.className = "tw-ch";
+          sp.setAttribute("aria-hidden", "true");
+          sp.textContent = str[i];
+          if (str[i] === ":" || str[i] === "：") sp.dataset.pause = "130";
+          chars.push(sp);
+          frag.appendChild(sp);
+        }
+        node.parentNode.replaceChild(frag, node);
+      } else if (node.nodeType === 1) {
+        Array.prototype.slice.call(node.childNodes).forEach(wrapNode);
+      }
+    }
+    Array.prototype.slice.call(el.childNodes).forEach(wrapNode);
+    el.classList.add("is-tw");
+
+    var started = false;
+    var speed = LANG === "zh" ? 32 : 16;
+    function revealAll() {
+      started = true;
+      chars.forEach(function (c) { c.classList.add("on"); c.classList.remove("is-cur"); });
+      el.classList.add("tw-done");
+    }
+    function run() {
+      if (started) return;
+      started = true;
+      var i = 0;
+      function step() {
+        if (i > 0) chars[i - 1].classList.remove("is-cur");
+        if (i >= chars.length) {
+          if (chars.length) chars[chars.length - 1].classList.add("is-cur", "is-blink");
+          setTimeout(function () {
+            if (chars.length) chars[chars.length - 1].classList.remove("is-cur", "is-blink");
+            el.classList.add("tw-done");
+          }, 480);
+          return;
+        }
+        var ch = chars[i];
+        ch.classList.add("on", "is-cur");
+        var extra = ch.dataset.pause ? parseInt(ch.dataset.pause, 10) : 0;
+        i += 1;
+        setTimeout(step, speed + extra);
+      }
+      step();
+    }
+
+    if (!("IntersectionObserver" in window)) { revealAll(); return; }
+    if (el.getBoundingClientRect().top < window.innerHeight * 0.15) { revealAll(); return; }
+    var io = new IntersectionObserver(function (entries) {
+      if (entries[0].isIntersecting) {
+        io.disconnect();
+        run();
+      }
+    }, { threshold: 0.35, rootMargin: "0px 0px -8% 0px" });
+    io.observe(el);
+  }
+
   renderVoices();
   renderMatrix();
+  renderInstitutions();
+  initPipeline();
+  initWhyTypewriter();
   observe(document);
   route();
 })();

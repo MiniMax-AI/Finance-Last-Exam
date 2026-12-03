@@ -22,7 +22,7 @@
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/styles.css">
+<link rel="stylesheet" href="../assets/css/styles.css?v=20261204w">
 </head>
 <body>
 <a class="skip" href="#main">跳到正文</a>
@@ -30,9 +30,6 @@
 <header class="nav" id="nav">
   <div class="container nav-inner">
     <a class="brand" href="#top" aria-label="Finance-Last-Exam 首页">
-      <span class="brand-mark" aria-hidden="true">
-        <svg viewBox="0 0 32 32" width="28" height="28"><rect x="1" y="1" width="30" height="30" rx="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 23V9h8M8 16h6M19 9v14h6" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </span>
       <span class="brand-name">Finance&#8209;Last&#8209;Exam</span>
     </a>
     <nav class="nav-links" aria-label="主导航">
@@ -59,24 +56,16 @@
   <div class="hero-bg" aria-hidden="true"></div>
   <div class="container hero-grid">
     <div class="hero-head">
-      <p class="eyebrow on-dark"><span class="pulse" aria-hidden="true"></span> v1.0 · 2026 年 12 月</p>
+      <p class="eyebrow on-dark">v1.0 · 2026 年 12 月</p>
       <h1 class="hero-title">Finance&#8209;Last&#8209;Exam</h1>
     </div>
     <div class="hero-copy">
       <p class="hero-kicker">前沿智能体能否通过一线从业者金融工作的高级审阅？</p>
-      <p class="hero-lead">FLE 交给模型的，是顶级基金、投行、咨询公司和保险公司的资深员工真正会接到的任务：一段简短的任务说明、一个杂乱的数据室，以及数小时到数天的工作量。每份交付物都按董事总经理（MD）或投资委员会的标准评分。</p>
+      <p class="hero-lead">简短任务说明、杂乱数据室与耗时数小时至数天的真实交付物，按 MD 及投委会标准评分。</p>
       <div class="hero-cta">
         <a class="btn btn-gold" href="#leaderboard">查看排行榜</a>
         <a class="btn btn-ghost" href="#tasks">浏览 28 个任务</a>
       </div>
-      <dl class="hero-stats">
-        <div><dt><span class="count" data-to="28">28</span></dt><dd>个长周期任务，每个都需要专家投入数小时到数天</dd></div>
-        <div><dt><span class="count" data-to="5">5</span></dt><dd>个高价值板块，覆盖买方、卖方、咨询和保险</dd></div>
-        <div><dt>2<small>×</small></dt><dd>每个任务两版说明：MD 的短版说明和一份详版说明</dd></div>
-        <div><dt><span class="count" data-to="587">587</span></dt><dd>个文件，来自最大的工作区</dd></div>
-        <div><dt><span class="count" data-to="1335" data-sep>1,335</span></dt><dd>条专家编写的评分项（含 89 条硬门禁）</dd></div>
-        <div><dt><span class="count" data-to="51.5" data-dec="1">51.5</span></dt><dd>各板块门禁版短版说明的最高分（满分 100）</dd></div>
-      </dl>
     </div>
 
     <div class="hero-visual" aria-hidden="true">
@@ -108,6 +97,19 @@
   </div>
 
 </section>
+
+<div class="hero-strip" aria-label="基准核心数据">
+  <div class="container">
+    <dl class="hero-stats">
+      <div><dt><span class="count" data-to="28">28</span></dt><dd>个长周期任务，每个都需要专家投入数小时到数天</dd></div>
+      <div><dt><span class="count" data-to="5">5</span></dt><dd>个高价值板块，覆盖买方、卖方、咨询和保险</dd></div>
+      <div><dt>2<small>×</small></dt><dd>每个任务两版说明：MD 的短版说明和一份详版说明</dd></div>
+      <div><dt><span class="count" data-to="587">587</span></dt><dd>个文件，来自最大的工作区</dd></div>
+      <div><dt><span class="count" data-to="1335" data-sep>1,335</span></dt><dd>条专家编写的评分项（含 89 条硬门禁）</dd></div>
+      <div><dt><span class="count" data-to="51.5" data-dec="1">51.5</span></dt><dd>各板块门禁版短版说明的最高分（满分 100）</dd></div>
+    </dl>
+  </div>
+</div>
 
 <!-- ============================== 06 LEADERBOARD ============================== -->
 <section class="section" id="leaderboard">
@@ -186,7 +188,6 @@
     <div class="panel reveal" id="experts">
       <div class="panel-top">
         <div class="panel-head">
-          <p class="eyebrow"><span class="panel-dot" aria-hidden="true"></span> 分领域专家观点</p>
           <h3>不同领域的专家最先看什么</h3>
         </div>
         <div class="tabs panel-tabs" role="tablist" id="voice-tabs" aria-label="专家领域">
@@ -312,17 +313,17 @@
       <li class="step reveal">
         <span class="step-num">01</span>
         <h3>梳理价值链</h3>
-        <p>我们从第一性原理出发，把金融业拆解为 13 个领域、42 个子行业和 90 项原子能力，再优先选取分析工作价值最高的前台业务线。</p>
+        <p>将金融业拆解为 13 个领域、42 个子行业与 90 项原子能力，优先聚焦高价值前台业务线。</p>
       </li>
       <li class="step reveal">
         <span class="step-num">02</span>
         <h3>访谈从业者</h3>
-        <p>我们对约 40 位资深从业者开展“任务 · 环境 · 评分”（Task · World · Rubric）结构化访谈：你最核心、最耗时的工作是什么？你的 MD 会怎么交代任务？你的文件夹是什么样子？什么会让工作被打回？</p>
+        <p>对约 40 位资深从业者开展“任务 · 环境 · 评分”结构化访谈，明确核心工作、数据室与审阅底线。</p>
       </li>
       <li class="step reveal">
         <span class="step-num">03</span>
         <h3>逐题共建</h3>
-        <p>专家写下 MD 会发给资深员工的短版说明，以及他们会交给入职第一周实习生的详版说明。然后搭建带有真实噪音的工作区，并起草第一版评分细则。</p>
+        <p>专家分别撰写短版与详版说明，搭建含真实噪音的数据室，并起草初版评分细则。</p>
       </li>
       <li class="step reveal">
         <span class="step-num">04</span>
@@ -332,7 +333,7 @@
       <li class="step reveal">
         <span class="step-num">05</span>
         <h3>像真实工作一样运行</h3>
-        <p>在沙盒中离线运行，严格执行信息截止日。智能体评审会打开文件、重算数字、检查渲染后的输出。模型对自己工作的描述不算证据。</p>
+        <p>全程离线沙盒并严守截止日；智能体评审打开文件、重算数字并核验渲染输出。</p>
       </li>
     </ol>
 
@@ -404,14 +405,30 @@
   <div class="container">
     <header class="section-head reveal">
       <p class="eyebrow"><span class="eyebrow-num">06</span> 覆盖范围</p>
-      <h2>五大板块，<br><em>二十八条工作流。</em></h2>
-      <p class="lead">每个板块都按从业者熟悉的工作流类别细分，每个任务都标注了类别、工作类型、交付物和市场。</p>
+      <h2>五大金融板块，<em>28 条核心工作流。</em></h2>
+      <p class="lead">围绕金融前台团队日常真实承担的工作流类别构建——点击任意工作流即可查看任务说明、数据室与评分细则。</p>
     </header>
     <div class="taxonomy reveal" id="taxonomy"></div>
-    <div class="cov-meta reveal">
-      <div><p class="cov-k">市场</p><p id="markets-list" class="cov-v"></p></div>
-      <div><p class="cov-k">工作类型</p><p class="cov-v">搭建 · 更新 · 分析 · 决策 · 复核 · 汇报</p></div>
-      <div><p class="cov-k">交付物</p><p class="cov-v">Excel 模型 · PowerPoint 演示文稿 · Word 报告与备忘录 · CSV、JSON 和 SQLite 输出 · HTML 分析 · 代码</p></div>
+    <div class="cov-breakdown reveal" id="cov-breakdown" aria-label="覆盖的市场、工作类型与交付物分布">
+      <div class="cov-col cov-col-markets">
+        <div class="cov-col-head"><h3>覆盖市场</h3><span>8</span></div>
+        <ul id="markets-list" class="cov-bars"></ul>
+      </div>
+      <div class="cov-col cov-col-types">
+        <div class="cov-col-head"><h3>工作类型</h3><span>6</span></div>
+        <ul id="worktypes-list" class="cov-bars"></ul>
+      </div>
+      <div class="cov-col cov-col-deliver">
+        <div class="cov-col-head"><h3>交付物格式</h3><span>6</span></div>
+        <ul id="deliverables-list" class="cov-deliver">
+          <li><code class="cov-ext">.xlsx</code><span>Excel 模型</span></li>
+          <li><code class="cov-ext">.pptx</code><span>PowerPoint 演示文稿</span></li>
+          <li><code class="cov-ext">.docx</code><span>Word 报告与备忘录</span></li>
+          <li><code class="cov-ext">.csv</code><span>CSV、JSON 与 SQLite</span></li>
+          <li><code class="cov-ext">.html</code><span>HTML 分析</span></li>
+          <li><code class="cov-ext">.py</code><span>代码</span></li>
+        </ul>
+      </div>
     </div>
   </div>
 </section>
@@ -421,18 +438,38 @@
   <div class="container">
     <header class="section-head reveal">
       <p class="eyebrow"><span class="eyebrow-num">07</span> 任务一览</p>
-      <h2>全部任务，<br><em>一目了然。</em></h2>
+      <h2>全部任务，<em>一目了然。</em></h2>
       <p class="lead">全部 28 个任务的脱敏摘要：名称和可识别细节均已抽象处理，说明内容为意译。点开任意卡片查看任务说明、数据室、交付物与核心难点。</p>
     </header>
 
-    <div class="filters" role="group" aria-label="筛选任务">
-      <div class="filter-row" id="filter-vertical"></div>
-      <div class="filter-row filter-row-2">
-        <div class="filter-sub" id="filter-type"></div>
-        <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg><input id="task-search" type="search" placeholder="搜索任务、技能、交付物…" aria-label="搜索任务"></label>
+    <div class="task-toolbar" role="region" aria-label="筛选与排序任务">
+      <div class="tb-top">
+        <div class="tb-vtabs" id="filter-vertical" role="tablist" aria-label="行业板块"></div>
+        <p class="result-count" id="task-count" aria-live="polite"></p>
+      </div>
+      <div class="tb-bar">
+        <div class="tb-wt-seg" id="filter-type" role="group" aria-label="工作类型"></div>
+        <div class="tb-right">
+          <label class="tb-search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
+            <input id="task-search" type="search" placeholder="搜索任务…" aria-label="搜索任务">
+            <button class="tb-clear-q" id="task-search-clear" type="button" aria-label="清除搜索" hidden>×</button>
+          </label>
+          <label class="tb-sort-wrap">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h14M3 12h10M3 18h6M18 8v10m0 0-3-3m3 3 3-3"/></svg>
+            <select class="tb-sort" id="task-sort" aria-label="排序方式">
+              <option value="default">默认排序</option>
+              <option value="files">文件最多</option>
+              <option value="items">评分项最多</option>
+            </select>
+          </label>
+        </div>
       </div>
     </div>
-    <p class="result-count" id="task-count" aria-live="polite"></p>
+    <div class="tb-status" id="task-status" hidden>
+      <div class="tb-active-tags" id="task-active-tags"></div>
+      <button class="tb-reset" id="task-reset" type="button" hidden>重置</button>
+    </div>
     <div class="task-grid" id="task-grid"></div>
   </div>
 </section>
@@ -610,11 +647,28 @@
   <div class="container">
     <header class="section-head reveal">
       <p class="eyebrow"><span class="eyebrow-num">11</span> 相关基准</p>
-      <h2>FLE 与同类基准<br><em>有何不同。</em></h2>
-      <p class="lead">评测专业工作的基准越来越多。FLE 的设计目标，是把资深员工同时面对的挑战集中到一起：真实的交付物、被污染的数据室、多个金融板块、不交代方法的任务说明，以及硬门禁评分。</p>
+      <h2>FLE 与同类基准<em>有何不同。</em></h2>
+      <p class="lead">FLE 将资深从业者同时面对的真实挑战集于一身：真实交付物、被污染的数据室、五大金融板块、简短任务说明与硬门禁评分。</p>
     </header>
     <div class="matrix-wrap reveal"><div class="matrix" id="matrix"></div></div>
-    <p class="fineprint">由 FLE 团队根据截至 2026 年 12 月的公开论文和文档评估。● 是 · ◐ 部分 · ○ 否 · ? 未报告。在“硬门禁评分”一列中，DAYJOB-Finance 标为 ○（采用全项等权通过规则，不设独立硬门禁）；◐ 表示软权重加权或少量必过项全过规则（如 APEX-Agents）。</p>
+    <div class="compare-foot reveal">
+      <div class="compare-bar">
+        <ul class="compare-legend" aria-label="图例说明">
+          <li><i class="mx mx-y" aria-hidden="true"></i><span>是</span></li>
+          <li><i class="mx mx-p" aria-hidden="true"></i><span>部分</span></li>
+          <li><i class="mx mx-n" aria-hidden="true"></i><span>否</span></li>
+          <li><span class="mx mx-u" aria-hidden="true">?</span><span>未报告</span></li>
+        </ul>
+        <p class="compare-source">由 FLE 团队根据公开论文与文档评估 · 2026 年 12 月</p>
+      </div>
+      <div class="compare-note">
+        <span class="compare-note-k">硬门禁评分说明</span>
+        <ul class="compare-note-list">
+          <li><i class="mx mx-n" aria-hidden="true"></i><span><b>DAYJOB-Finance：</b>采用全项等权通过规则，不设独立硬门禁。</span></li>
+          <li><i class="mx mx-p" aria-hidden="true"></i><span><b>部分支持（如 APEX-Agents）：</b>软权重加权或少量必过项全过规则。</span></li>
+        </ul>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -625,18 +679,13 @@
       <p class="eyebrow on-dark"><span class="eyebrow-num">12</span> 共建者</p>
       <h2>来自全球顶级金融机构的<br><em>一线从业者。</em></h2>
     </header>
-    <div class="namewall reveal">
-      <div class="nw-group"><p class="nw-k">买方巨头</p><ul><li>黑石</li><li>TPG</li><li>贝恩资本</li><li>华平</li></ul></div>
-      <div class="nw-group"><p class="nw-k">顶级投行</p><ul><li>高盛</li><li>摩根士丹利</li><li>摩根大通</li><li>花旗</li></ul></div>
-      <div class="nw-group"><p class="nw-k">战略咨询</p><ul><li>麦肯锡</li><li>贝恩</li><li>BCG</li></ul></div>
-      <div class="nw-group"><p class="nw-k">保险与再保险</p><ul><li>Equitable</li><li>Intact Insurance</li><li>RGA</li></ul></div>
-    </div>
+    <div class="inst-showcase reveal" id="inst-showcase" aria-label="参与专家所属机构"></div>
     <p class="nw-more reveal">……以及来自领先对冲基金、资产管理公司及其他全球头部机构的从业者。</p>
     <p class="fineprint on-dark">所列机构名称为参与专家现任或曾任职的单位，不代表这些机构的背书。</p>
 
     <div class="roadmap reveal">
-      <div class="rm"><p class="rm-k">现在</p><h4>v1.0</h4><p>覆盖五个金融板块全部 28 个长周期任务，采用逐评委硬门禁评分，完成八个前沿模型的系统评测。</p></div>
-      <div class="rm"><p class="rm-k">下一步</p><h4>v2.0 更广、更深</h4><p>覆盖更全的金融业务板块，同时在每个板块内向更复杂、更细分的高价值工作流持续深化。</p></div>
+      <div class="rm rm-now"><div class="rm-top"><span class="rm-k">现在</span><span class="rm-step">01</span></div><h4>v1.0</h4><p>覆盖五个金融板块全部 28 个长周期任务，采用逐评委硬门禁评分，完成八个前沿模型的系统评测。</p></div>
+      <div class="rm rm-future"><div class="rm-top"><span class="rm-k">下一步</span><span class="rm-step">02</span></div><h4>v2.0 更广、更深</h4><p>覆盖更全的金融业务板块，同时在每个板块内向更复杂、更细分的高价值工作流持续深化。</p></div>
     </div>
 
     <div class="authors reveal" id="authors">
@@ -657,7 +706,7 @@
       <p class="authors-legend"><span><sup>*</sup>共同第一作者（同等贡献）</span><span><sup>1</sup>MiniMax</span><span>外部行业专家按姓氏字母序排列，不标注机构。</span></p>
     </div>
 
-    <div class="cite reveal">
+    <div class="cite reveal" id="cite">
       <div class="cite-head"><h3>引用 FLE</h3><button class="copy" id="copy-cite" type="button">复制 BibTeX</button></div>
 <pre id="cite-text">@misc{fle2026,
   title  = {Finance-Last-Exam: Can Frontier Agents Survive Senior Review
@@ -679,14 +728,45 @@
 </main>
 
 <footer class="footer">
-  <div class="container footer-inner">
-    <div>
-      <p class="footer-brand">Finance&#8209;Last&#8209;Exam <span>FLE</span></p>
-      <p class="footer-note">v1.0 · 更新于 2026 年 12 月 3 日。基准数据不应出现在任何训练语料中。</p>
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-about">
+        <div class="footer-brand-row">
+          <a class="footer-brand" href="#top">Finance&#8209;Last&#8209;Exam</a>
+        </div>
+        <p class="footer-desc">由一线金融从业者共建的真实长周期工作流，按 MD 与投委会标准严格评测。</p>
+        <p class="footer-meta">v1.0 · 28 个任务 · 5 大板块 · 更新于 2026 年 12 月 3 日</p>
+      </div>
+      <nav class="footer-col" aria-label="评测结果">
+        <p class="footer-col-k">评测结果</p>
+        <a href="#leaderboard">排行榜</a>
+        <a href="#findings">核心发现</a>
+        <a href="#sense">短版与详版</a>
+        <a href="#compare">相关基准</a>
+      </nav>
+      <nav class="footer-col" aria-label="基准设计">
+        <p class="footer-col-k">基准设计</p>
+        <a href="#why">缘起与专家</a>
+        <a href="#approach">构建流程</a>
+        <a href="#coverage">覆盖范围</a>
+        <a href="#tasks">全部任务</a>
+      </nav>
+      <nav class="footer-col" aria-label="评测方法">
+        <p class="footer-col-k">评测方法</p>
+        <a href="#workspace">数据室</a>
+        <a href="#rubrics">评分细则</a>
+        <a href="#authors">作者与贡献者</a>
+        <a href="#cite">引用 FLE</a>
+      </nav>
     </div>
-    <nav class="footer-links" aria-label="页脚">
-      <a href="#leaderboard">排行榜</a><a href="#findings">核心发现</a><a href="#why">缘起与专家</a><a href="#tasks">任务</a><a href="#rubrics">评分细则</a><a href="#compare">对比</a>
-    </nav>
+    <div class="footer-bottom">
+      <p class="footer-note">基准数据不应出现在任何训练语料中。</p>
+      <div class="footer-utils">
+        <a class="footer-util" href="../">English</a>
+        <span class="footer-sep" aria-hidden="true">·</span>
+        <a class="footer-util" href="#top">返回顶部 <span aria-hidden="true">↑</span></a>
+      </div>
+    </div>
   </div>
 </footer>
 
@@ -694,8 +774,8 @@
   <div class="td-inner" id="td-inner"></div>
 </dialog>
 
-<script src="../assets/js/data.js"></script>
-<script src="../assets/js/data.zh.js"></script>
-<script src="../assets/js/app.js"></script>
+<script src="../assets/js/data.js?v=20261204w"></script>
+<script src="../assets/js/data.zh.js?v=20261204w"></script>
+<script src="../assets/js/app.js?v=20261204w"></script>
 </body>
 </html>
