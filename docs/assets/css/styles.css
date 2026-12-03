@@ -425,7 +425,7 @@ p { margin: 0; }
 .rbx-head h3 { font-size: 1.7rem; }
 .rbx-head p { font-size: 13px; color: var(--muted); }
 .rbx-table { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
-.rbx-row { display: grid; grid-template-columns: minmax(0, 1fr) 80px 170px 70px; gap: 16px; align-items: center; padding: 16px 22px; border-top: 1px solid var(--line); font-size: 15px; }
+.rbx-row { display: grid; grid-template-columns: minmax(0, 1fr) 80px 170px; gap: 16px; align-items: center; padding: 16px 22px; border-top: 1px solid var(--line); font-size: 15px; }
 .rbx-row:first-child { border-top: 0; }
 .rbx-th { background: var(--card-2); font-family: var(--mono); font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); padding-top: 12px; padding-bottom: 12px; }
 .rbx-row:not(.rbx-th) span:nth-child(3) { font-size: 13px; color: var(--text-2); }
@@ -638,7 +638,7 @@ p { margin: 0; }
   .bc-col { padding: 28px 24px; }
   .rbx-row { grid-template-columns: 1fr auto; }
   .rbx-row span:nth-child(3) { grid-column: 1; }
-  .rbx-th span:nth-child(3), .rbx-th span:nth-child(4) { display: none; }
+  .rbx-th span:nth-child(3) { display: none; }
   .metrics dl > div { grid-template-columns: 1fr; gap: 4px; }
   .td-head, .td-body { padding-left: 22px; padding-right: 22px; }
   .td-facts { grid-template-columns: 1fr; }

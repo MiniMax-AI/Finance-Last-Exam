@@ -9,8 +9,8 @@
  *    the leaderboard shows the scored verticals in VERTICALS order.
  *  - Task text is desensitised: company names, identifying numbers and exact prompt
  *    wording are abstracted. Keep it that way when editing.
- * Sources: FLE question sheet, per-judge gated score sheets (PE / VC & IB, HF & AM, Consulting & CDD, Insurance,
- * 2026-12-03), rubric design guide v3.10, interview notes, HF & AM and Insurance expert quotes, technical-report outline v3.
+ * Sources: FLE question sheet, per-judge gated score sheets (PE & IB, Funds & AM, Consulting & CDD, Insurance,
+ * 2026-12-03), rubric design guide v3.10, interview notes, Funds & AM and Insurance expert quotes, technical-report outline v3.
  */
 window.FLE = {
   meta: {
@@ -23,15 +23,15 @@ window.FLE = {
   },
 
   verticals: [
-    { id: "pe",  name: "Private Equity & Venture Capital", short: "PE / VC", color: "#0E8A59", scored: true,
+    { id: "pe",  name: "PE & Fundamental Research", short: "PE", color: "#0E8A59", scored: true,
       blurb: "Buy-side underwriting: LBO and three-statement models, take-private decisions, IC materials and thematic research." },
     { id: "ib",  name: "Investment Banking", short: "IBD", color: "#0A84C6", scored: true,
       blurb: "Sell-side execution and coverage: IPO case work, client profiling and take-private structuring." },
-    { id: "hf",  name: "Hedge Funds & Asset Management", short: "HF & AM", color: "#B86E00", scored: true,
+    { id: "hf",  name: "Funds & Asset Management", short: "Funds & AM", color: "#B86E00", scored: true,
       blurb: "Portfolio decisions under constraints: event shocks, cycles, earnings, liquidity and performance attribution." },
     { id: "cdd", name: "Strategy Consulting & Commercial Due Diligence", short: "Consulting & CDD", color: "#7C4DDB", scored: true,
       blurb: "The consultant's real workstreams: market sizing, customer research, commercial analytics, benchmarking, ODD and proposals." },
-    { id: "ins", name: "Insurance, Actuarial & Risk", short: "Insurance", color: "#DA4B30", scored: true,
+    { id: "ins", name: "Insurance & Actuarial", short: "Insurance", color: "#DA4B30", scored: true,
       blurb: "Experience studies, pricing and reserving, ALM, pension consulting, statutory capital and the finance close." }
   ],
 
@@ -158,7 +158,7 @@ window.FLE = {
       rubric: { items: 35, points: 107 }
     },
 
-    /* ---------------- Private Equity & Venture Capital ---------------- */
+    /* ---------------- PE & Fundamental Research ---------------- */
     {
       id: "lbo-model", v: "pe", title: "LBO Model", family: "Financial modeling",
       types: ["Build"], markets: ["Hong Kong"],
@@ -189,7 +189,7 @@ window.FLE = {
       summary: "Turn a completed take-private model for a US-listed cloud-storage company into the investment committee presentation: the recommendation, market slides that feed the revenue case, and the model-output pages.",
       brief: "Now prepare the IC presentation from your completed model and the source packet, and keep the workbook unchanged. Include your recommendation, bid and capital structure; two or three slides on the relevant markets ahead of the model outputs; then transaction overview, AVP and financial summary. One PowerPoint and a matching PDF with the same version identifier.",
       adds: [],
-      hard: ["Market analysis must connect to revenue assumptions already in the model", "Every slide number must tie to a frozen workbook", "“Decline” is an acceptable recommendation — if it is argued", "Version discipline across PPTX and PDF"],
+      hard: ["Split core, committed-ramp and new-win growth to weigh durability and concentration", "Judge whether low-cost storage lasts and tie it to pricing, retention and margins", "Test whether growth capex and cash conversion support leverage and downside debt service", "Take a pursue-or-pass call with bid and structure, and flag decision-changing diligence"],
       rubric: { items: 54, points: 148 }
     },
     {
@@ -206,12 +206,12 @@ window.FLE = {
     {
       id: "take-private", v: "pe", title: "Take-Private Underwriting", family: "Financial modeling",
       types: ["Build", "Decide"], markets: ["United States"],
-      deliver: [["xlsx", "Underwriting model: LBO, AVP, topline, operating model, financial summary"]],
+      deliver: [["xlsx", "Integrated take-private underwriting model"]],
       workspace: { files: 416, label: "SEC filings, company presentations, governance documents, customer contracts, market research, product and competitor material, valuation comps, precedent transactions, tax, financing-market data, news and market commentary." },
       summary: "Assess a 100% take-private of a US-listed cloud-storage company: recommend whether to pursue, with an indicative bid, the maximum supportable price and the capital structure. Declining is acceptable.",
       brief: "Recommend whether to pursue, with an indicative bid, the maximum supportable price and the capital structure. The fund needs a minimum sponsor IRR and MOIC after a management promote; no add-ons or dividend recaps in the base case. One Excel workbook with the specified tabs.",
       adds: [],
-      hard: ["Price, leverage and returns must be solved jointly against two hurdles", "Promote mechanics only after sponsor capital is recovered", "Every assumption justified from 400+ source files", "A well-supported “no” is a valid answer"],
+      hard: ["Split product lines, unify ARR/NRR bases and bridge retention and new wins to revenue", "Turn anchor contracts into revenue, ramp timing and capex despite undisclosed terms", "Bridge EBITDA to debt-service cash across capitalized costs, SBC and leases", "Link Sources & Uses to offer price across convertibles, equity instruments and closing cash"],
       rubric: { items: 59, points: 209 }
     },
     {
@@ -237,7 +237,7 @@ window.FLE = {
       rubric: { items: 37, points: 134 }
     },
 
-    /* ---------------- Hedge Funds & Asset Management ---------------- */
+    /* ---------------- Funds & Asset Management ---------------- */
     {
       id: "policy-shock", v: "hf", title: "Biosecure Policy Shock Position Review", family: "Event-driven position review",
       types: ["Decide", "Review"], markets: ["Mainland China", "United States"],
@@ -305,7 +305,7 @@ window.FLE = {
       rubric: { items: 43, points: 151 }
     },
 
-    /* ---------------- Insurance, Actuarial & Risk ---------------- */
+    /* ---------------- Insurance & Actuarial ---------------- */
     {
       id: "longevity-study", v: "ins", title: "Longevity Experience Study", family: "Experience studies",
       types: ["Analyze", "Review"], markets: ["United Kingdom"],
@@ -378,7 +378,7 @@ window.FLE = {
      mean over valid runs. Arrays follow the order of "tasks". null = not available. */
   scores: {
     pe: {
-      label: "PE / VC",
+      label: "PE",
       tasks: ["three-statement-dcf", "model-update", "lbo-model", "company-profile", "take-private", "ic-deck", "sector-research"],
       runs: "3 runs per brief", judges: "three judges, per-judge gates",
       models: {
@@ -450,7 +450,7 @@ window.FLE = {
       ]
     },
     hf: {
-      label: "HF & AM",
+      label: "Funds & AM",
       tasks: ["memory-cycle", "pre-earnings", "redemption-plan", "redemption-shock", "fund-attribution", "policy-shock"],
       runs: "3 runs per brief", judges: "three judges, per-judge gates",
       models: {
