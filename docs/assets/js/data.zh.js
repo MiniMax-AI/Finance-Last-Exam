@@ -333,7 +333,7 @@ window.FLE_ZH = {
       notes: [
         "6 个任务共设 21 条买方硬门禁（每题 3–4 条，覆盖合规与风控红线、活公式与跨表一致、核心口径与事实底线），三位评审各自独立执行门禁后再取均值。",
         "288 个会话中 280 个有效；8 个模型已全部覆盖 6 题 × 两版说明（96/96 格全齐）。空会话或失败会话已剔除。",
-        "在该板块中，两个 Gemini 模型运行在 Codex harness 上（Neon 为 xhigh、Carbon 为 high 推理强度），DeepSeek 使用 1017 版本、max 推理强度，MiniMax M4 是与其他板块不同的预览 checkpoint。"
+        "在该板块中，两个 Gemini 模型运行在 Codex harness 上（Neon 为 xhigh、Carbon 为 high 推理强度），DeepSeek 使用 max 推理强度，MiniMax M4 是与其他板块不同的预览 checkpoint。"
       ]
     },
     ins: {

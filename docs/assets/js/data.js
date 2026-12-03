@@ -43,7 +43,7 @@ window.FLE = {
     { id: "carbon",   name: "Gemini 4 Carbon",     lab: "Google",      color: "#86A5EE" },
     { id: "m4",       name: "MiniMax M4",          lab: "MiniMax",     color: "#D9465B", note: "preview checkpoint" },
     { id: "kimi",     name: "Kimi K3.1 Pro",       lab: "Moonshot AI", color: "#6E5BD8" },
-    { id: "deepseek", name: "DeepSeek V4.1 Flash", lab: "DeepSeek",    color: "#4B5BC4" }
+    { id: "deepseek", name: "DeepSeek V4.1 Flash 1017", lab: "DeepSeek",    color: "#4B5BC4" }
   ],
 
   workTypes: ["Build", "Update", "Analyze", "Decide", "Review", "Communicate"],
@@ -470,7 +470,7 @@ window.FLE = {
       notes: [
         "21 buy-side hard gates across the 6 tasks (3–4 per task: compliance & risk limits, live formulas & reconciliation, core definitions & facts), applied independently by each judge before averaging across the three judges.",
         "280 of 288 sessions valid; all 8 models cover all 6 tasks on both briefs (96 of 96 cells scored). Empty or failed sessions are excluded.",
-        "In this vertical the Gemini models ran in the Codex harness (Neon at xhigh, Carbon at high effort), DeepSeek ran as the 1017 build at max effort, and MiniMax M4 is a different preview checkpoint from the other verticals."
+        "In this vertical the Gemini models ran in the Codex harness (Neon at xhigh, Carbon at high effort), DeepSeek ran at max effort, and MiniMax M4 is a different preview checkpoint from the other verticals."
       ]
     },
     ins: {
