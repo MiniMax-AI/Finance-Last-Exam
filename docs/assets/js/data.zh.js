@@ -1,5 +1,5 @@
 /*
- * Finance-Last-Exam (FLE) — Chinese overlay for data.js
+ * Finance Last Exam (FLE) — Chinese overlay for data.js
  * ------------------------------------------------------------
  * Loaded only by zh/index.html, after data.js and before app.js. app.js copies these
  * strings over the English ones; ids, numbers, scores and filter keys stay in data.js.

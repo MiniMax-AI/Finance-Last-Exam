@@ -1,5 +1,5 @@
 /*
- * Finance-Last-Exam (FLE) — site data
+ * Finance Last Exam (FLE) — site data
  * ------------------------------------------------------------
  * Everything the page renders comes from this file.
  *  - To update scores: edit SCORES.<domain>.summary (vertical-level [short, long, avg]
@@ -9,11 +9,11 @@
  *  - Task text is desensitised: company names, identifying numbers and exact prompt
  *    wording are abstracted. Keep it that way when editing.
  * Sources: FLE question sheet, per-judge gated score sheets (PE & Fundamental Research & IB, AM & Risk, Consulting & CDD, Insurance,
- * 2026-12-03), Finance-Last-Exam Technical Report, interview notes, practitioner quotes.
+ * 2026-12-03), Finance Last Exam Technical Report, interview notes, practitioner quotes.
  */
 window.FLE = {
   meta: {
-    name: "Finance-Last-Exam",
+    name: "Finance Last Exam",
     short: "FLE",
     updated: "December 3, 2026",
     status: "v1.0",
@@ -511,7 +511,7 @@ window.FLE = {
       ["DAYJOB-Finance",         ["y", "y", "y", "y", "y", "n", "n"]],
       ["APEX-Agents",            ["p", "p", "y", "p", "n", "n", "p"]],
       ["GDPval",                 ["y", "y", "p", "n", "p", "p", "n"]],
-      ["Finance-Last-Exam",      ["y", "y", "y", "y", "y", "y", "y"]]
+      ["Finance Last Exam",      ["y", "y", "y", "y", "y", "y", "y"]]
     ]
   }
 };
