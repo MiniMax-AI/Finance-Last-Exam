@@ -37,12 +37,8 @@
       allVerticals: "All verticals", anyType: "All", noMatch: "No task matches these filters.",
       resetFilters: "Reset filters", resetAll: "Reset all filters",
       sortLabel: { files: "Most files", items: "Most rubric items" },
-      instAll: "All institutions", instPrev: "Previous institutions", instNext: "Next institutions",
-      instPause: "Pause carousel", instPlay: "Resume carousel",
       voicePrev: "Previous quote", voiceNext: "Next quote",
       lbNotesTitle: "Methodology & scoring notes",
-      instCats: { pe: "Buy-side mega-funds", ib: "Bulge-bracket banks", cdd: "Strategy consultancies", ins: "Insurers & reinsurers" },
-      instCatShort: { pe: "Buy-side", ib: "Banks", cdd: "Consulting", ins: "Insurance" },
       count: function (n, s, e) { return n + (n === 1 ? " task" : " tasks") + (e ? " · " + s + " scored · " + e + " in evaluation" : n ? " · all scored" : ""); },
       decisionRounds: function (n) { return n + " decision rounds"; }, close: "Close",
       kShortBrief: "The short brief · paraphrased", kAdds: "What the detailed brief adds", kHard: "What makes it hard",
@@ -100,12 +96,8 @@
       allVerticals: "全部板块", anyType: "全部", noMatch: "没有符合筛选条件的任务。",
       resetFilters: "重置筛选", resetAll: "重置全部筛选",
       sortLabel: { files: "文件最多", items: "评分项最多" },
-      instAll: "全部机构", instPrev: "向左切换", instNext: "向右切换",
-      instPause: "暂停轮播", instPlay: "继续轮播",
       voicePrev: "上一条观点", voiceNext: "下一条观点",
       lbNotesTitle: "计分与评测说明",
-      instCats: { pe: "买方巨头", ib: "顶级投行", cdd: "战略咨询", ins: "保险与再保险" },
-      instCatShort: { pe: "买方巨头", ib: "顶级投行", cdd: "战略咨询", ins: "保险与再保险" },
       count: function (n, s, e) { return "共 " + n + " 个任务" + (e ? " · " + s + " 个已评分 · " + e + " 个评测中" : n ? " · 全部已评分" : ""); },
       decisionRounds: function (n) { return n + " 轮决策"; }, close: "关闭",
       kShortBrief: "短版说明 · 意译", kAdds: "详版说明补充了什么", kHard: "难点",
@@ -931,151 +923,6 @@
     renderVoices();
   });
 
-  /* ---------------- 12 Built with: institution logo showcase & dual-row carousel ---------------- */
-  var INST_COLORS = { pe: "#1F8A65", ib: "#2E6DA8", cdd: "#7B6691", ins: "#C75D54" };
-  var INSTITUTIONS = [
-    { id: "blackstone", name: "Blackstone", zh: "黑石", cat: "pe",
-      svg: '<svg viewBox="0 0 184 34" aria-hidden="true"><rect x="1" y="7" width="4" height="20" rx="1" fill="#1A1D24"/><text x="12" y="25" font-family="Georgia, Times, serif" font-size="22.5" font-weight="700" letter-spacing="-0.4" fill="#1A1D24">Blackstone</text></svg>' },
-    { id: "goldman", name: "Goldman Sachs", zh: "高盛", cat: "ib",
-      svg: '<svg viewBox="0 0 202 34" aria-hidden="true"><rect x="1" y="2" width="34" height="30" rx="2.5" fill="#2E6DA8"/><text x="31.5" y="15" text-anchor="end" font-family="Georgia, Times, serif" font-size="6.1" font-weight="600" fill="#FFFFFF">Goldman</text><text x="31.5" y="24.5" text-anchor="end" font-family="Georgia, Times, serif" font-size="6.1" font-weight="600" fill="#FFFFFF">Sachs</text><text x="44" y="23.5" font-family="Georgia, Times, serif" font-size="18.5" font-weight="600" letter-spacing="-0.2" fill="#1A1D24">Goldman Sachs</text></svg>' },
-    { id: "mckinsey", name: "McKinsey & Company", zh: "麦肯锡", cat: "cdd",
-      svg: '<svg viewBox="0 0 124 36" aria-hidden="true"><text x="2" y="15" font-family="Georgia, Times, serif" font-size="16" font-weight="500" letter-spacing="-0.1" fill="#1A1D24">McKinsey</text><text x="18" y="31" font-family="Georgia, Times, serif" font-size="16" font-weight="500" letter-spacing="-0.1" fill="#1A1D24">&amp; Company</text></svg>' },
-    { id: "equitable", name: "Equitable", zh: "Equitable", cat: "ins",
-      svg: '<svg viewBox="0 0 176 34" aria-hidden="true"><circle cx="15" cy="17" r="11" fill="none" stroke="#2E6DA8" stroke-width="2"/><path d="M8 20.5a8.5 8.5 0 0 1 14 0" fill="none" stroke="#2E6DA8" stroke-width="1.9"/><line x1="6.5" y1="20.5" x2="23.5" y2="20.5" stroke="#1A1D24" stroke-width="1.5"/><text x="35" y="22.5" font-family="Inter, Helvetica Neue, Arial, sans-serif" font-size="16.5" font-weight="600" letter-spacing="2.2" fill="#1A1D24">EQUITABLE</text></svg>' },
-    { id: "tpg", name: "TPG", zh: "TPG", cat: "pe",
-      svg: '<svg viewBox="0 0 104 34" aria-hidden="true"><rect x="1" y="6.5" width="21" height="21" rx="4.5" fill="#1A1D24"/><path d="M6.5 13h10M11.5 13v9.5" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/><text x="31" y="24" font-family="Inter, Helvetica Neue, Arial, sans-serif" font-size="21" font-weight="700" letter-spacing="2" fill="#1A1D24">TPG</text></svg>' },
-    { id: "morganstanley", name: "Morgan Stanley", zh: "摩根士丹利", cat: "ib",
-      svg: '<svg viewBox="0 0 184 34" aria-hidden="true"><text x="2" y="24" font-family="Georgia, Times, serif" font-size="21" font-weight="700" letter-spacing="-0.4" fill="#1A1D24">Morgan Stanley</text></svg>' },
-    { id: "bcg", name: "BCG", zh: "BCG", cat: "cdd",
-      svg: '<svg viewBox="0 0 88 34" aria-hidden="true"><text x="2" y="25" font-family="Inter, Helvetica Neue, Arial, sans-serif" font-size="23.5" font-weight="800" letter-spacing="1.2" fill="#1F8A65">BCG</text></svg>' },
-    { id: "baincapital", name: "Bain Capital", zh: "贝恩资本", cat: "pe",
-      svg: '<svg viewBox="0 0 176 34" aria-hidden="true"><path d="M13 5 24 17 13 29 2 17Z" fill="none" stroke="#2E6DA8" stroke-width="2.1"/><circle cx="13" cy="17" r="3" fill="#2E6DA8"/><text x="33" y="24" font-family="Inter, Helvetica Neue, Arial, sans-serif" font-size="20.5" font-weight="700" letter-spacing="-0.3" fill="#1A1D24">Bain</text><text x="79" y="24" font-family="Inter, Helvetica Neue, Arial, sans-serif" font-size="20.5" font-weight="400" letter-spacing="-0.2" fill="#4D5260">Capital</text></svg>' },
-    { id: "jpmorgan", name: "J.P. Morgan", zh: "摩根大通", cat: "ib",
-      svg: '<svg viewBox="0 0 164 34" aria-hidden="true"><text x="2" y="24.5" font-family="Georgia, Times, serif" font-size="22.5" font-weight="600" letter-spacing="-0.3" fill="#1A1D24">J.P.</text><text x="41" y="24.5" font-family="Georgia, Times, serif" font-size="22.5" font-weight="500" letter-spacing="-0.3" fill="#1A1D24">Morgan</text></svg>' },
-    { id: "bainco", name: "Bain & Company", zh: "贝恩", cat: "cdd",
-      svg: '<svg viewBox="0 0 196 34" aria-hidden="true"><circle cx="13" cy="17" r="10.5" fill="none" stroke="#C94A4A" stroke-width="2.2"/><path d="M13 10.5v13M9.5 14l3.5-3.5 3.5 3.5" fill="none" stroke="#C94A4A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><text x="32" y="22.5" font-family="Inter, Helvetica Neue, Arial, sans-serif" font-size="15.5" font-weight="700" letter-spacing="1.1" fill="#1A1D24">BAIN &amp; COMPANY</text></svg>' },
-    { id: "intact", name: "Intact Insurance", zh: "Intact Insurance", cat: "ins",
-      svg: '<svg viewBox="0 0 186 34" aria-hidden="true"><rect x="2" y="6" width="9" height="9" rx="1.8" fill="#1F8A65"/><rect x="13" y="6" width="9" height="9" rx="1.8" fill="#5BB090"/><rect x="2" y="17" width="9" height="9" rx="1.8" fill="#5BB090"/><rect x="13" y="17" width="9" height="9" rx="1.8" fill="#1A1D24"/><text x="31" y="22" font-family="Inter, Helvetica Neue, Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="-0.4" fill="#1A1D24">intact</text><text x="90" y="22" font-family="Inter, Helvetica Neue, Arial, sans-serif" font-size="11.5" font-weight="500" letter-spacing="1.3" fill="#717787">INSURANCE</text></svg>' },
-    { id: "warburg", name: "Warburg Pincus", zh: "华平", cat: "pe",
-      svg: '<svg viewBox="0 0 188 34" aria-hidden="true"><line x1="2" y1="6" x2="2" y2="28" stroke="#4F5A8E" stroke-width="2.4"/><line x1="7" y1="6" x2="7" y2="28" stroke="#9BA5CC" stroke-width="1.4"/><text x="16" y="23.5" font-family="Georgia, Times, serif" font-size="19.5" font-weight="600" letter-spacing="-0.2" fill="#1A1D24">Warburg Pincus</text></svg>' },
-    { id: "citi", name: "Citi", zh: "花旗", cat: "ib",
-      svg: '<svg viewBox="0 0 76 34" aria-hidden="true"><path d="M27 12.5C32.5 6.5 44.5 6.5 50 12.5" fill="none" stroke="#C94A4A" stroke-width="2.8" stroke-linecap="round"/><text x="8" y="26.5" font-family="Inter, Helvetica Neue, Arial, sans-serif" font-size="23.5" font-weight="600" letter-spacing="0.4" fill="#2E6DA8">citi</text></svg>' },
-    { id: "rga", name: "RGA", zh: "RGA", cat: "ins",
-      svg: '<svg viewBox="0 0 104 34" aria-hidden="true"><path d="M4 24.5 13 8.5l9 16H4Z" fill="none" stroke="#4F5A8E" stroke-width="2" stroke-linejoin="round"/><path d="M10 21 13 15.2 16 21h-6Z" fill="#4F5A8E"/><text x="30" y="24" font-family="Inter, Helvetica Neue, Arial, sans-serif" font-size="21" font-weight="700" letter-spacing="2" fill="#1A1D24">RGA</text></svg>' }
-  ];
-
-  var instState = { cat: "all", paused: false, hover: false, raf: 0, offsets: [0, 0], targets: [0, 0], lastTs: 0 };
-  function instCardHTML(item) {
-    var title = LANG === "zh" && item.zh !== item.name ? item.name + "（" + item.zh + "）" : item.name;
-    return '<article class="inst-card" title="' + esc(title) + '">' +
-      '<div class="inst-logo" role="img" aria-label="' + esc(title) + '">' + item.svg + "</div></article>";
-  }
-  function renderInstitutions() {
-    var root = $("#inst-showcase");
-    if (!root) return;
-    if (instState.raf) { cancelAnimationFrame(instState.raf); instState.raf = 0; }
-    var cats = [
-      { id: "all", label: S.instAll, n: INSTITUTIONS.length },
-      { id: "pe",  label: S.instCatShort.pe,  n: INSTITUTIONS.filter(function (x) { return x.cat === "pe"; }).length },
-      { id: "ib",  label: S.instCatShort.ib,  n: INSTITUTIONS.filter(function (x) { return x.cat === "ib"; }).length },
-      { id: "cdd", label: S.instCatShort.cdd, n: INSTITUTIONS.filter(function (x) { return x.cat === "cdd"; }).length },
-      { id: "ins", label: S.instCatShort.ins, n: INSTITUTIONS.filter(function (x) { return x.cat === "ins"; }).length }
-    ];
-    var isCarousel = instState.cat === "all";
-    var row1 = INSTITUTIONS.slice(0, 7);
-    var row2 = INSTITUTIONS.slice(7, 14);
-    var filtered = isCarousel ? INSTITUTIONS : INSTITUTIONS.filter(function (x) { return x.cat === instState.cat; });
-
-    var pauseIcon = instState.paused
-      ? '<svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="7 5 19 12 7 19 7 5" fill="currentColor" stroke="none"/></svg>'
-      : '<svg viewBox="0 0 24 24" aria-hidden="true"><line x1="9" y1="6" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="18"/></svg>';
-
-    root.innerHTML =
-      '<div class="inst-bar">' +
-        '<div class="inst-cats" role="tablist">' +
-          cats.map(function (c) {
-            return '<button class="inst-cat" type="button" role="tab" data-icat="' + c.id + '" aria-selected="' + (instState.cat === c.id ? "true" : "false") + '">' +
-              esc(c.label) + '<span class="inst-cat-n">' + c.n + "</span></button>";
-          }).join("") +
-        "</div>" +
-        '<div class="inst-ctrl"' + (isCarousel ? "" : " hidden") + ">" +
-          '<button class="inst-btn" type="button" data-inst-step="-1" aria-label="' + esc(S.instPrev) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>' +
-          '<button class="inst-btn" type="button" data-inst-toggle="1" aria-pressed="' + (instState.paused ? "true" : "false") + '" aria-label="' + esc(instState.paused ? S.instPlay : S.instPause) + '">' + pauseIcon + "</button>" +
-          '<button class="inst-btn" type="button" data-inst-step="1" aria-label="' + esc(S.instNext) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>' +
-        "</div>" +
-      "</div>" +
-      (isCarousel
-        ? '<div class="inst-marquee" id="inst-marquee">' +
-            '<div class="inst-row"><div class="inst-track" data-row="0">' + row1.map(instCardHTML).join("") + row1.map(instCardHTML).join("") + "</div></div>" +
-            '<div class="inst-row"><div class="inst-track" data-row="1">' + row2.map(instCardHTML).join("") + row2.map(instCardHTML).join("") + "</div></div>" +
-          "</div>"
-        : '<div class="inst-grid">' + filtered.map(instCardHTML).join("") + "</div>");
-
-    if (isCarousel) startInstCarousel();
-  }
-  function startInstCarousel() {
-    var tracks = $$("#inst-marquee .inst-track");
-    if (tracks.length < 2) return;
-    var speeds = [28, -24]; /* px per second: row 0 left, row 1 right */
-    instState.lastTs = 0;
-    /* initialise row 1 halfway so right-scroll starts filled */
-    requestAnimationFrame(function () {
-      var w1 = tracks[1].scrollWidth / 2;
-      if (w1 > 0 && instState.offsets[1] === 0 && instState.targets[1] === 0) {
-        instState.offsets[1] = w1 * 0.5;
-        instState.targets[1] = w1 * 0.5;
-      }
-    });
-    function tick(ts) {
-      if (!instState.lastTs) instState.lastTs = ts;
-      var dt = Math.min(0.05, (ts - instState.lastTs) / 1000);
-      instState.lastTs = ts;
-      var moving = !reduceMotion && !instState.paused && !instState.hover;
-      for (var i = 0; i < 2; i++) {
-        var half = tracks[i].scrollWidth / 2;
-        if (!half) continue;
-        if (moving) instState.targets[i] += speeds[i] * dt;
-        var diff = instState.targets[i] - instState.offsets[i];
-        instState.offsets[i] += Math.abs(diff) < 0.15 ? diff : diff * 0.14;
-        var wrapped = ((instState.offsets[i] % half) + half) % half;
-        tracks[i].style.transform = "translate3d(" + (-wrapped).toFixed(2) + "px, 0, 0)";
-      }
-      instState.raf = requestAnimationFrame(tick);
-    }
-    instState.raf = requestAnimationFrame(tick);
-  }
-  var instRoot = $("#inst-showcase");
-  if (instRoot) {
-    instRoot.addEventListener("click", function (e) {
-      var catBtn = e.target.closest("[data-icat]");
-      if (catBtn) {
-        instState.cat = catBtn.getAttribute("data-icat");
-        renderInstitutions();
-        return;
-      }
-      var togBtn = e.target.closest("[data-inst-toggle]");
-      if (togBtn) {
-        instState.paused = !instState.paused;
-        togBtn.setAttribute("aria-pressed", instState.paused ? "true" : "false");
-        togBtn.setAttribute("aria-label", instState.paused ? S.instPlay : S.instPause);
-        togBtn.innerHTML = instState.paused
-          ? '<svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="7 5 19 12 7 19 7 5" fill="currentColor" stroke="none"/></svg>'
-          : '<svg viewBox="0 0 24 24" aria-hidden="true"><line x1="9" y1="6" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="18"/></svg>';
-        return;
-      }
-      var stepBtn = e.target.closest("[data-inst-step]");
-      if (stepBtn) {
-        var dir = parseInt(stepBtn.getAttribute("data-inst-step"), 10);
-        instState.targets[0] += dir * 320;
-        instState.targets[1] -= dir * 320;
-      }
-    });
-    instRoot.addEventListener("mouseenter", function () { instState.hover = true; });
-    instRoot.addEventListener("mouseleave", function () { instState.hover = false; });
-    instRoot.addEventListener("focusin", function () { instState.hover = true; });
-    instRoot.addEventListener("focusout", function () { instState.hover = false; });
-  }
-
   /* ---------------- citation ---------------- */
   var copyBtn = $("#copy-cite");
   if (copyBtn) copyBtn.addEventListener("click", function () {
@@ -1247,7 +1094,6 @@
 
   renderVoices();
   renderMatrix();
-  renderInstitutions();
   initPipeline();
   initWhyTypewriter();
   observe(document);

@@ -22,7 +22,7 @@
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/styles.css?v=20261204w">
+<link rel="stylesheet" href="../assets/css/styles.css?v=20261204y">
 </head>
 <body>
 <a class="skip" href="#main">跳到正文</a>
@@ -191,10 +191,10 @@
           <h3>不同领域的专家最先看什么</h3>
         </div>
         <div class="tabs panel-tabs" role="tablist" id="voice-tabs" aria-label="专家领域">
-          <button class="tab" role="tab" data-vtab="hf" aria-selected="true" style="--vc:var(--v-hf)">资管和风控 <span class="tab-count">3</span></button>
-          <button class="tab" role="tab" data-vtab="ins" aria-selected="false" style="--vc:var(--v-ins)">保险 <span class="tab-count">4</span></button>
-          <button class="tab" role="tab" data-vtab="pe" aria-selected="false" style="--vc:var(--v-pe)">PE &amp; 基本面 <span class="tab-count">2</span></button>
-          <button class="tab" role="tab" data-vtab="cdd" aria-selected="false" style="--vc:var(--v-cdd)">咨询与尽调 <span class="tab-count">2</span></button>
+          <button class="tab" role="tab" data-vtab="hf" aria-selected="true" style="--vc:var(--v-hf)">资管和风控</button>
+          <button class="tab" role="tab" data-vtab="ins" aria-selected="false" style="--vc:var(--v-ins)">保险</button>
+          <button class="tab" role="tab" data-vtab="pe" aria-selected="false" style="--vc:var(--v-pe)">PE &amp; 基本面</button>
+          <button class="tab" role="tab" data-vtab="cdd" aria-selected="false" style="--vc:var(--v-cdd)">咨询与尽调</button>
         </div>
       </div>
 
@@ -678,10 +678,52 @@
     <header class="section-head reveal">
       <p class="eyebrow on-dark"><span class="eyebrow-num">12</span> 共建者</p>
       <h2>来自全球顶级金融机构的<br><em>一线从业者。</em></h2>
+      <p class="lead">FLE 的任务、数据室与评分细则由现任或曾任职于以下机构的一线从业者共建，同时汇聚了来自领先对冲基金、资产管理公司及其他全球头部机构的行业专家。</p>
     </header>
-    <div class="inst-showcase reveal" id="inst-showcase" aria-label="参与专家所属机构"></div>
-    <p class="nw-more reveal">……以及来自领先对冲基金、资产管理公司及其他全球头部机构的从业者。</p>
-    <p class="fineprint on-dark">所列机构名称为参与专家现任或曾任职的单位，不代表这些机构的背书。</p>
+    <div class="inst-disclaimer reveal" role="note">
+      <span class="inst-disclaimer-k">非背书声明</span>
+      <p>以下所列机构名称仅用于客观说明参与专家的现任或曾任职个人背景，不代表与任何机构存在官方合作、关联或背书。</p>
+    </div>
+    <div class="inst-directory reveal" id="inst-directory" aria-label="参与专家所属机构">
+      <div class="inst-col" style="--ic:#3E9D7C">
+        <span class="inst-col-rule" aria-hidden="true"></span>
+        <div class="inst-col-head"><h3>买方巨头</h3><span>04</span></div>
+        <ul class="inst-names">
+          <li><span class="inst-name">黑石</span><span class="inst-sub">Blackstone</span></li>
+          <li><span class="inst-name">TPG</span></li>
+          <li><span class="inst-name">贝恩资本</span><span class="inst-sub">Bain Capital</span></li>
+          <li><span class="inst-name">华平</span><span class="inst-sub">Warburg Pincus</span></li>
+        </ul>
+      </div>
+      <div class="inst-col" style="--ic:#4E86BC">
+        <span class="inst-col-rule" aria-hidden="true"></span>
+        <div class="inst-col-head"><h3>顶级投行</h3><span>04</span></div>
+        <ul class="inst-names">
+          <li><span class="inst-name">高盛</span><span class="inst-sub">Goldman Sachs</span></li>
+          <li><span class="inst-name">摩根士丹利</span><span class="inst-sub">Morgan Stanley</span></li>
+          <li><span class="inst-name">摩根大通</span><span class="inst-sub">J.P. Morgan</span></li>
+          <li><span class="inst-name">花旗</span><span class="inst-sub">Citi</span></li>
+        </ul>
+      </div>
+      <div class="inst-col" style="--ic:#8F7AA8">
+        <span class="inst-col-rule" aria-hidden="true"></span>
+        <div class="inst-col-head"><h3>战略咨询</h3><span>03</span></div>
+        <ul class="inst-names">
+          <li><span class="inst-name">麦肯锡</span><span class="inst-sub">McKinsey</span></li>
+          <li><span class="inst-name">贝恩</span><span class="inst-sub">Bain &amp; Company</span></li>
+          <li><span class="inst-name">BCG</span></li>
+        </ul>
+      </div>
+      <div class="inst-col" style="--ic:#D2746C">
+        <span class="inst-col-rule" aria-hidden="true"></span>
+        <div class="inst-col-head"><h3>保险与再保险</h3><span>03</span></div>
+        <ul class="inst-names">
+          <li><span class="inst-name">Equitable</span></li>
+          <li><span class="inst-name">Intact Insurance</span></li>
+          <li><span class="inst-name">RGA</span></li>
+        </ul>
+      </div>
+    </div>
 
     <div class="roadmap reveal">
       <div class="rm rm-now"><div class="rm-top"><span class="rm-k">现在</span><span class="rm-step">01</span></div><h4>v1.0</h4><p>覆盖五个金融板块全部 28 个长周期任务，采用逐评委硬门禁评分，完成八个前沿模型的系统评测。</p></div>
@@ -774,8 +816,8 @@
   <div class="td-inner" id="td-inner"></div>
 </dialog>
 
-<script src="../assets/js/data.js?v=20261204w"></script>
-<script src="../assets/js/data.zh.js?v=20261204w"></script>
-<script src="../assets/js/app.js?v=20261204w"></script>
+<script src="../assets/js/data.js?v=20261204y"></script>
+<script src="../assets/js/data.zh.js?v=20261204y"></script>
+<script src="../assets/js/app.js?v=20261204y"></script>
 </body>
 </html>
