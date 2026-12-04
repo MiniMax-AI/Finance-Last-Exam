@@ -773,7 +773,7 @@
         var roleEl = $(".voice-role", cap);
         var tagEl = $(".voice-tag", cap);
         var num = (i < 9 ? "0" : "") + (i + 1);
-        var tot = (total < 9 ? "0" : "") + total;
+        var tot = (total < 10 ? "0" : "") + total;
 
         var head = document.createElement("div");
         head.className = "voice-meta-top";
@@ -945,7 +945,7 @@
       if (k.sense === "overall" || F.scores[k.sense]) senseTab = k.sense;
       if (k.v === "all" || V[k.v]) state.v = k.v;
       if (k.type === "all" || F.workTypes.indexOf(k.type) >= 0) state.type = k.type;
-      if (k.sort && ["default", "hardest", "highest", "files"].indexOf(k.sort) >= 0) state.sort = k.sort;
+      if (k.sort && ["default", "files", "items"].indexOf(k.sort) >= 0) state.sort = k.sort;
       if (k.voice && $("#voice-tabs [data-vtab='" + k.voice + "']")) voiceTab = k.voice;
     } catch (e) { /* storage unavailable: start from the defaults */ }
   }
