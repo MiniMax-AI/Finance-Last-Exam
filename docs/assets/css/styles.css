@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Finance-Last-Exam — styles
+   Finance Last Exam — styles
    Ink & paper editorial system. No external dependencies.
    ========================================================================== */
 
@@ -1241,7 +1241,7 @@ html:lang(zh) .footer-desc { line-height: 1.76; }
   .hero-grid { grid-template-columns: 1fr; grid-template-rows: auto; }
   .hero-head, .hero-copy, .hero-visual { grid-column: 1; grid-row: auto; }
   .hero-head { padding-top: 0; }
-  .hero-visual { padding-top: 8px; }
+  .hero-visual { display: none; }
   .pipeline { grid-template-columns: 1fr; row-gap: 28px; column-gap: 0; }
   .step:nth-child(n)::before, .step:nth-child(n)::after { display: none; }
   .step:not(:last-child)::before { display: block; content: ""; position: absolute; left: 22px; right: auto; top: 46px; bottom: -28px; width: 2px; height: auto; background: var(--line); }

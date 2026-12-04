@@ -1,4 +1,4 @@
-/* Finance-Last-Exam — page behaviour. Vanilla JS, no dependencies.
+/* Finance Last Exam — page behaviour. Vanilla JS, no dependencies.
    Data: assets/js/data.js, plus assets/js/data.zh.js on the Chinese page (zh/index.html). */
 (function () {
   "use strict";
