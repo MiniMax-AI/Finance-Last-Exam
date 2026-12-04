@@ -1144,7 +1144,6 @@ html:lang(zh) .inst-disclaimer p { line-height: 1.7; }
 .inst-col:hover .inst-col-rule { width: 44px; opacity: 1; }
 .inst-col-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding-bottom: 16px; border-bottom: 1px solid var(--line); margin-bottom: 6px; }
 .inst-col-head h3 { margin: 0; font-family: var(--sans); font-size: 13px; font-weight: 600; letter-spacing: 0; color: var(--text-2); }
-.inst-col-head span { font-family: var(--mono); font-size: 12px; font-weight: 500; color: var(--faint); font-variant-numeric: tabular-nums; }
 .inst-names { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
 .inst-names li { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 13px 0; }
 .inst-names li + li { border-top: 1px solid rgba(26, 29, 36, .06); }
