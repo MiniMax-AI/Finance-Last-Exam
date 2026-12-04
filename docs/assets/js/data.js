@@ -22,27 +22,27 @@ window.FLE = {
   },
 
   verticals: [
-    { id: "pe",  name: "PE & Fundamental Research", short: "PE & Fundamental Research", color: "#0E8A59", scored: true,
+    { id: "pe",  name: "PE & Fundamental Research", short: "PE & Fundamental Research", color: "#1F8A65", scored: true,
       blurb: "Buy-side underwriting: LBO and three-statement models, take-private decisions, IC materials and thematic research." },
-    { id: "ib",  name: "Investment Banking", short: "IBD", color: "#0A84C6", scored: true,
+    { id: "ib",  name: "Investment Banking", short: "IBD", color: "#2E6DA8", scored: true,
       blurb: "Sell-side execution and coverage: IPO case work, client profiling and take-private structuring." },
-    { id: "hf",  name: "Asset Management & Risk", short: "AM & Risk", color: "#B86E00", scored: true,
+    { id: "hf",  name: "Asset Management & Risk", short: "AM & Risk", color: "#525D8E", scored: true,
       blurb: "Portfolio decisions under constraints: event shocks, cycles, earnings, liquidity and performance attribution." },
-    { id: "cdd", name: "Strategy Consulting & Commercial Due Diligence", short: "Consulting & CDD", color: "#7C4DDB", scored: true,
+    { id: "cdd", name: "Strategy Consulting & Commercial Due Diligence", short: "Consulting & CDD", color: "#7B6691", scored: true,
       blurb: "The consultant's real workstreams: market sizing, customer research, commercial analytics, benchmarking, ODD and proposals." },
-    { id: "ins", name: "Insurance & Actuarial", short: "Insurance", color: "#DA4B30", scored: true,
+    { id: "ins", name: "Insurance & Actuarial", short: "Insurance", color: "#C75D54", scored: true,
       blurb: "Experience studies, pricing and reserving, ALM, pension consulting, statutory capital and the finance close." }
   ],
 
   models: [
-    { id: "opus",     name: "Claude Opus 5.5",     lab: "Anthropic",   color: "#C2693E" },
-    { id: "astra",    name: "GPT-6.2 Astra",       lab: "OpenAI",      color: "#0F7F66" },
-    { id: "sol",      name: "GPT-6.2 Sol",         lab: "OpenAI",      color: "#52A88C" },
-    { id: "neon",     name: "Gemini 4 Neon",       lab: "Google",      color: "#3D6FE0" },
-    { id: "carbon",   name: "Gemini 4 Carbon",     lab: "Google",      color: "#86A5EE" },
-    { id: "m4",       name: "MiniMax M4",          lab: "MiniMax",     color: "#D9465B", note: "preview checkpoint" },
-    { id: "kimi",     name: "Kimi K3.1 Pro",       lab: "Moonshot AI", color: "#6E5BD8" },
-    { id: "deepseek", name: "DeepSeek V4.1 Flash 1017", lab: "DeepSeek",    color: "#4B5BC4" }
+    { id: "opus",     name: "Claude Opus 5.5",          lab: "Anthropic",   color: "#4F5A8E" },
+    { id: "astra",    name: "GPT-6.2 Astra",            lab: "OpenAI",      color: "#1F8A65" },
+    { id: "sol",      name: "GPT-6.2 Sol",              lab: "OpenAI",      color: "#5BB090" },
+    { id: "neon",     name: "Gemini 4 Neon",            lab: "Google",      color: "#2E6DA8" },
+    { id: "carbon",   name: "Gemini 4 Carbon",          lab: "Google",      color: "#6BA0CF" },
+    { id: "m4",       name: "MiniMax M4",               lab: "MiniMax",     color: "#C95B67", note: "preview checkpoint" },
+    { id: "kimi",     name: "Kimi K3.1 Pro",            lab: "Moonshot AI", color: "#806B96" },
+    { id: "deepseek", name: "DeepSeek V4.1 Flash 1017", lab: "DeepSeek",    color: "#667387" }
   ],
 
   workTypes: ["Build", "Update", "Analyze", "Decide", "Review", "Communicate"],
