@@ -1490,8 +1490,9 @@ html:lang(zh) .voice-short .voice-pull { line-height: 1.68; }
 .author-core .author-list, .author-senior .author-list { font-weight: 600; font-size: 16.5px; }
 .author-experts .author-list { color: var(--text-2); font-size: 15px; gap: 6px 20px; }
 .author-list sup { font-family: var(--mono); font-size: 10.5px; font-weight: 600; color: var(--accent); margin-left: 2px; vertical-align: super; line-height: 0; }
-.authors-legend { margin: 8px 0 0; padding-top: 14px; border-top: 1px dashed var(--line-2); display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 12.5px; color: var(--muted); }
+.authors-legend { margin: 8px 0 0; padding-top: 14px; border-top: 1px dashed var(--line-2); display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 20px; font-size: 12.5px; color: var(--muted); }
 .authors-legend sup { font-family: var(--mono); font-size: 10px; font-weight: 600; color: var(--accent); margin-right: 3px; }
+.authors-legend > span:last-child { margin-left: auto; text-align: right; }
 @media (max-width: 640px) {
   .authors { padding: 22px 20px 20px; }
   .author-list { gap: 6px 14px; font-size: 14.5px; }
