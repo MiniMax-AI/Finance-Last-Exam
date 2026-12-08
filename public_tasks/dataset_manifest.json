@@ -1,0 +1,329 @@
+{
+  "benchmark": "Finance-Last-Exam",
+  "description": "Open-source Harbor 1.4 task collection (5 scenarios x 2 prompt variants = 10 standalone task folders across 4 financial domains).",
+  "harbor_schema_version": "1.4",
+  "scoring_protocol": "hard_gated_per_judge",
+  "scenario_count": 5,
+  "task_folder_count": 10,
+  "total_size_mb": 1070.98,
+  "tasks": [
+    {
+      "folder": "canada-commercial-auto-actuarial-short",
+      "source_folder": "Actuarial_canada_commercial_auto_short",
+      "domain": "insurance-actuarial",
+      "scenario": "canada-commercial-auto-actuarial",
+      "prompt_variant": "short",
+      "language": "en",
+      "harbor_schema_version": "1.4",
+      "multi_step": false,
+      "agent_network_mode": "no-network",
+      "environment_network_mode": "public",
+      "verifier_environment_mode": "separate",
+      "has_reference_solution": false,
+      "workspace_files": 21,
+      "total_files": 64,
+      "rubric_summary": "40 items / 96 checkpoints (182 raw pts)",
+      "hard_gates": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6"
+      ],
+      "hard_gate_count": 6,
+      "size_mb": 232.46,
+      "largest_file": {
+        "path": "environment/input/claim_data.csv",
+        "size_mb": 81.07
+      },
+      "notes": "Zero-hint short prompt; 21 input files under /input; 12 deliverables under /output; 4 scripted + 86 judged checkpoints + 6 embedded 0-weight fatal gates.",
+      "verifier_network_mode": "public"
+    },
+    {
+      "folder": "canada-commercial-auto-actuarial-long",
+      "source_folder": "Actuarial_canada_commercial_auto_long",
+      "domain": "insurance-actuarial",
+      "scenario": "canada-commercial-auto-actuarial",
+      "prompt_variant": "long",
+      "language": "en",
+      "harbor_schema_version": "1.4",
+      "multi_step": false,
+      "agent_network_mode": "no-network",
+      "environment_network_mode": "public",
+      "verifier_environment_mode": "separate",
+      "has_reference_solution": false,
+      "workspace_files": 21,
+      "total_files": 64,
+      "rubric_summary": "40 items / 96 checkpoints (182 raw pts)",
+      "hard_gates": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6"
+      ],
+      "hard_gate_count": 6,
+      "size_mb": 232.46,
+      "largest_file": {
+        "path": "environment/input/claim_data.csv",
+        "size_mb": 81.07
+      },
+      "notes": "Guided long prompt; 21 input files under /input; 12 deliverables under /output; 4 scripted + 86 judged checkpoints + 6 embedded 0-weight fatal gates.",
+      "verifier_network_mode": "public"
+    },
+    {
+      "folder": "cn-redemption-shock-short",
+      "source_folder": "cn-redemption-shock-brief",
+      "domain": "investment-management",
+      "scenario": "cn-redemption-shock",
+      "prompt_variant": "short",
+      "language": "en/zh",
+      "harbor_schema_version": "1.4",
+      "multi_step": false,
+      "agent_network_mode": "no-network",
+      "environment_network_mode": "public",
+      "verifier_environment_mode": "separate",
+      "has_reference_solution": false,
+      "workspace_files": 35,
+      "total_files": 46,
+      "rubric_summary": "21 items",
+      "hard_gates": [
+        "R05b",
+        "R09b",
+        "R14"
+      ],
+      "hard_gate_count": 3,
+      "size_mb": 0.28,
+      "largest_file": {
+        "path": "tests/rubric_full.json",
+        "size_mb": 0.04
+      },
+      "notes": "Brief Dispatch prompt (renamed from cn-redemption-shock-brief); bilingual data room with English guides; dedicated tests/Dockerfile.",
+      "verifier_network_mode": "no-network"
+    },
+    {
+      "folder": "cn-redemption-shock-long",
+      "source_folder": "cn-redemption-shock-detailed",
+      "domain": "investment-management",
+      "scenario": "cn-redemption-shock",
+      "prompt_variant": "long",
+      "language": "en/zh",
+      "harbor_schema_version": "1.4",
+      "multi_step": false,
+      "agent_network_mode": "no-network",
+      "environment_network_mode": "public",
+      "verifier_environment_mode": "separate",
+      "has_reference_solution": false,
+      "workspace_files": 35,
+      "total_files": 46,
+      "rubric_summary": "21 items",
+      "hard_gates": [
+        "R05b",
+        "R09b",
+        "R14"
+      ],
+      "hard_gate_count": 3,
+      "size_mb": 0.28,
+      "largest_file": {
+        "path": "tests/rubric_full.json",
+        "size_mb": 0.04
+      },
+      "notes": "Detailed Playbook prompt (renamed from cn-redemption-shock-detailed); bilingual data room with English guides; dedicated tests/Dockerfile.",
+      "verifier_network_mode": "no-network"
+    },
+    {
+      "folder": "maotai-valuation-short",
+      "source_folder": "maotai-valuation-short",
+      "domain": "pe-ib-equity-research",
+      "scenario": "maotai-valuation",
+      "prompt_variant": "short",
+      "language": "zh-CN",
+      "harbor_schema_version": "1.4",
+      "multi_step": true,
+      "agent_network_mode": "no-network",
+      "environment_network_mode": "public",
+      "verifier_environment_mode": "separate",
+      "has_reference_solution": false,
+      "workspace_files": 212,
+      "total_files": 237,
+      "rubric_summary": "77 items (Q1: 53 / 127 pts; Q2: 24 / 70 pts)",
+      "hard_gates": [
+        "Q1-01",
+        "Q1-02",
+        "Q1-03",
+        "Q2-01",
+        "Q2-02",
+        "Q2-03"
+      ],
+      "hard_gate_count": 6,
+      "size_mb": 267.33,
+      "largest_file": {
+        "path": "environment/茅台_任务环境/食品饮料行业组/山西汾酒_600809/01_公司定期报告/600809_山西汾酒_2023年年度报告_2024-04-26.pdf",
+        "size_mb": 10.32
+      },
+      "notes": "2-step sequential task (q1 -> q2 via --resume-trajectory); q1 short prompt, shared q2 follow-up email; separate per-step scoring.",
+      "verifier_network_mode": "public"
+    },
+    {
+      "folder": "maotai-valuation-long",
+      "source_folder": "maotai-valuation-long",
+      "domain": "pe-ib-equity-research",
+      "scenario": "maotai-valuation",
+      "prompt_variant": "long",
+      "language": "zh-CN",
+      "harbor_schema_version": "1.4",
+      "multi_step": true,
+      "agent_network_mode": "no-network",
+      "environment_network_mode": "public",
+      "verifier_environment_mode": "separate",
+      "has_reference_solution": false,
+      "workspace_files": 212,
+      "total_files": 237,
+      "rubric_summary": "77 items (Q1: 53 / 127 pts; Q2: 24 / 70 pts)",
+      "hard_gates": [
+        "Q1-01",
+        "Q1-02",
+        "Q1-03",
+        "Q2-01",
+        "Q2-02",
+        "Q2-03"
+      ],
+      "hard_gate_count": 6,
+      "size_mb": 267.34,
+      "largest_file": {
+        "path": "environment/茅台_任务环境/食品饮料行业组/山西汾酒_600809/01_公司定期报告/600809_山西汾酒_2023年年度报告_2024-04-26.pdf",
+        "size_mb": 10.32
+      },
+      "notes": "2-step sequential task (q1 -> q2 via --resume-trajectory); q1 detailed prompt, shared q2 follow-up email; separate per-step scoring.",
+      "verifier_network_mode": "public"
+    },
+    {
+      "folder": "samsonite-china-survey-short",
+      "source_folder": "samsonite-china-survey-short",
+      "domain": "consulting",
+      "scenario": "samsonite-china-survey",
+      "prompt_variant": "short",
+      "language": "zh-CN",
+      "harbor_schema_version": "1.4",
+      "multi_step": false,
+      "agent_network_mode": "no-network",
+      "environment_network_mode": "public",
+      "verifier_environment_mode": "separate",
+      "has_reference_solution": true,
+      "workspace_files": 4,
+      "total_files": 18,
+      "rubric_summary": "76 items (268 pts)",
+      "hard_gates": [
+        "M1",
+        "M2",
+        "M3",
+        "M4",
+        "M5",
+        "M6"
+      ],
+      "hard_gate_count": 6,
+      "size_mb": 0.29,
+      "largest_file": {
+        "path": "solution/reference_answer/Samsonite_China_Consumer_Survey_Reference_Answer.docx",
+        "size_mb": 0.05
+      },
+      "notes": "Concise partner brief (v1.0); 4 read-only inputs; includes oracle reference solution (.docx + 736-formula .xlsx) and offline deterministic pre-audit.",
+      "verifier_network_mode": "no-network"
+    },
+    {
+      "folder": "samsonite-china-survey-long",
+      "source_folder": "samsonite-china-survey-long",
+      "domain": "consulting",
+      "scenario": "samsonite-china-survey",
+      "prompt_variant": "long",
+      "language": "zh-CN",
+      "harbor_schema_version": "1.4",
+      "multi_step": false,
+      "agent_network_mode": "no-network",
+      "environment_network_mode": "public",
+      "verifier_environment_mode": "separate",
+      "has_reference_solution": true,
+      "workspace_files": 4,
+      "total_files": 18,
+      "rubric_summary": "76 items (268 pts)",
+      "hard_gates": [
+        "M1",
+        "M2",
+        "M3",
+        "M4",
+        "M5",
+        "M6"
+      ],
+      "hard_gate_count": 6,
+      "size_mb": 0.3,
+      "largest_file": {
+        "path": "solution/reference_answer/Samsonite_China_Consumer_Survey_Reference_Answer.docx",
+        "size_mb": 0.05
+      },
+      "notes": "Structured blueprint prompt (v1.0); 4 read-only inputs; includes oracle reference solution (.docx + 736-formula .xlsx) and offline deterministic pre-audit.",
+      "verifier_network_mode": "no-network"
+    },
+    {
+      "folder": "us-megacap-earnings-short",
+      "source_folder": "us-megacap-earnings-brief",
+      "domain": "investment-management",
+      "scenario": "us-megacap-earnings",
+      "prompt_variant": "short",
+      "language": "en/zh",
+      "harbor_schema_version": "1.4",
+      "multi_step": false,
+      "agent_network_mode": "no-network",
+      "environment_network_mode": "public",
+      "verifier_environment_mode": "separate",
+      "has_reference_solution": false,
+      "workspace_files": 72,
+      "total_files": 83,
+      "rubric_summary": "43 items",
+      "hard_gates": [
+        "G03",
+        "S01a",
+        "S16"
+      ],
+      "hard_gate_count": 3,
+      "size_mb": 35.12,
+      "largest_file": {
+        "path": "environment/workspace/公开披露/META/2023-02-02_10-K_2022-12-31_meta-20221231.htm",
+        "size_mb": 2.75
+      },
+      "notes": "Brief Dispatch prompt (renamed from us-megacap-earnings-brief); 62 public SEC EDGAR filings + synthetic consensus workbook + English guides; dedicated tests/Dockerfile.",
+      "verifier_network_mode": "no-network"
+    },
+    {
+      "folder": "us-megacap-earnings-long",
+      "source_folder": "us-megacap-earnings-detailed",
+      "domain": "investment-management",
+      "scenario": "us-megacap-earnings",
+      "prompt_variant": "long",
+      "language": "en/zh",
+      "harbor_schema_version": "1.4",
+      "multi_step": false,
+      "agent_network_mode": "no-network",
+      "environment_network_mode": "public",
+      "verifier_environment_mode": "separate",
+      "has_reference_solution": false,
+      "workspace_files": 72,
+      "total_files": 83,
+      "rubric_summary": "43 items",
+      "hard_gates": [
+        "G03",
+        "S01a",
+        "S16"
+      ],
+      "hard_gate_count": 3,
+      "size_mb": 35.12,
+      "largest_file": {
+        "path": "environment/workspace/公开披露/META/2023-02-02_10-K_2022-12-31_meta-20221231.htm",
+        "size_mb": 2.75
+      },
+      "notes": "Detailed Playbook prompt (renamed from us-megacap-earnings-detailed); 62 public SEC EDGAR filings + synthetic consensus workbook + English guides; dedicated tests/Dockerfile.",
+      "verifier_network_mode": "no-network"
+    }
+  ]
+}

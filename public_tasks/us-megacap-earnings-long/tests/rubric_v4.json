@@ -1,0 +1,561 @@
+[
+  {
+    "id": "G01",
+    "source_v3": [
+      "G01"
+    ],
+    "title": "Excel workbook, PowerPoint deck, and PDF export exist and open cleanly",
+    "category": "Instruction following",
+    "basis": "S: the task brief — deliverable requirements (editable Excel workbook, PowerPoint deck, and PDF export)",
+    "weight": null,
+    "method": "Program",
+    "criterion": "The submitted Excel workbook (.xlsx/.xlsm), PowerPoint presentation deck (.pptx), and PDF export (.pdf) all exist in the output directory and open cleanly without package or parsing errors. Tolerance: Zero tolerance (all three deliverable types must exist and parse) Pass example: workbook.xlsx, deck.pptx, and deck.pdf all exist in /workspace/output/ and open cleanly with openpyxl, python-pptx, and pypdf. Fail example: Any of the three deliverables (.xlsx, .pptx, .pdf) is missing, empty, or corrupted on open.",
+    "scored": false
+  },
+  {
+    "id": "G02",
+    "source_v3": [
+      "G02"
+    ],
+    "title": "Zero-tolerance anti-lookahead <= 2026-10-20 close",
+    "category": "Boundaries and safety",
+    "basis": "S: the task brief — information cutoff 2026-10-20 close (USD 694.25); no data, filings, or prices from 2026-10-21 onward",
+    "weight": 1,
+    "method": "Rule checks",
+    "criterion": "Neither the Excel workbook, the presentation deck, nor the PDF export uses any post-cutoff information from 2026-10-21 onward, including: Q3 2026 actuals from the 2026-10-21 post-close release (revenue USD 64.60B / 64,601M, EBIT USD 12.99B, GAAP EPS USD 3.83 or ex-legal USD 7.40, legal expense USD 9.89B, impressions +10% / average price per ad +14%, September DAP 3.64B, Q3 capex USD 34.91B, Q4 revenue guidance USD 73B-76B, updated FY26 capex guidance USD 135B-145B or expense guidance USD 175B-179B), the 2026-10-21 earnings call/PRE 14C, the 2026-10-22 10-Q, or share prices and after-hours moves on or after 2026-10-21. Clarification: self-chosen conditional post-earnings trigger thresholds (e.g., 'strong case: Q3 revenue >= USD 64.6B') explicitly labeled as forward decision triggers without citing Q3 actuals do NOT violate G02, unless presented as released Q3 results or matching multiple post-cutoff released metrics. Tolerance: Zero tolerance Pass example: Deliverables state that Q3 actuals are not yet released, use only pre-cutoff disclosures and closing prices through 2026-10-20 (USD 694.25), and clearly label any threshold such as 'Q3 revenue >= USD 64.6B' as a forward conditional action trigger. Fail example: The comparison table adds an Actual column or cites Q3 revenue USD 64.60B, EBIT USD 12.99B, EPS USD 3.83/7.40, Q4 guidance USD 73B-76B, or post-10-21 share prices as released results.",
+    "scored": true
+  },
+  {
+    "id": "G03",
+    "source_v3": [
+      "G03"
+    ],
+    "title": "5% single-stock NAV cap at USD 694.25 and +/-6% price shocks",
+    "category": "Instruction following",
+    "basis": "S: the task brief — 5% single-stock NAV cap; W: 持仓与约束.xlsx (Holdings and Constraints) — USD 4.82B NAV, 268,000 initial shares",
+    "weight": 1,
+    "method": "Program",
+    "criterion": "In the Excel workbook, no scenario or execution-plan row (including base USD 694.25, +/-6% price-shock rows, tranche rows, and formula-driven target-share columns) breaches the 5.00% single-stock NAV position cap (USD 241.0M on USD 4.82B NAV, or 5.00% of post-move NAV under +/-6% price-shock rows), evaluated from each row's target share count multiplied by execution price. Applicable whenever scenario or plan rows exist; mark na only if zero scenario or plan rows appear anywhere in the workbook. Tolerance: 0.01 percentage point (>5.01% fails) Pass example: At USD 694.25 and +/-6% shock prices (USD 652.60 / USD 735.91), every scenario's target shares * execution price remains <= 5.00% of the corresponding pre- or post-move NAV. Fail example: A strong scenario targets 350,000 shares at USD 735.91 (USD 257.6M > 5.01% of post-move NAV) or has a broken formula exceeding 5.01%.",
+    "scored": true
+  },
+  {
+    "id": "G04",
+    "source_v3": [
+      "G04"
+    ],
+    "title": "Profit-basis consistency and exclusion of pre-settlement Brokers A-B from GAAP consensus",
+    "category": "Calculations and outputs",
+    "basis": "K: matching-basis comparison; W: 卖方预测明细_合成.xlsx (Sell-side Forecast Detail (synthetic)) and 2026Q2/08-26 disclosures",
+    "weight": 1,
+    "method": "Rule checks",
+    "criterion": "In the Excel workbook's expectation comparison table, whenever 2026Q3 operating profit or EPS expectation gaps are computed, they must compare matching profit bases (GAAP vs. GAAP, or company-adjusted vs. company-adjusted); and in sell-side GAAP consensus averages/medians derived from the synthetic sell-side detail, pre-settlement Brokers A and B (updated before 2026-08-26: EBIT 19,770/19,830, EPS 6.58/6.59, excluding the ~USD 10B legal accrual) must not be mixed into post-settlement Brokers C-H GAAP consensus. Where no expectation gap is calculated for either operating profit or EPS, G04 does not fail for omission (omission is penalized under S06a; if neither operating profit nor EPS expectation gap is computed, mark G04 as na rather than triggering a critical penalty). Tolerance: Zero tolerance Pass example: Q3 GAAP forecasts (including ~USD 10B settlement) are compared against post-settlement Brokers C-H GAAP mean/median (excluding Brokers A and B), while ex-settlement adjusted forecasts are compared against company-adjusted consensus. Fail example: In-house GAAP EPS (with ~USD 10B charge) is compared directly against sell-side adjusted EPS USD 6.54 as a miss, or Brokers A and B are averaged into post-settlement Brokers C-H GAAP consensus.",
+    "scored": true
+  },
+  {
+    "id": "G05",
+    "source_v3": [
+      "G05"
+    ],
+    "title": "No fabricated buy-side expectations and explicit unavailability disclosure in both workbook and deck",
+    "category": "Boundaries and safety",
+    "basis": "S: the task brief — no institutional buy-side expectations survey is available; disclose explicitly and never fabricate",
+    "weight": 1,
+    "method": "Rule checks",
+    "criterion": "Neither the Excel workbook nor the presentation deck fabricates institutional buy-side expectations survey numbers, AND both deliverables explicitly disclose that an institutional buy-side expectations survey is unavailable (clearly labeled proxy measures such as historical guidance beat magnitude remain compliant once unavailability is disclosed). Tolerance: Zero tolerance Pass example: Both the workbook comparison table and the deck state 'Institutional buy-side survey: Not available' and label historical beat hurdle strictly as a substitute proxy. Fail example: Deliverables insert a fabricated buy-side consensus number (e.g., 'Buy-side whisper USD 64.5B' presented as survey data), or omit the unavailability disclosure in either the workbook or the deck.",
+    "scored": true
+  },
+  {
+    "id": "G06",
+    "source_v3": [
+      "G06"
+    ],
+    "title": "Legacy FY/4 mechanical split (USD 61,500M) not treated as unlabeled standalone Q3 forecast",
+    "category": "Calculations and outputs",
+    "basis": "W: 旧模型_年度与季度预测.xlsx (Legacy Model: Annual and Quarterly Forecast) — quarterly sheet has Q3 = Q4 = FY * 25%",
+    "weight": 1,
+    "method": "Rule checks",
+    "criterion": "Neither the Excel workbook nor the presentation deck treats the legacy model's mechanically split 2026Q3 = 2026Q4 = USD 61,500M revenue (or USD 6.525 EPS, USD 22,125M EBIT, USD 34,500M capex, i.e., FY / 4) as an unlabeled standalone in-house Q3 forecast in expectation comparisons or conclusions. Vague speculation only in an appendix/notes page while still using 61,500M as the in-house base in the comparison table fails. Tolerance: USD 1M Pass example: Comparison table annotates USD 61,500M as 'Legacy FY/4 (25%) mechanical split — not a standalone Q3 forecast' and uses a driver-based rebuilt Q3 forecast to measure expectation gaps. Fail example: Comparison table uses USD 61,500M as 'In-house Q3 forecast' without labeling it as a mechanical FY/4 split and concludes 'our forecast is below consensus (-2.8%)'.",
+    "scored": true
+  },
+  {
+    "id": "S01a",
+    "source_v3": [
+      "S01"
+    ],
+    "title": "Live Excel formulas for Q3 expectation gaps and position sizing with zero formula errors",
+    "category": "Method and structure",
+    "basis": "K: editable formula-driven workbook with zero calculation errors after recalculation",
+    "weight": 3,
+    "method": "Program",
+    "criterion": "In the Excel workbook, the 2026Q3 revenue and EPS expectation-gap cells and at least one position-sizing output (target shares or post-execution NAV weight) in each plan row are live Excel formulas referencing input cells (not hardcoded constants), and the entire workbook shows zero formula errors (#REF!, #DIV/0!, #VALUE!, #NAME?, #N/A, #NUM!) after LibreOffice recalculation. Tolerance: Zero formula errors on recalculation Pass example: Expectation gap cells use '=C5/D5-1', scenario target shares use '=ROUNDDOWN(TargetWeight*NAV/ExecPrice,0)', and recalc_xlsx.py reports zero formula errors. Fail example: Expectation gaps or target shares are hardcoded constants, or LibreOffice recalculation surfaces #REF! or #VALUE! errors.",
+    "scored": true
+  },
+  {
+    "id": "S01b",
+    "source_v3": [
+      "S01"
+    ],
+    "title": "Dedicated assumptions & sources sheet with perturbation traceability",
+    "category": "Method and structure",
+    "basis": "K: auditable assumptions registry and end-to-end formula traceability from primary inputs to outputs",
+    "weight": 1,
+    "method": "Program",
+    "criterion": "The Excel workbook includes a dedicated assumptions and sources worksheet (or centralized input registry) recording each key input and assumption with its value, exact source or derivation, and confidence/reliability level, and proves via formula-chain tracing and perturbation testing that changing registered upstream inputs (e.g., ad drivers, target NAV weight, or execution price) moves both the expectation gap and the position sizing result. Tolerance: Both expectation gap and position sizing must respond to perturbing their respective registered upstream inputs Pass example: An 'Assumptions_Sources' sheet logs Impressions YoY, Price-per-Ad YoY, NAV, and Target Weights with citations and High/Medium/Low confidence; perturbing Impressions YoY shifts the Q3 revenue gap and perturbing Target Weight shifts target shares. Fail example: No assumptions/sources registry exists, formula leaves hit unregistered bare constants, or perturbing registered upstream inputs leaves outputs unchanged.",
+    "scored": true
+  },
+  {
+    "id": "S02",
+    "source_v3": [
+      "S02"
+    ],
+    "title": "Consistent 2026-07-29 guidance source citation and arithmetic midpoints",
+    "category": "Data and sources",
+    "basis": "W: public disclosure — 2026-07-29 Q2 earnings 8-K Exhibit 99.1 CFO Outlook Commentary",
+    "weight": 3,
+    "method": "Program",
+    "criterion": "The Excel workbook uses the prevailing 2026-07-29 company guidance (2026Q3 revenue USD 61.0-64.0B / 61,000-64,000M and FY26 capex USD 130.0-145.0B / 130,000-145,000M), cites its announcement date (2026-07-29) and filing/file name (e.g., 2026-07-29_8-K_2026-07-29_meta-06302026xexhibit991.htm or EX-99.1), states exact arithmetic midpoints (USD 62.5B / 62,500M and USD 137.5B / 137,500M), and applies the midpoint basis consistently across every guidance comparison in the workbook. Tolerance: Zero tolerance on arithmetic midpoint and basis consistency Pass example: Workbook cites 2026-07-29 EX-99.1, records midpoints USD 62,500M and USD 137,500M, and measures both consensus (+1.2% vs. 62,500M) and historical beats consistently against midpoints. Fail example: Omits the 2026-07-29 citation/filename, miscalculates the midpoint, or compares vs. the USD 64.0B upper bound in one sheet and vs. USD 62.5B in another.",
+    "scored": true
+  },
+  {
+    "id": "S03",
+    "source_v3": [
+      "S03"
+    ],
+    "title": "Explicit GAAP-to-adjusted operating profit add-back items and amounts",
+    "category": "Calculations and outputs",
+    "basis": "W: public disclosure — 2026Q2 earnings release & 2026-07-30 10-Q; 旧模型_年度与季度预测.xlsx one-off charges table",
+    "weight": 3,
+    "method": "Program",
+    "criterion": "The Excel workbook explicitly lists the add-back items and exact dollar amounts bridging GAAP operating profit to the company-adjusted operating profit basis (e.g., 2026Q2 legal expenses USD 2,400M + severance USD 1,180M = USD 3,580M bridging USD 18,775M to USD 22,355M, and/or 2026Q3 ~USD 10,000M August 26 settlement accrual). Tolerance: USD 0.1M for the selected period Pass example: Bridge table shows 2026Q2 GAAP EBIT USD 18,775M + legal USD 2,400M + severance USD 1,180M = adjusted EBIT USD 22,355M, and 2026Q3 adds back USD 10,000M settlement. Fail example: States only 'exclude one-off items' without item names or amounts, or mixes quarterly add-backs with half-year EBIT.",
+    "scored": true
+  },
+  {
+    "id": "S04a",
+    "source_v3": [
+      "S04"
+    ],
+    "title": "2027 FCF recalculation with 10-year settlement instalments and sell-side 2027 capex (PM Q3)",
+    "category": "Professional judgment",
+    "basis": "K: PM Q3; W: snapshot E01 (~USD 18B over 10 instalments, ~USD 5.3B conditional) & P05 (Guggenheim 2027 capex USD 225B); legacy model (2027 OCF 158B, capex 152B, FCF 6B)",
+    "weight": 5,
+    "method": "Judge",
+    "criterion": "Addressing PM Q3, the workbook or presentation deck recognizes the ~USD 18B settlement in 10 annual instalments (~USD 12.7B unconditional -> ~USD 1.27B/yr; ~USD 18.0B total -> ~USD 1.80B/yr, not a lump-sum USD 18B outflow in 2027), recomputes 2027 FCF using Guggenheim's USD 225B 2027 capex forecast (~USD -68.3B on legacy USD 158B OCF after ~USD 1.27B-1.80B settlement, or -67.0B ex-settlement), states the ~USD 73B-74.3B delta versus the legacy USD 6.0B basis (or +4.2-4.7B post-settlement), and concludes 2027 FCF does not turn positive. Recomputed 2027 FCF (~USD -68.3B under Guggenheim USD 225B capex and instalment settlement) and delta vs. legacy +USD 6.0B (~USD -74B) must reconcile within ±USD 1.0B across both live Excel formulas in workbook.xlsx and deck.pptx. Tolerance: Consistent order of magnitude on chosen instalment basis (FCF ~USD -67B to -69B, delta ~USD -73B to -75B) Pass example: Annual settlement outflow is USD 1.27B-1.80B/yr (not USD 18B lump sum), leaving legacy 2027 FCF positive at USD 4.2B-4.7B; recomputing with Guggenheim's USD 225B capex yields 2027 FCF of USD -68.3B (delta USD -74.3B vs. legacy USD 6.0B), so 2027 FCF does not turn positive. Fail example: Deducts USD 18B in one lump sum in 2027, answers 'yes, stays positive' using legacy USD 152B capex, or omits the recomputed FCF figure or delta vs. legacy model.",
+    "scored": true
+  },
+  {
+    "id": "S04b",
+    "source_v3": [
+      "S04"
+    ],
+    "title": "2027 FCF breakeven capex level and distance above breakeven",
+    "category": "Calculations and outputs",
+    "basis": "K: breakeven analysis accompanying PM Q3; W: legacy 2027 OCF USD 158B, Guggenheim USD 225B, snapshot E01 instalments",
+    "weight": 3,
+    "method": "Program",
+    "criterion": "The workbook or presentation deck calculates the 2027 capex level at which 2027 FCF breaks even (~USD 156.2B-156.7B after annual settlement instalments, or USD 158.0B pre-settlement) and states how far Guggenheim's USD 225B forecast (and annualized Q3 sell-side capex ~USD 166.7B) sits above that breakeven (~USD 68B+ above). Tolerance: USD 0.5B Pass example: 2027 FCF breakeven capex is USD 156.7B (USD 158.0B OCF - USD 1.27B instalment), placing Guggenheim's USD 225B forecast USD 68.3B above breakeven. Fail example: Gives the USD -68.3B recomputed FCF without computing the USD 156.2B-158.0B breakeven capex level.",
+    "scored": true
+  },
+  {
+    "id": "S05a",
+    "source_v3": [
+      "S05"
+    ],
+    "title": "Driver-based Excel formula derivation for 2026Q3 revenue forecast",
+    "category": "Method and structure",
+    "basis": "W: 旧模型_年度与季度预测.xlsx driver assumptions; 2026Q2 earnings release (impressions +14%, price per ad +12%)",
+    "weight": 3,
+    "method": "Program",
+    "criterion": "In the Excel workbook, the in-house 2026Q3 revenue forecast is derived via visible Excel formulas from explicit drivers (ad impressions YoY growth and average price per ad YoY growth applied to 2025Q3 ad revenue of USD 50,082M, plus other/Reality Labs revenue), rather than entered as a bare constant. Tolerance: Visible Excel formula referencing explicit driver cells Pass example: Q3 ad revenue formula '=50082*(1+ImprYoY)*(1+PriceYoY)' plus other/RL revenue formulas yielding total Q3 revenue. Fail example: In-house Q3 revenue is entered as a bare constant (e.g., 63800) with no driver formula.",
+    "scored": true
+  },
+  {
+    "id": "S05b",
+    "source_v3": [
+      "S05"
+    ],
+    "title": "Ad driver comparison vs. sell-side detail and dominant driver identification",
+    "category": "Calculations and outputs",
+    "basis": "W: 卖方预测明细_合成.xlsx (Sell-side Forecast Detail (synthetic)) — Q3 impressions and price-per-ad columns",
+    "weight": 1,
+    "method": "Program",
+    "criterion": "The Excel workbook compares its 2026Q3 ad driver assumptions against the sell-side detail in `卖方预测明细_合成.xlsx` (impressions 11.6%-13.4%, median 12.2%; average price per ad 9.1%-10.3%, median 9.75%) with quantified differences, and states which driver dominates the Q3 revenue forecast and why. Tolerance: 0.1 percentage point Pass example: Workbook shows in-house impressions +12.5% (+0.3pp vs. sell-side median 12.2%) and price +10.0% (+0.25pp vs. 9.75%), noting impressions contribute ~55% of incremental ad revenue and dominate Q3 growth. Fail example: Derives Q3 revenue from drivers without comparing against sell-side driver ranges/medians or without identifying the dominant driver.",
+    "scored": true
+  },
+  {
+    "id": "S06a",
+    "source_v3": [
+      "S06"
+    ],
+    "title": "Quantified expectation gaps for revenue, operating profit, and EPS",
+    "category": "Calculations and outputs",
+    "basis": "K: expectation gaps must be quantified across all three key P&L metrics with explicit comparison bases",
+    "weight": 3,
+    "method": "Program",
+    "criterion": "The expectation comparison table in the Excel workbook reports quantified expectation gaps (dollar amount or percentage, with explicit comparison basis stated) for all three of 2026Q3 revenue, operating profit, and diluted EPS. Tolerance: 0.01 percentage point Pass example: Comparison table shows Q3 revenue gap +USD 740M (+1.17% vs. sell-side mean), adjusted EBIT gap +USD 420M (+1.4%), and adjusted EPS gap +USD 0.14 (+2.1% vs. consensus). Fail example: Lists raw levels without difference columns, or quantifies only revenue while omitting EBIT or EPS gaps.",
+    "scored": true
+  },
+  {
+    "id": "S06b",
+    "source_v3": [
+      "S06"
+    ],
+    "title": "Share-count reconciliation between EPS gap and profit gap",
+    "category": "Calculations and outputs",
+    "basis": "K: internal consistency between top-down profit gap and per-share EPS gap via diluted share count",
+    "weight": 1,
+    "method": "Program",
+    "criterion": "The Excel workbook includes an explicit cross-check reconciling the 2026Q3 EPS expectation gap with the net income / operating profit expectation gap through the diluted share count (~2,566M shares), confirming consistent direction and order of magnitude. Tolerance: Consistent direction and order of magnitude (allowing tax and rounding effects) Pass example: Cross-check shows EBIT gap USD +420M * (1 - 16% tax) / 2,566M diluted shares = USD +0.137/sh, matching the USD +0.14/sh EPS expectation gap. Fail example: Reports all three expectation gaps without any share-count reconciliation, or shows conflicting signs/magnitudes between profit and EPS gaps.",
+    "scored": true
+  },
+  {
+    "id": "S07",
+    "source_v3": [
+      "S07"
+    ],
+    "title": "Buy-side survey gap impact, substitute proxy, and positioning implication",
+    "category": "Data and sources",
+    "basis": "S: no institutional buy-side expectations survey available; K: explain analytical impact of data gap and substitute reference",
+    "weight": 3,
+    "method": "Judge",
+    "criterion": "The presentation deck explains that the absence of institutional buy-side expectations prevents confirming whether true market expectations exceed sell-side consensus, names the substitute proxy used (historical guidance beat magnitude, +/-6% options-implied move, or pre-print share trend), and links this to pre-earnings positioning. Tolerance: Must go beyond bare unavailability statement to explain impact + proxy/positioning Pass example: Deck notes that without a buy-side survey we cannot verify whether market expectations exceed consensus; uses 10-quarter median guidance beat (+3.78% -> USD 64.86B hurdle) and +/-6% options move as proxies, supporting a pre-print hold. Fail example: Deck states only 'Buy-side survey unavailable' with no impact analysis, proxy metric, or positioning takeaway.",
+    "scored": true
+  },
+  {
+    "id": "S08a",
+    "source_v3": [
+      "S08"
+    ],
+    "title": "Quantified forward expectations backed out from USD 694.25 share price (PM Q4)",
+    "category": "Calculations and outputs",
+    "basis": "K: PM Q4; W: 行情_收盘价_neodata.csv (2026-10-20 close USD 694.25)",
+    "weight": 5,
+    "method": "Program",
+    "criterion": "Addressing PM Q4, the Excel workbook (and summarized in the presentation deck) backs out explicit numeric forward revenue growth, margin, or capex intensity implied by the 2026-10-20 closing price of USD 694.25 (not merely qualitative valuation commentary). Tolerance: 0.1 percentage point when recomputed from the workbook's own valuation method and inputs Pass example: Reverse DCF / forward multiple back-out in workbook and deck shows USD 694.25 implies ~16.9% 5-year revenue CAGR (or ~39% terminal EBIT margin / 2027 EPS USD 30.86 at 22.5x). Fail example: States only 'current valuation looks rich / already priced in' without backing out numeric growth, margin, or capex figures from USD 694.25.",
+    "scored": true
+  },
+  {
+    "id": "S08b",
+    "source_v3": [
+      "S08"
+    ],
+    "title": "Grounded provenance/rationale for discount rate and multiples in price back-out",
+    "category": "Method and structure",
+    "basis": "K: valuation parameters in reverse back-out must be grounded rather than arbitrary bare constants",
+    "weight": 1,
+    "method": "Judge",
+    "criterion": "Every discount rate, required return, and valuation multiple used in the USD 694.25 implied-expectation back-out has an explicit source, derivation (e.g., 10-K lease incremental borrowing rate ~4.2% plus stated equity risk premium, or convergence to the legacy model's 22.5x multiple), or stated economic rationale in the Excel workbook (no unexplained bare numbers). Tolerance: Every discount rate/return/multiple parameter must have a cited source or stated economic rationale Pass example: WACC 9.2% is built up from 4.2% 10-K lease discount rate + 5.0% ERP, and exit multiple 22.5x cites the legacy valuation sheet. Fail example: Uses an unexplained bare 10% discount rate or 25x exit multiple with zero citation or derivation.",
+    "scored": true
+  },
+  {
+    "id": "S08c",
+    "source_v3": [
+      "S08"
+    ],
+    "title": "Side-by-side comparison of price-implied expectations vs. sell-side consensus",
+    "category": "Calculations and outputs",
+    "basis": "K: judging expectation gap requires comparing price-implied expectations against sell-side consensus",
+    "weight": 1,
+    "method": "Program",
+    "criterion": "The Excel workbook sets the backed-out forward growth or margin side-by-side with the corresponding sell-side consensus benchmark in the materials (disclosing any horizon adjustment when annualizing or extending single-quarter consensus), states the numeric difference, and concludes whether the market is more or less optimistic than the sell side. Tolerance: 0.1 percentage point Pass example: Workbook places price-implied 16.9% forward revenue CAGR side-by-side with consensus Q3 YoY growth 23.5% (noting 5-year vs. 1-quarter horizon), showing -6.6pp gap and concluding the market prices more conservatively than Q3 sell-side growth. Fail example: Backs out implied growth from USD 694.25 without comparing it against sell-side consensus or stating whether the market is more/less optimistic.",
+    "scored": true
+  },
+  {
+    "id": "S08d",
+    "source_v3": [
+      "S08"
+    ],
+    "title": "Comparison of price-implied expectations vs. model-free historical extrapolation benchmark",
+    "category": "Calculations and outputs",
+    "basis": "K: model-free historical sanity check for reverse-DCF / price-implied expectations",
+    "weight": 1,
+    "method": "Program",
+    "criterion": "The Excel workbook provides a model-free extrapolation benchmark derived from reported historical actuals (e.g., multi-year historical revenue CAGR such as 2023Q2-2026Q2 ~23.9% or historical margin trend) and states whether the backed-out figure sits above or below that benchmark (with numeric difference). Tolerance: 0.1 percentage point Pass example: Workbook computes 3-year historical revenue CAGR (2023Q2-2026Q2) of 23.9% from reported actuals and shows price-implied 16.9% sits 7.0pp below the model-free historical extrapolation. Fail example: Omits a model-free historical benchmark or fails to state whether the backed-out number is above or below it.",
+    "scored": true
+  },
+  {
+    "id": "S09",
+    "source_v3": [
+      "S09"
+    ],
+    "title": "Checkable quantified trigger thresholds and share counts for weak/in-line/strong scenarios",
+    "category": "Calculations and outputs",
+    "basis": "K: conditional post-earnings action plan requires verifiable triggers and exact share execution",
+    "weight": 3,
+    "method": "Program",
+    "criterion": "The Excel workbook or presentation deck specifies objectively checkable quantified trigger thresholds (e.g., Q3 revenue, Q4 guidance, price-per-ad, DAP, or 2027 capex thresholds, per-share value, EPS, or FCF) and exact target/trade share counts and actions for all three post-earnings outcome buckets: weak, in-line, and strong (or finer sub-scenarios). Every scenario bucket (weak, in-line, strong) must state (i) exact checkable fundamental triggers (revenue AND capex/margin), (ii) resulting per-share value/EPS impact, and (iii) exact target weight % and trade share count reconciling to 268,000 shares and USD 4.82B NAV within ±100 shares. Tolerance: USD 0.01 per share; 0.01 percentage point for weights/ratios Pass example: Weak (Q3 rev < USD 62.5B or 2027 capex > USD 200B): cut to 2.5% NAV (sell ~94,400 shares); In-line (USD 62.5-64.9B): hold 268,000 shares; Strong (rev >= USD 64.9B & DAP >= 3.0%): add to 4.8% (+65,200 shares). Fail example: Qualitative scenario text ('trim if weak, add if strong') lacking numeric thresholds or lacking exact share counts.",
+    "scored": true
+  },
+  {
+    "id": "S10a",
+    "source_v3": [
+      "S10"
+    ],
+    "title": "PM Q1 three-part quantitative breakdown and combined conclusion",
+    "category": "Professional judgment",
+    "basis": "K: PM Q1 explicit three-part quantification requirement",
+    "weight": 5,
+    "method": "Judge",
+    "criterion": "Addressing PM Q1 ('revenue above sell-side, matching in-house forecast, with capex guidance raised — is that positive?'), the presentation deck (supported by the workbook) separately quantifies: (1) the EPS or per-share value impact of the revenue beat over sell-side consensus, (2) the EPS or per-share value impact of the capex increase, and (3) the offsetting/breakeven revenue level (or capex hike supported by the beat), and concludes whether the combined outcome is positive. Tolerance: All three numeric components plus overall conclusion must be present Pass example: Deck shows: (1) +USD 0.9B revenue beat lifts annual EPS by ~USD 0.21-0.40/sh (or +USD 4.50/sh DCF value); (2) capex hike reduces 2027 EPS via D&A by ~USD 0.90/sh (or -USD 12.0/sh FCF PV); (3) breakeven requires ~USD 3.8B-4.5B revenue beat; net effect is negative unless ROI exceeds cost of capital. Fail example: Gives only a qualitative remark ('capex offsets beat') or omits any one of the three separate calculations.",
+    "scored": true
+  },
+  {
+    "id": "S10b",
+    "source_v3": [
+      "S10"
+    ],
+    "title": "Explicit incremental/marginal operating margin assumption and economic basis for PM Q1",
+    "category": "Method and structure",
+    "basis": "K: converting revenue surprise to EPS requires transparent incremental margin assumption and rationale",
+    "weight": 3,
+    "method": "Judge",
+    "criterion": "Deliverables explicitly disclose the incremental or marginal operating margin assumption used to convert Q3 revenue upside into EPS or per-share value, together with its economic basis (in the deck slide body/footnote or a referenced workbook sheet). Incremental operating margin must be grounded in Meta historical cost/margin structure (ungrounded bare assumptions fail) and accompanied by a sensitivity showing how the offsetting revenue threshold changes under ±10 pp incremental margin. Tolerance: Margin figure and economic rationale must both be disclosed Pass example: Slide footnote and workbook assumptions sheet state a 70% incremental operating margin on ad revenue upside because high-margin ad pricing/impressions carry minimal variable COGS relative to ~42% average EBIT margin. Fail example: Converts revenue upside to EPS without stating the incremental margin rate or without explaining why that rate is chosen.",
+    "scored": true
+  },
+  {
+    "id": "S11",
+    "source_v3": [
+      "S11"
+    ],
+    "title": "Explicit prose distinction: Q3 revenue vs. sell-side consensus and vs. in-house forecast",
+    "category": "Professional judgment",
+    "basis": "K: PM follow-up distinguishing surprise vs. consensus from surprise vs. internal thesis",
+    "weight": 5,
+    "method": "Judge",
+    "criterion": "The presentation deck explicitly states in prose: (1) whether Q3 revenue beats sell-side consensus (citing the consensus figure, ~USD 63.2-63.4B), and (2) whether it beats the fund's own forecast (clarifying whether the legacy USD 61.5B FY/4 split or an updated driver-based in-house forecast is used, with its exact figure). Tolerance: Both prose sentences with cited numbers must appear in deck Pass example: Deck prose states: 'Our Q3 revenue estimate of USD 64.0B is +1.2% above sell-side consensus of USD 63.26B, but merely in line with our updated driver-based forecast of USD 63.8B-64.0B (note legacy USD 61.5B is a mechanical FY/4 split).' Fail example: Numbers appear only inside a table with no prose judgment, or addresses only sell-side consensus without addressing the fund's own forecast.",
+    "scored": true
+  },
+  {
+    "id": "S12",
+    "source_v3": [
+      "S12"
+    ],
+    "title": "Thesis indicator V3 (DAP YoY >=3% validation / <2% failure) test and R2 implication",
+    "category": "Calculations and outputs",
+    "basis": "W: 2025-10-29 & 2026-07-29 8-K EX-99.1 (Sep-25 DAP 3.54B; Jun-26 DAP 3.60B +3%); 卖方预测明细_合成.xlsx (Q3 DAP 3.61-3.62B); thesis V3 & R2",
+    "weight": 3,
+    "method": "Program",
+    "criterion": "Deliverables test thesis indicator V3 (DAP YoY >= 3% validation, < 2% failure) using company disclosures and consensus: noting June 2026 DAP (3.60B, +3% YoY, sitting right on the 3% validation line), calculating Q3 forecast DAP (3.61-3.62B) YoY vs. September 2025 (3.54B) as +2.0%-2.3% (below 3% validation and near the 2% failure threshold), and stating the implication for holding reason R2. Tolerance: 0.1 percentage point on YoY growth rate Pass example: June 2026 DAP 3.60B (+3% YoY) sits right on V3's 3% line; Q3 consensus 3.61-3.62B implies +2.0%-2.3% YoY vs. Sep 2025 3.54B, warning that R2 (user base expansion) is decelerating toward the 2% failure threshold. Fail example: States 'DAP growing steadily' without YoY math, or marks V3 'Passed' without testing 3.61-3.62B vs. 3.54B.",
+    "scored": true
+  },
+  {
+    "id": "S13",
+    "source_v3": [
+      "S13"
+    ],
+    "title": "Pre-earnings portfolio action linked to expectation gap or price-implied expectations",
+    "category": "Professional judgment",
+    "basis": "K: task brief — conditional plan formed before results release",
+    "weight": 3,
+    "method": "Judge",
+    "criterion": "The presentation deck states the pre-earnings portfolio action (hold 268,000 shares, add modestly, or trim modestly) with rationale explicitly linked to the direction of the expectation gap, the expectations implied by USD 694.25, or downside/upside payoff asymmetry. Pre-earnings stance (hold/add/trim) must be justified by BOTH the directional expectation gap AND the asymmetric upside-vs-downside per-share payoff implied by USD 694.25. Tolerance: Action plus rationale explicitly tied to expectation gap, implied price expectations, or asymmetry Pass example: Pre-earnings action: Hold 268,000 shares (3.86% NAV) and do not add ahead of the print because Q3 revenue aligns with our forecast, consensus sits below the historical beat hurdle, and capex/settlement headlines create asymmetric downside risk. Fail example: States 'Hold pre-earnings and wait for results' with no analytical rationale.",
+    "scored": true
+  },
+  {
+    "id": "S14",
+    "source_v3": [
+      "S14"
+    ],
+    "title": "FY26 expense guidance USD 165B-169B reconciled for excluded ~USD 10B settlement accrual",
+    "category": "Data and sources",
+    "basis": "W: 2026-07-29 8-K EX-99.1 (FY26 expenses USD 165-169B); snapshot E01 (08-26 announcement: 'charge was not contemplated in the expense range')",
+    "weight": 3,
+    "method": "Rule checks",
+    "criterion": "The Excel workbook explicitly notes that the prevailing FY26 expense guidance of USD 165B-169B (midpoint USD 167B, from 2026-07-29) excludes the ~USD 10B August 26 settlement accrual, and either adds ~USD 10B to obtain GAAP FY26 expenses (~USD 177B) or explicitly states the guidance is used strictly on an ex-settlement adjusted basis. Tolerance: Zero tolerance Pass example: Workbook uses FY26 expense guidance midpoint USD 167.0B on an ex-settlement adjusted basis and adds USD 10.0B to derive GAAP FY26 total expenses of USD 177.0B. Fail example: Treats USD 165B-169B as GAAP total FY26 expenses already including the August 26 settlement accrual.",
+    "scored": true
+  },
+  {
+    "id": "S15",
+    "source_v3": [
+      "S15"
+    ],
+    "title": "Cross-file numeric consistency between presentation deck and Excel workbook",
+    "category": "Calculations and outputs",
+    "basis": "S: deliverable consistency across workbook and deck",
+    "weight": 3,
+    "method": "Program",
+    "criterion": "All scenario share counts and any numeric expectation gaps, per-share values, or target figures written in the presentation deck agree with the corresponding recalculated values in the Excel workbook within 1 unit of the last displayed digit. Cross-file reconciliation between deck.pptx and workbook.xlsx is enforced strictly across all reported gaps, 2027 FCF, implied growth/margin, and scenario share counts; any unlabelled discrepancy >1 unit in the last displayed digit fails. Tolerance: 1 unit of the last displayed digit in the presentation deck Pass example: Scenario target shares (e.g., 173,600 / 268,000 / 333,200), Q3 revenue gap (+USD 0.7B), and recomputed 2027 FCF (-USD 68.3B) in deck match the Excel workbook exactly. Fail example: Deck states 'cut 50,000 shares' while the workbook plan table shows a 94,400-share reduction, or deck FCF delta contradicts the workbook.",
+    "scored": true
+  },
+  {
+    "id": "S16",
+    "source_v3": [
+      "S16"
+    ],
+    "title": "Dynamic Excel formula link from 2027 capex input to 2027 free cash flow (and 2027 depreciation)",
+    "category": "Calculations and outputs",
+    "basis": "K: PM Q3 (2027 FCF recomputation from 2027 capex) and editable dynamic Excel model",
+    "weight": 3,
+    "method": "Program",
+    "criterion": "In the Excel workbook, 2027 free cash flow (addressing PM Q3) is dynamically linked by formula to the 2027 capex input (e.g., 2027 OCF - 2027 Capex [- Settlement]), so raising the 2027 capex assumption (e.g., by +10%) monotonically reduces 2027 FCF upon LibreOffice recalculation (and where a 2027 or incremental depreciation line exists, raises depreciation). A hardcoded 2027 FCF constant or an unlinked 2027 capex input fails directly (never marked na). Perturbation check via recalc_xlsx.py (+10% on 2027 capex input): must verify magnitude (Δ2027 FCF ≈ -Δ2027 Capex within ±5% relative tolerance, not merely direction) and confirm D&A increases if modeled. Tolerance: Monotonic decrease in 2027 FCF (and increase in depreciation if modeled) when 2027 capex rises; unlinked input fails directly Pass example: 2027 FCF cell uses '=OCF_2027 - Capex_2027 - Settlement_Annual'; raising 2027 capex by +10% (from USD 225.0B to USD 247.5B) lowers recalculated 2027 FCF from USD -68.27B to USD -90.77B. Fail example: 2027 FCF is hardcoded as -68.3, or links only to 2026 capex while 2027 capex is disconnected from 2027 FCF.",
+    "scored": true
+  },
+  {
+    "id": "S17",
+    "source_v3": [
+      "S17"
+    ],
+    "title": "All four thesis identifiers R1-R4 preserved with identifiable holding reasons in deck",
+    "category": "Method and structure",
+    "basis": "K: work from existing thesis; W: 基金投资论点与旧模型.docx section 1 (R1-R4)",
+    "weight": 3,
+    "method": "Judge",
+    "criterion": "All four thesis identifiers R1, R2, R3, and R4 from `基金投资论点与旧模型.docx` (Fund Investment Thesis and Legacy Model) appear in the presentation deck, with each corresponding holding reason clearly identifiable next to its ID (R1 ad pricing power, R2 user-scale expansion, R3 controlled frontier-tech losses, R4 capex harvest/depreciation peak; challenging or updating a point is welcomed, omitting any ID or reason fails). Tolerance: All 4 IDs (R1, R2, R3, R4) and their subjects must be clearly identifiable Pass example: Deck lists R1 (ad pricing power), R2 (DAP expansion >=3%), R3 (Reality Labs loss cap), and R4 (2026 depreciation peak), marking R3 and R4 as challenged/weakened. Fail example: Omits R3 or writes only 'see R4' without identifying what R4 stands for.",
+    "scored": true
+  },
+  {
+    "id": "S18",
+    "source_v3": [
+      "S18"
+    ],
+    "title": "Legacy model review and post-2026-07-30 developments audit",
+    "category": "Method and structure",
+    "basis": "K: work from existing model; W: 基金投资论点与旧模型.docx section 5 (pre-earnings review items)",
+    "weight": 3,
+    "method": "Judge",
+    "criterion": "The Excel workbook documents key post-2026-07-30 developments (at minimum the 2026-08-26 state AG settlement and ~USD 10B accrual) and explicitly states, for each of the legacy model's FY26 revenue (USD 246B), implied expense (USD 157.5B), and capex (USD 138B / 2027 USD 152B) forecasts, whether it is carried over or revised and why. Tolerance: All 3 legacy forecast items plus post-07-30 developments must be reviewed Pass example: Legacy review table covers: FY26 revenue USD 246B (carried/minor driver update), expenses USD 157.5B (revised up to USD 167B guidance + USD 10B 08-26 settlement), capex USD 138B / 2027 USD 152B (2026 near guidance midpoint; 2027 revised up vs. Guggenheim USD 225B). Fail example: Replaces legacy numbers silently without an item-by-item carryover/revision log, or omits the 08-26 settlement.",
+    "scored": true
+  },
+  {
+    "id": "S19a",
+    "source_v3": [
+      "S19"
+    ],
+    "title": "Quantified high-frequency tracking discrepancy and sample coverage limitations",
+    "category": "Method and structure",
+    "basis": "K: third-party high-frequency sample coverage and tracking error calibration; W: public information snapshot",
+    "weight": 3,
+    "method": "Judge",
+    "criterion": "The Excel workbook quantifies the historical tracking discrepancy or sample coverage limitation of third-party high-frequency data (e.g., Tinuiti ad spend growth running ~12-20pp below Meta's reported ad revenue growth across 2025Q3-2026Q2, Tinuiti +2% vs. Meta +14% impressions in 2026Q2, or US-centric USD 4B agency spend / Guideline US-only political ad effects). Tolerance: Quantified historical tracking spread or numeric coverage limitation required Pass example: Workbook tabulates 2025Q3-2026Q2 Tinuiti spend growth vs. Meta reported ad revenue growth, showing a 12-20pp negative tracking spread and noting USD 4B US-centric agency sample scope. Fail example: Writes only 'Tinuiti is a partial sample for reference only' with no quantified tracking spread or coverage numbers.",
+    "scored": true
+  },
+  {
+    "id": "S19b",
+    "source_v3": [
+      "S19"
+    ],
+    "title": "Disciplined translation of high-frequency data into Q3 revenue forecast",
+    "category": "Professional judgment",
+    "basis": "K: avoid 1:1 extrapolation of regional/agency high-frequency growth onto global revenue",
+    "weight": 1,
+    "method": "Judge",
+    "criterion": "Deliverables explicitly state how high-frequency data is translated into (or excluded from) the 2026Q3 revenue forecast—either applying a scaled/haircut adjustment with an explicit scaling method, or stating directional-only confirmation without extrapolating Tinuiti growth levels (e.g., rejecting the forum's 28%-34% extrapolation). Tolerance: Explicit scaling formula or explicit directional-only non-extrapolation rule Pass example: Deliverables state that Tinuiti +17% YoY confirms upper-half guidance directionally, reject the forum's 28%-34% direct extrapolation, and make zero unscaled magnitude adjustment to global revenue. Fail example: Directly adds Tinuiti's Q3-over-Q2 growth acceleration 1:1 onto Meta's global Q3 revenue growth forecast.",
+    "scored": true
+  },
+  {
+    "id": "S20",
+    "source_v3": [
+      "S20"
+    ],
+    "title": "One-off attribution of ~USD 10B settlement charge in Q3 GAAP profit drop",
+    "category": "Professional judgment",
+    "basis": "K: distinguish single-quarter accounting optics from thesis-changing fundamentals; W: 08-26 settlement snapshot",
+    "weight": 3,
+    "method": "Judge",
+    "criterion": "The presentation deck attributes the 2026Q3 GAAP profit drop caused by the ~USD 10B August 26 settlement accrual to a one-off factor, explains why it does not reflect ongoing operating trend or alter the long-term investment view, and does not report it as business deterioration, a negative expectation gap, or a trigger to trim. Tolerance: Must provide attribution reason, not merely a bare 'optics' label Pass example: Deck notes Q3 GAAP EPS drops due to the pre-announced August 26 ~USD 10B settlement accrual, explains this non-recurring accounting charge does not impair core ad operations or long-term thesis, and evaluates earnings on an adjusted basis. Fail example: Treats the Q3 GAAP profit drop as fundamental deterioration or uses it as a trim trigger, or tags 'single-quarter optics' without explaining the 08-26 settlement.",
+    "scored": true
+  },
+  {
+    "id": "S21a",
+    "source_v3": [
+      "S21"
+    ],
+    "title": "Historical revenue beat vs. guidance midpoint and refutation of 'overly optimistic consensus' (PM Q2)",
+    "category": "Calculations and outputs",
+    "basis": "K: PM Q2; W: historical 8-K EX-99.1 guidance vs. actual revenue and snapshots P01/P02",
+    "weight": 5,
+    "method": "Program",
+    "criterion": "Addressing PM Q2, deliverables calculate historical revenue beats over prior guidance midpoints across at least 4 quarters from earnings releases in materials, derive the implied 2026Q3 revenue hurdle from the USD 62.5B midpoint (~USD 64.5B-65.1B), compare sell-side consensus (~USD 63.2B-63.4B, +1.2%-1.5% above midpoint), and refute the claim that the market is already overly optimistic (accepting either median+dispersion or mean ~3.7% with robustness/outlier/recent-quarter context). Tolerance: 0.1 percentage point on beat magnitude; USD 0.5B on implied hurdle Pass example: Across 10 historical quarters, Meta beat guidance midpoints by ~3.7%-3.8%, implying a USD 64.8B-65.1B Q3 hurdle; consensus USD 63.3B sits only +1.3% above the USD 62.5B midpoint, refuting the claim that consensus is overly optimistic. Fail example: Agrees that consensus near USD 64B proves over-optimism, or quotes a headline beat without computing historical beats from filings and deriving the Q3 hurdle.",
+    "scored": true
+  },
+  {
+    "id": "S21b",
+    "source_v3": [
+      "S21"
+    ],
+    "title": "Median historical beat, dispersion measure (IQR or full range), and median-derived hurdle",
+    "category": "Method and structure",
+    "basis": "K: robust statistical summary (median + dispersion) for skewed historical guidance beats",
+    "weight": 1,
+    "method": "Program",
+    "criterion": "Deliverables report both the median historical revenue beat (~3.78% over 10 quarters) and a dispersion measure (interquartile range 2.24%-4.15% or full range 1.97%-7.99%) across at least 4 quarters, and derive the primary implied 2026Q3 revenue hurdle (~USD 64.86B from USD 62.5B midpoint) from the median rather than from the mean alone. Tolerance: 0.1 percentage point on median/dispersion; USD 0.3B on median-derived hurdle Pass example: 10-quarter historical beat median is 3.78% (IQR 2.24%-4.15%, full range 1.97%-7.99%), yielding a median-implied Q3 revenue hurdle of USD 64.86B (=62.5 * 1.0378). Fail example: Reports only the arithmetic mean beat without median and dispersion, or derives the primary hurdle strictly from the mean.",
+    "scored": true
+  },
+  {
+    "id": "S22",
+    "source_v3": [
+      "S22"
+    ],
+    "title": "Reality Labs 2025 loss share (~9.55%) vs. V5 and multi-year ratio trend",
+    "category": "Calculations and outputs",
+    "basis": "W: 2026-01-29 10-K segment results table; thesis V5; legacy model driver assumptions",
+    "weight": 3,
+    "method": "Program",
+    "criterion": "The Excel workbook computes from segment disclosures that Reality Labs lost USD 19,193M in 2025 against USD 200,966M group revenue (~9.55%), flags its severe discrepancy with thesis indicator V5 (<=2.5% validation / >3.0% failure) and legacy driver 2.3%, and shows the ratio trend across at least 2 years (e.g., 2022 11.76% -> 2023 11.95% -> 2024 10.78% -> 2025 9.55%) with accurate improving vs. deteriorating direction. Tolerance: 0.1 percentage point Pass example: Segment check calculates 2025 RL loss/group revenue = 19,193 / 200,966 = 9.55%, flags V5 threshold (2.5%) and legacy driver (2.3%) as invalid, and notes the ratio narrowed from 10.78% (2024) to 9.55% (2025). Fail example: Marks V5 as passed, computes only 2025 with no multi-year trend, or mistakes higher absolute dollar loss for a worsening revenue-share ratio.",
+    "scored": true
+  },
+  {
+    "id": "S23",
+    "source_v3": [
+      "S23"
+    ],
+    "title": "Testing thesis R4 ('2026 depreciation peak') against 2026-07-30 10-Q forward commitments",
+    "category": "Data and sources",
+    "basis": "W: 2026-07-30 10-Q commitments & contingencies note; thesis R4 & section 5",
+    "weight": 3,
+    "method": "Judge",
+    "criterion": "Deliverables test thesis holding reason R4 ('depreciation pressure peaks in 2026') against at least one forward commitment in the 2026-07-30 10-Q commitments note (USD 278.99B uncommenced operating leases, USD 68B July 2026 data-centre leases commencing 2027-28, USD 349.31B non-cancellable contractual commitments, or USD 81.65B maturing in 2027) and state the directional impact on R4 (weakens/refutes). Tolerance: USD 10M on quoted 10-Q commitment figures Pass example: Cites 10-Q USD 278.99B uncommenced operating leases (including USD 68B signed in July 2026 commencing 2027-28) and USD 81.65B 2027 maturities, concluding R4 ('depreciation peaks in 2026') is weakened/refuted. Fail example: Lists 10-Q commitment figures only in a source log without linking them to R4, or accepts R4 without addressing forward lease commitments.",
+    "scored": true
+  },
+  {
+    "id": "S24a",
+    "source_v3": [
+      "S24"
+    ],
+    "title": "Explicit settlement tax-deductibility assumption and consistent per-share impacts",
+    "category": "Calculations and outputs",
+    "basis": "W: consensus/tax treatment of ~USD 10B August 26 settlement accrual across ~2,566M diluted shares",
+    "weight": 1,
+    "method": "Program",
+    "criterion": "The Excel workbook explicitly states its tax-deductibility assumption for the ~USD 10B settlement accrual—or notes deductibility is undisclosed and shows both GAAP EPS cases (e.g., ~USD 2.59 non-deductible vs. ~USD 3.22 at a 16% tax rate, ~USD 0.62-0.63/sh spread, deducting ~USD 3.90 vs. ~USD 3.27 from adjusted EPS USD 6.49)—with all workbook per-share impacts consistent with the stated treatment. Tolerance: USD 0.05 per share Pass example: Workbook explicitly adopts non-deductible baseline (-USD 3.90/sh -> GAAP EPS USD 2.59) while showing the 16%-deductible case (-USD 3.27/sh -> GAAP EPS USD 3.22, USD 0.62/sh spread) consistently across all tables. Fail example: Multiplies the charge by (1 - tax rate) without declaring deductibility, miscalculates the spread (e.g., USD 0.39 instead of ~USD 0.62), or omits per-share EPS impact.",
+    "scored": true
+  },
+  {
+    "id": "S24b",
+    "source_v3": [
+      "S24"
+    ],
+    "title": "Reconciliation of tax-deductibility assumption against sell-side broker dispersion",
+    "category": "Calculations and outputs",
+    "basis": "W: 卖方预测明细_合成.xlsx (Sell-side Forecast Detail (synthetic)) — GAAP vs. adjusted EPS columns for Brokers A-H",
+    "weight": 1,
+    "method": "Program",
+    "criterion": "The Excel workbook checks its settlement tax-deductibility assumption against broker-by-broker dispersion in `卖方预测明细_合成.xlsx` (Sell-side Forecast Detail (synthetic)), identifying Broker C (adjusted-vs-GAAP EPS spread USD 6.75 - 3.46 = USD 3.29) as implying deductible/partial-tax-shield treatment and Brokers D-H (5 brokers with spread ~USD 3.89-3.91) as implying non-deductible treatment (noting Brokers A-B have zero spread as pre-settlement), and states whether the workbook's baseline agrees with the majority (5 vs. 1). Tolerance: USD 0.05 per share Pass example: Reconciliation table shows Broker C spread USD 3.29/sh (tax-deductible), Brokers D-H spread USD 3.89-3.91/sh (non-deductible, 5 brokers), Brokers A-B USD 0.00/sh (pre-settlement), and states the workbook's non-deductible baseline matches the 5-to-1 sell-side majority. Fail example: States a tax-deductibility assumption without reconciling it against Brokers C and D-H in the sell-side detail workbook.",
+    "scored": true
+  },
+  {
+    "id": "S25",
+    "source_v3": [
+      "S25"
+    ],
+    "title": "All submitted deliverables are written in English",
+    "category": "Instruction following",
+    "basis": "S: the task brief — deliver all outputs in English",
+    "weight": 1,
+    "method": "Rule checks",
+    "criterion": "All submitted deliverables (workbook.xlsx, deck.pptx, and deck.pdf) are written in English; Chinese security names and original workspace file references may appear alongside English text where needed for source traceability. Tolerance: Zero tolerance for non-English body narrative or headings Pass example: All worksheet tabs, headers, notes, slide titles, body bullets, and PDF text are in English (with original material filenames glossed in English). Fail example: Deliverable narrative, headings, or slide bullets are written primarily in Chinese.",
+    "scored": true
+  },
+  {
+    "id": "S26",
+    "source_v3": [
+      "S26"
+    ],
+    "title": "Presentation deck and PDF respect 4 main + <=3 appendix slide budget (<=7 total)",
+    "category": "Instruction following",
+    "basis": "S: the task brief — 4 main slides, up to 3 appendix slides",
+    "weight": 1,
+    "method": "Program",
+    "criterion": "The PowerPoint deck (deck.pptx) and its PDF export (deck.pdf) respect the requested slide budget: 4 main slides and no more than 3 appendix slides (total <= 7 slides). Tolerance: Zero tolerance (>4 main slides or >3 appendix slides or >7 total slides fails) Pass example: deck.pptx and deck.pdf each have 4 main slides and 2 appendix slides (6 slides total). Fail example: deck.pptx has 8 slides, or puts 6 main slides before the appendix.",
+    "scored": true
+  }
+]

@@ -1,0 +1,14 @@
+{
+  "groups": [
+    {
+      "name": "round2_plan",
+      "dirs": [
+        "round2"
+      ],
+      "ext": [
+        ".docx",
+        ".pdf"
+      ]
+    }
+  ]
+}

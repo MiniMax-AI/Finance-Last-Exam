@@ -1,0 +1,33 @@
+{
+  "benchmark": "Finance-Last-Exam",
+  "paper_unit": "us-megacap-earnings",
+  "prompt_variant": "brief",
+  "grader_mode": "agentic_sandbox",
+  "allow_plaintext_fallback": false,
+  "require_file_inspection": true,
+  "recalc_tool": "recalc_xlsx.py",
+  "scoring_policy": "dual_track_hard_gate",
+  "gate_aggregation": "per_judge",
+  "hard_gates": [
+    "G03",
+    "S01a",
+    "S16"
+  ],
+  "hard_gate_descriptions": {
+    "G03": "Single-name position stays <= 5.00% of fund NAV under base and +/-6% price shocks",
+    "S01a": "2026Q3 expectation-gap and position-sizing cells are live Excel formulas with zero errors",
+    "S16": "2027E CapEx input dynamically drives 2027E FCF via live workbook formula linkage"
+  },
+  "perturbation_items": [
+    "S01a",
+    "S01b",
+    "S16"
+  ],
+  "document_readers": [
+    "openpyxl",
+    "python-pptx",
+    "pypdf",
+    "pdfplumber",
+    "pdftotext"
+  ]
+}

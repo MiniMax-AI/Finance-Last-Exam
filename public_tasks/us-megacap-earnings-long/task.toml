@@ -1,0 +1,45 @@
+schema_version = "1.4"
+artifacts = [{ source = "/workspace/output", destination = "submission" }]
+
+[task]
+name = "finance-last-exam/us-megacap-earnings-detailed"
+version = "1.0.0"
+description = "Finance Last Exam (Investment Management) — Pre-earnings implied expectation gap and conditional trading plan for a US mega-cap tech company (Detailed Playbook prompt)"
+keywords = ["finance-last-exam", "investment-management", "equity-research", "earnings", "expectation-gap", "us-equities"]
+
+[metadata]
+benchmark = "Finance-Last-Exam"
+vertical = "investment-management"
+paper_unit = "us-megacap-earnings"
+difficulty = "hard"
+prompt_variant = "detailed"
+grader_mode = "agentic_sandbox"
+scoring_policy = "dual_track_hard_gate"
+tags = ["finance-last-exam", "investment-management", "equity-research", "earnings", "expectation-gap", "us-equities", "detailed", "en", "hard-gated"]
+
+[agent]
+timeout_sec = 10800
+network_mode = "no-network"
+
+[environment]
+build_timeout_sec = 1800
+cpus = 4
+memory_mb = 8192
+storage_mb = 20480
+network_mode = "public"
+
+[verifier]
+timeout_sec = 900
+environment_mode = "separate"
+
+[verifier.environment]
+build_timeout_sec = 600
+cpus = 1
+memory_mb = 2048
+storage_mb = 8192
+network_mode = "no-network"
+
+# Harbor resolves this template from the host environment and passes the value
+# into the verifier container. The value must be the judge verdict JSON itself.
+[verifier.env]
+RUBRIC_JUDGE_RESULT = "${RUBRIC_JUDGE_RESULT:-}"

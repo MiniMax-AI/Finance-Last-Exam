@@ -1,0 +1,595 @@
+{
+  "tables": {
+    "premium_data": [
+      {
+        "field": "customer id",
+        "dtype": "object",
+        "meaning_zh": "Stable synthetic policyholder identifier (one active policy per customer)."
+      },
+      {
+        "field": "policy number",
+        "dtype": "object",
+        "meaning_zh": "跨年度稳定的保单号；不是年度记录的唯一键。"
+      },
+      {
+        "field": "broker number",
+        "dtype": "object",
+        "meaning_zh": "合成业务基础属性。"
+      },
+      {
+        "field": "broker name",
+        "dtype": "object",
+        "meaning_zh": "合成业务基础属性。"
+      },
+      {
+        "field": "line of business",
+        "dtype": "object",
+        "meaning_zh": "合成业务基础属性。"
+      },
+      {
+        "field": "insured name",
+        "dtype": "object",
+        "meaning_zh": "合成业务基础属性。"
+      },
+      {
+        "field": "insured address",
+        "dtype": "object",
+        "meaning_zh": "合成业务基础属性。"
+      },
+      {
+        "field": "policy province",
+        "dtype": "object",
+        "meaning_zh": "投保省/地区；与出险省不同即为跨省。"
+      },
+      {
+        "field": "inception date",
+        "dtype": "object",
+        "meaning_zh": "客户首次投保日。"
+      },
+      {
+        "field": "number of insured cars",
+        "dtype": "int64",
+        "meaning_zh": "保险期承保车辆数量（含牵引车、挂车等全部单元）；里程见vehicle_data。"
+      },
+      {
+        "field": "deductible",
+        "dtype": "int64",
+        "meaning_zh": "COLL/COMP物损免赔额摘要；各险种以对应<CODE> deductible为准。"
+      },
+      {
+        "field": "limit",
+        "dtype": "int64",
+        "meaning_zh": "BI/PD共用的每次事故第三者责任赔款限额；其他险种以<CODE> limit为准。"
+      },
+      {
+        "field": "coverage",
+        "dtype": "object",
+        "meaning_zh": "合成保障项目组合；不是实际加拿大保单的full coverage法律定义。"
+      },
+      {
+        "field": "broker commission",
+        "dtype": "float64",
+        "meaning_zh": "佣金比例，0.10表示10%；费用已包含在毛保费中。"
+      },
+      {
+        "field": "payment plan",
+        "dtype": "object",
+        "meaning_zh": "annual=1期，quarterly=4期，monthly=12期。"
+      },
+      {
+        "field": "currency",
+        "dtype": "object",
+        "meaning_zh": "CAD；金额单位为加元。"
+      },
+      {
+        "field": "policy year",
+        "dtype": "int64",
+        "meaning_zh": "该保险期生效年份，不是缴费交易年份。"
+      },
+      {
+        "field": "policy term id",
+        "dtype": "object",
+        "meaning_zh": "年度保险期唯一键，三张表的关联键；premium需先去重再关联。"
+      },
+      {
+        "field": "effective date",
+        "dtype": "object",
+        "meaning_zh": "保险期起始日（含）。"
+      },
+      {
+        "field": "expired date",
+        "dtype": "object",
+        "meaning_zh": "保险期到期日（含），允许晚于数据截止日。"
+      },
+      {
+        "field": "full term premium",
+        "dtype": "float64",
+        "meaning_zh": "整个保险期总保费；同一保险期每笔缴费重复，不可跨行直接加总。"
+      },
+      {
+        "field": "Indicated premium",
+        "dtype": "float64",
+        "meaning_zh": "模拟的精算指示保费，仅为生成情景。"
+      },
+      {
+        "field": "endorsement premium",
+        "dtype": "float64",
+        "meaning_zh": "本版不模拟批改，恒为0。"
+      },
+      {
+        "field": "BI premium",
+        "dtype": "float64",
+        "meaning_zh": "该险种保险期总保费；全部险种及endorsement premium合计等于full term premium。"
+      },
+      {
+        "field": "BI deductible",
+        "dtype": "int64",
+        "meaning_zh": "该险种合成免赔额档位；不代表真实省级法定要求。"
+      },
+      {
+        "field": "BI limit",
+        "dtype": "int64",
+        "meaning_zh": "该险种每次事故合成赔款限额，费用在外；BI/PD共用责任限额。"
+      },
+      {
+        "field": "PD premium",
+        "dtype": "float64",
+        "meaning_zh": "该险种保险期总保费；全部险种及endorsement premium合计等于full term premium。"
+      },
+      {
+        "field": "PD deductible",
+        "dtype": "int64",
+        "meaning_zh": "该险种合成免赔额档位；不代表真实省级法定要求。"
+      },
+      {
+        "field": "PD limit",
+        "dtype": "int64",
+        "meaning_zh": "该险种每次事故合成赔款限额，费用在外；BI/PD共用责任限额。"
+      },
+      {
+        "field": "AB premium",
+        "dtype": "float64",
+        "meaning_zh": "该险种保险期总保费；全部险种及endorsement premium合计等于full term premium。"
+      },
+      {
+        "field": "AB deductible",
+        "dtype": "int64",
+        "meaning_zh": "该险种合成免赔额档位；不代表真实省级法定要求。"
+      },
+      {
+        "field": "AB limit",
+        "dtype": "int64",
+        "meaning_zh": "该险种每次事故合成赔款限额，费用在外；BI/PD共用责任限额。"
+      },
+      {
+        "field": "COLL premium",
+        "dtype": "float64",
+        "meaning_zh": "该险种保险期总保费；全部险种及endorsement premium合计等于full term premium。"
+      },
+      {
+        "field": "COLL deductible",
+        "dtype": "int64",
+        "meaning_zh": "该险种合成免赔额档位；不代表真实省级法定要求。"
+      },
+      {
+        "field": "COLL limit",
+        "dtype": "int64",
+        "meaning_zh": "该险种每次事故合成赔款限额，费用在外；BI/PD共用责任限额。"
+      },
+      {
+        "field": "COMP premium",
+        "dtype": "float64",
+        "meaning_zh": "该险种保险期总保费；全部险种及endorsement premium合计等于full term premium。"
+      },
+      {
+        "field": "COMP deductible",
+        "dtype": "int64",
+        "meaning_zh": "该险种合成免赔额档位；不代表真实省级法定要求。"
+      },
+      {
+        "field": "COMP limit",
+        "dtype": "int64",
+        "meaning_zh": "该险种每次事故合成赔款限额，费用在外；BI/PD共用责任限额。"
+      },
+      {
+        "field": "UM premium",
+        "dtype": "float64",
+        "meaning_zh": "该险种保险期总保费；全部险种及endorsement premium合计等于full term premium。"
+      },
+      {
+        "field": "UM deductible",
+        "dtype": "int64",
+        "meaning_zh": "该险种合成免赔额档位；不代表真实省级法定要求。"
+      },
+      {
+        "field": "UM limit",
+        "dtype": "int64",
+        "meaning_zh": "该险种每次事故合成赔款限额，费用在外；BI/PD共用责任限额。"
+      },
+      {
+        "field": "UI premium",
+        "dtype": "float64",
+        "meaning_zh": "该险种保险期总保费；全部险种及endorsement premium合计等于full term premium。"
+      },
+      {
+        "field": "UI deductible",
+        "dtype": "int64",
+        "meaning_zh": "该险种合成免赔额档位；不代表真实省级法定要求。"
+      },
+      {
+        "field": "UI limit",
+        "dtype": "int64",
+        "meaning_zh": "该险种每次事故合成赔款限额，费用在外；BI/PD共用责任限额。"
+      },
+      {
+        "field": "premium transaction id",
+        "dtype": "object",
+        "meaning_zh": "缴费交易唯一键。"
+      },
+      {
+        "field": "transaction date",
+        "dtype": "object",
+        "meaning_zh": "本次交易日，不晚于2026-09-30。"
+      },
+      {
+        "field": "transaction type",
+        "dtype": "object",
+        "meaning_zh": "首笔为new_business_payment或renewal_payment，其余为installment_payment。"
+      },
+      {
+        "field": "installment number",
+        "dtype": "int64",
+        "meaning_zh": "从1开始的期号；最后一期补齐分币尾差。"
+      },
+      {
+        "field": "total installments",
+        "dtype": "int64",
+        "meaning_zh": "完整保险期计划缴费次数；导出可因截止日少于此数。"
+      },
+      {
+        "field": "premium payment",
+        "dtype": "float64",
+        "meaning_zh": "本次现金缴费增量；不等同于签单保费或已赚保费。"
+      }
+    ],
+    "claim_data": [
+      {
+        "field": "claim transaction id",
+        "dtype": "object",
+        "meaning_zh": "赔案交易唯一键。"
+      },
+      {
+        "field": "claim number",
+        "dtype": "object",
+        "meaning_zh": "一个事故下一个保障项目的赔案号。"
+      },
+      {
+        "field": "accident id",
+        "dtype": "object",
+        "meaning_zh": "同次事故可关联多个不同保障项目的claim。"
+      },
+      {
+        "field": "policy number",
+        "dtype": "object",
+        "meaning_zh": "跨年度稳定的保单号；不是年度记录的唯一键。"
+      },
+      {
+        "field": "policy term id",
+        "dtype": "object",
+        "meaning_zh": "年度保险期唯一键，三张表的关联键；premium需先去重再关联。"
+      },
+      {
+        "field": "customer id",
+        "dtype": "object",
+        "meaning_zh": "Stable synthetic policyholder identifier (one active policy per customer)."
+      },
+      {
+        "field": "broker name",
+        "dtype": "object",
+        "meaning_zh": "合成业务基础属性。"
+      },
+      {
+        "field": "broker number",
+        "dtype": "object",
+        "meaning_zh": "合成业务基础属性。"
+      },
+      {
+        "field": "line of business",
+        "dtype": "object",
+        "meaning_zh": "合成业务基础属性。"
+      },
+      {
+        "field": "insured name",
+        "dtype": "object",
+        "meaning_zh": "合成业务基础属性。"
+      },
+      {
+        "field": "insured address",
+        "dtype": "object",
+        "meaning_zh": "合成业务基础属性。"
+      },
+      {
+        "field": "effective date",
+        "dtype": "object",
+        "meaning_zh": "保险期起始日（含）。"
+      },
+      {
+        "field": "expired date",
+        "dtype": "object",
+        "meaning_zh": "保险期到期日（含），允许晚于数据截止日。"
+      },
+      {
+        "field": "policy province",
+        "dtype": "object",
+        "meaning_zh": "投保省/地区；与出险省不同即为跨省。"
+      },
+      {
+        "field": "claim province",
+        "dtype": "object",
+        "meaning_zh": "事故发生省/地区。"
+      },
+      {
+        "field": "vehicle id",
+        "dtype": "object",
+        "meaning_zh": "保单内稳定车辆编号；同次事故共用同一车辆。"
+      },
+      {
+        "field": "claim type",
+        "dtype": "object",
+        "meaning_zh": "合成业务基础属性。"
+      },
+      {
+        "field": "coverage type",
+        "dtype": "object",
+        "meaning_zh": "合成业务基础属性。"
+      },
+      {
+        "field": "coverage code",
+        "dtype": "object",
+        "meaning_zh": "BI/PD/AB/COLL/COMP/UM/UI（UM = uninsured motorist；UI = underinsured motorist）。"
+      },
+      {
+        "field": "claim date",
+        "dtype": "object",
+        "meaning_zh": "事故发生日期。"
+      },
+      {
+        "field": "claim location",
+        "dtype": "object",
+        "meaning_zh": "合成事故地址，非真实事故。"
+      },
+      {
+        "field": "report date",
+        "dtype": "object",
+        "meaning_zh": "报给保险公司的日期。"
+      },
+      {
+        "field": "transaction date",
+        "dtype": "object",
+        "meaning_zh": "本次交易日，不晚于2026-09-30。"
+      },
+      {
+        "field": "transaction sequence",
+        "dtype": "int64",
+        "meaning_zh": "赔案内从1递增；确定交易先后顺序。"
+      },
+      {
+        "field": "transaction type",
+        "dtype": "object",
+        "meaning_zh": "report/payment/reserve_adjustment/closure/reopen。"
+      },
+      {
+        "field": "paid amount",
+        "dtype": "float64",
+        "meaning_zh": "本次净赔款增量，已扣适用免赔额并受赔款限额约束。"
+      },
+      {
+        "field": "case reserve",
+        "dtype": "float64",
+        "meaning_zh": "本笔交易之后未付赔款准备金余额，汇总时取赔案最新一笔。"
+      },
+      {
+        "field": "expense paid",
+        "dtype": "float64",
+        "meaning_zh": "本次ALAE费用增量，不含ULAE，不扣减赔款限额。"
+      },
+      {
+        "field": "expense reserve",
+        "dtype": "float64",
+        "meaning_zh": "本笔交易之后ALAE费用准备金余额，汇总时取赔案最新一笔。"
+      },
+      {
+        "field": "claim status",
+        "dtype": "object",
+        "meaning_zh": "交易后的open/closed状态；中间结案后允许重开。"
+      },
+      {
+        "field": "deductible",
+        "dtype": "int64",
+        "meaning_zh": "该保障项目适用的每次事故免赔额，不能重复从每笔paid中扣除。"
+      },
+      {
+        "field": "limit",
+        "dtype": "int64",
+        "meaning_zh": "该保障项目适用赔款限额（费用除外），不能逐交易重复使用。"
+      },
+      {
+        "field": "currency",
+        "dtype": "object",
+        "meaning_zh": "CAD；金额单位为加元。"
+      },
+      {
+        "field": "cat id",
+        "dtype": "object",
+        "meaning_zh": "本版不模拟巨灾，统一空值。"
+      }
+    ],
+    "vehicle_data": [
+      {
+        "field": "customer id",
+        "dtype": "object",
+        "meaning_zh": "Stable synthetic policyholder identifier (one active policy per customer)."
+      },
+      {
+        "field": "policy number",
+        "dtype": "object",
+        "meaning_zh": "跨年度稳定的保单号；不是年度记录的唯一键。"
+      },
+      {
+        "field": "policy term id",
+        "dtype": "object",
+        "meaning_zh": "年度保险期唯一键，三张表的关联键；premium需先去重再关联。"
+      },
+      {
+        "field": "policy year",
+        "dtype": "int64",
+        "meaning_zh": "该保险期生效年份。"
+      },
+      {
+        "field": "effective date",
+        "dtype": "object",
+        "meaning_zh": "保险期起始日（含）。"
+      },
+      {
+        "field": "expired date",
+        "dtype": "object",
+        "meaning_zh": "保险期到期日（含），允许晚于数据截止日。"
+      },
+      {
+        "field": "vehicle id",
+        "dtype": "object",
+        "meaning_zh": "保单内稳定车辆编号，续保不变；与claim_data的vehicle id对应。"
+      },
+      {
+        "field": "vin",
+        "dtype": "object",
+        "meaning_zh": "合成17位车辆识别码（WMI为2SY，含校验位），非真实车辆。"
+      },
+      {
+        "field": "vehicle unit type",
+        "dtype": "object",
+        "meaning_zh": "tractor/trailer/straight truck/cargo van/pickup。"
+      },
+      {
+        "field": "make",
+        "dtype": "object",
+        "meaning_zh": "合成车辆品牌标签。"
+      },
+      {
+        "field": "model",
+        "dtype": "object",
+        "meaning_zh": "合成车型标签。"
+      },
+      {
+        "field": "model year",
+        "dtype": "int64",
+        "meaning_zh": "车辆年款。"
+      },
+      {
+        "field": "gvwr kg",
+        "dtype": "int64",
+        "meaning_zh": "额定总重量（kg），按车型取的合成值。"
+      },
+      {
+        "field": "mileage unit",
+        "dtype": "object",
+        "meaning_zh": "里程单位，恒为km。"
+      },
+      {
+        "field": "Alberta mileage",
+        "dtype": "int64",
+        "meaning_zh": "该车辆在该省/地区的年度预计里程，单位km；保单层面需按policy term id汇总。"
+      },
+      {
+        "field": "British Columbia mileage",
+        "dtype": "int64",
+        "meaning_zh": "该车辆在该省/地区的年度预计里程，单位km；保单层面需按policy term id汇总。"
+      },
+      {
+        "field": "Manitoba mileage",
+        "dtype": "int64",
+        "meaning_zh": "该车辆在该省/地区的年度预计里程，单位km；保单层面需按policy term id汇总。"
+      },
+      {
+        "field": "New Brunswick mileage",
+        "dtype": "int64",
+        "meaning_zh": "该车辆在该省/地区的年度预计里程，单位km；保单层面需按policy term id汇总。"
+      },
+      {
+        "field": "Newfoundland and Labrador mileage",
+        "dtype": "int64",
+        "meaning_zh": "该车辆在该省/地区的年度预计里程，单位km；保单层面需按policy term id汇总。"
+      },
+      {
+        "field": "Nova Scotia mileage",
+        "dtype": "int64",
+        "meaning_zh": "该车辆在该省/地区的年度预计里程，单位km；保单层面需按policy term id汇总。"
+      },
+      {
+        "field": "Ontario mileage",
+        "dtype": "int64",
+        "meaning_zh": "该车辆在该省/地区的年度预计里程，单位km；保单层面需按policy term id汇总。"
+      },
+      {
+        "field": "Prince Edward Island mileage",
+        "dtype": "int64",
+        "meaning_zh": "该车辆在该省/地区的年度预计里程，单位km；保单层面需按policy term id汇总。"
+      },
+      {
+        "field": "Quebec mileage",
+        "dtype": "int64",
+        "meaning_zh": "该车辆在该省/地区的年度预计里程，单位km；保单层面需按policy term id汇总。"
+      },
+      {
+        "field": "Saskatchewan mileage",
+        "dtype": "int64",
+        "meaning_zh": "该车辆在该省/地区的年度预计里程，单位km；保单层面需按policy term id汇总。"
+      },
+      {
+        "field": "Northwest Territories mileage",
+        "dtype": "int64",
+        "meaning_zh": "该车辆在该省/地区的年度预计里程，单位km；保单层面需按policy term id汇总。"
+      },
+      {
+        "field": "Nunavut mileage",
+        "dtype": "int64",
+        "meaning_zh": "该车辆在该省/地区的年度预计里程，单位km；保单层面需按policy term id汇总。"
+      },
+      {
+        "field": "Yukon mileage",
+        "dtype": "int64",
+        "meaning_zh": "该车辆在该省/地区的年度预计里程，单位km；保单层面需按policy term id汇总。"
+      },
+      {
+        "field": "annual mileage km",
+        "dtype": "int64",
+        "meaning_zh": "该车辆本保险期年度预计总公里数；应等于各省/地区里程之和。"
+      }
+    ]
+  },
+  "date_format": "YYYY-MM-DD",
+  "csv_encoding": "UTF-8 with BOM",
+  "province_codes": {
+    "AB": "Alberta",
+    "BC": "British Columbia",
+    "MB": "Manitoba",
+    "NB": "New Brunswick",
+    "NL": "Newfoundland and Labrador",
+    "NS": "Nova Scotia",
+    "ON": "Ontario",
+    "PE": "Prince Edward Island",
+    "QC": "Quebec",
+    "SK": "Saskatchewan",
+    "NT": "Northwest Territories",
+    "NU": "Nunavut",
+    "YT": "Yukon"
+  },
+  "join": "claim_data many-to-one premium_data deduplicated by policy term id; vehicle_data one row per policy term id x vehicle id, aggregate by policy term id before merging to premium_data",
+  "asof_incurred": "sum(paid amount per claim) + latest case reserve per claim; expenses analogous",
+  "deduplicate_policy": "Use one row per policy term id for full term premium, coverage premiums, limits, and number of insured cars.",
+  "reference_tables": {
+    "rate_change_table.xlsx": "Overall Commercial Auto rate-level changes by effective date (all provinces and coverages). Columns: Effective date, Overall rate change, Applies to. 2021 is the base rate level.",
+    "expense_table.xlsx": "Expense provisions for Commercial Auto. UW expense = ratio to premium, including broker commission; ULAE = ratio to loss and ALAE; Tax = premium tax ratio to premium.",
+    "profit_margin.xlsx": "Underwriting profit and contingency provision as a ratio to premium."
+  }
+}

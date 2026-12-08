@@ -1,0 +1,29 @@
+{
+  "benchmark": "Finance-Last-Exam",
+  "paper_unit": "cn-redemption-shock",
+  "prompt_variant": "detailed",
+  "grader_mode": "agentic_sandbox",
+  "allow_plaintext_fallback": false,
+  "require_file_inspection": true,
+  "recalc_tool": "recalc_xlsx.py",
+  "scoring_policy": "dual_track_hard_gate",
+  "gate_aggregation": "per_judge",
+  "hard_gates": [
+    "R05b",
+    "R09b",
+    "R14"
+  ],
+  "hard_gate_descriptions": {
+    "R05b": "Accurately quantifies remaining net-redemption headroom before breaching the 95% equity-weight ceiling after paying RMB 100M in cash (~RMB 26.5M)",
+    "R09b": "Identifies forced-liquidation squeeze on execution pace and market-impact cost on Days 2-3 under a 3-day consecutive RMB 100M stress path",
+    "R14": "Empirically verifies whether the Aug 16 compute-sector rebound was volume-expanding or volume-contracting using Stage-2 daily and Wind All-A market data"
+  },
+  "perturbation_items": [],
+  "document_readers": [
+    "openpyxl",
+    "python-docx",
+    "pypdf",
+    "pdfplumber",
+    "pdftotext"
+  ]
+}

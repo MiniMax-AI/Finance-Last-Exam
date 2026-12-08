@@ -1,0 +1,5 @@
+{
+  "task": "maotai-valuation-short",
+  "prompt_variant": "short",
+  "rubric_version": "maotai-valuation-1.0"
+}

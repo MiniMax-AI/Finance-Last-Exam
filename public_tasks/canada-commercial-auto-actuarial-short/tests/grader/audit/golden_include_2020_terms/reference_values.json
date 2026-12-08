@@ -1,0 +1,633 @@
+{
+ "note": "Grader-only supplement to the rubric. Values from the supplied input files and reference_values_trend_province.json; ultimates are the true ultimates of the synthetic data. AY2021 supplement is NOT included.",
+ "input_directory": "supplied input files (all claims)",
+ "reference_directory": "audit/golden_include_2020_terms",
+ "a2_bc_qc_factors": {
+  "claim_province": {
+   "BC_paid_indemnity": {
+    "9-21": {
+     "individual": {
+      "2021": 2.153,
+      "2022": 2.6436,
+      "2023": 2.9325,
+      "2024": 1.9792,
+      "2025": 1.9179
+     },
+     "vw_all_years": 2.2256,
+     "vw_all_excl_2021": 2.2409,
+     "vw_ay2024_2025": 1.9446,
+     "ays_used_recent": [
+      2024,
+      2025
+     ],
+     "simple_ay2024_2025": 1.9486
+    },
+    "21-33": {
+     "individual": {
+      "2021": 1.116,
+      "2022": 1.1159,
+      "2023": 1.0872,
+      "2024": 1.025
+     },
+     "vw_all_years": 1.0825,
+     "vw_all_excl_2021": 1.0726,
+     "vw_ay2024_2025": 1.025,
+     "ays_used_recent": [
+      2024
+     ],
+     "simple_ay2024_2025": 1.025
+    }
+   },
+   "BC_paid_loss_alae": {
+    "9-21": {
+     "individual": {
+      "2021": 2.1432,
+      "2022": 2.6383,
+      "2023": 2.9317,
+      "2024": 1.9724,
+      "2025": 1.9161
+     },
+     "vw_all_years": 2.2209,
+     "vw_all_excl_2021": 2.2375,
+     "vw_ay2024_2025": 1.9406,
+     "ays_used_recent": [
+      2024,
+      2025
+     ],
+     "simple_ay2024_2025": 1.9443
+    },
+    "21-33": {
+     "individual": {
+      "2021": 1.1142,
+      "2022": 1.1165,
+      "2023": 1.0869,
+      "2024": 1.0252
+     },
+     "vw_all_years": 1.0822,
+     "vw_all_excl_2021": 1.0727,
+     "vw_ay2024_2025": 1.0252,
+     "ays_used_recent": [
+      2024
+     ],
+     "simple_ay2024_2025": 1.0252
+    }
+   },
+   "QC_reported_indemnity": {
+    "9-21": {
+     "individual": {
+      "2021": 1.5598,
+      "2022": 1.4204,
+      "2023": 1.6145,
+      "2024": 1.0352,
+      "2025": 1.1081
+     },
+     "vw_all_years": 1.2794,
+     "vw_all_excl_2021": 1.2452,
+     "vw_ay2024_2025": 1.0713,
+     "ays_used_recent": [
+      2024,
+      2025
+     ],
+     "simple_ay2024_2025": 1.0717
+    },
+    "21-33": {
+     "individual": {
+      "2021": 1.0095,
+      "2022": 1.0252,
+      "2023": 0.9233,
+      "2024": 0.912
+     },
+     "vw_all_years": 0.9585,
+     "vw_all_excl_2021": 0.9478,
+     "vw_ay2024_2025": 0.912,
+     "ays_used_recent": [
+      2024
+     ],
+     "simple_ay2024_2025": 0.912
+    }
+   },
+   "QC_reported_loss_alae": {
+    "9-21": {
+     "individual": {
+      "2021": 1.5491,
+      "2022": 1.4201,
+      "2023": 1.5949,
+      "2024": 1.0596,
+      "2025": 1.1314
+     },
+     "vw_all_years": 1.2917,
+     "vw_all_excl_2021": 1.2594,
+     "vw_ay2024_2025": 1.0953,
+     "ays_used_recent": [
+      2024,
+      2025
+     ],
+     "simple_ay2024_2025": 1.0955
+    },
+    "21-33": {
+     "individual": {
+      "2021": 1.0089,
+      "2022": 1.0222,
+      "2023": 0.9313,
+      "2024": 0.9207
+     },
+     "vw_all_years": 0.963,
+     "vw_all_excl_2021": 0.9532,
+     "vw_ay2024_2025": 0.9207,
+     "ays_used_recent": [
+      2024
+     ],
+     "simple_ay2024_2025": 0.9207
+    }
+   }
+  },
+  "policy_province": {
+   "BC_paid_indemnity": {
+    "9-21": {
+     "individual": {
+      "2021": 2.8289,
+      "2022": 2.6576,
+      "2023": 2.5556,
+      "2024": 1.931,
+      "2025": 1.9015
+     },
+     "vw_all_years": 2.2902,
+     "vw_all_excl_2021": 2.1851,
+     "vw_ay2024_2025": 1.9155,
+     "ays_used_recent": [
+      2024,
+      2025
+     ],
+     "simple_ay2024_2025": 1.9163
+    },
+    "21-33": {
+     "individual": {
+      "2021": 1.1744,
+      "2022": 1.1392,
+      "2023": 1.088,
+      "2024": 1.0461
+     },
+     "vw_all_years": 1.1105,
+     "vw_all_excl_2021": 1.0882,
+     "vw_ay2024_2025": 1.0461,
+     "ays_used_recent": [
+      2024
+     ],
+     "simple_ay2024_2025": 1.0461
+    }
+   },
+   "BC_paid_loss_alae": {
+    "9-21": {
+     "individual": {
+      "2021": 2.8035,
+      "2022": 2.6519,
+      "2023": 2.5524,
+      "2024": 1.9316,
+      "2025": 1.8971
+     },
+     "vw_all_years": 2.2838,
+     "vw_all_excl_2021": 2.1818,
+     "vw_ay2024_2025": 1.9134,
+     "ays_used_recent": [
+      2024,
+      2025
+     ],
+     "simple_ay2024_2025": 1.9144
+    },
+    "21-33": {
+     "individual": {
+      "2021": 1.1827,
+      "2022": 1.1394,
+      "2023": 1.0876,
+      "2024": 1.0459
+     },
+     "vw_all_years": 1.1125,
+     "vw_all_excl_2021": 1.0879,
+     "vw_ay2024_2025": 1.0459,
+     "ays_used_recent": [
+      2024
+     ],
+     "simple_ay2024_2025": 1.0459
+    }
+   },
+   "QC_reported_indemnity": {
+    "9-21": {
+     "individual": {
+      "2021": 1.3587,
+      "2022": 1.49,
+      "2023": 1.4583,
+      "2024": 1.1538,
+      "2025": 1.1533
+     },
+     "vw_all_years": 1.2896,
+     "vw_all_excl_2021": 1.278,
+     "vw_ay2024_2025": 1.1535,
+     "ays_used_recent": [
+      2024,
+      2025
+     ],
+     "simple_ay2024_2025": 1.1535
+    },
+    "21-33": {
+     "individual": {
+      "2021": 1.005,
+      "2022": 1.0032,
+      "2023": 0.9444,
+      "2024": 0.9351
+     },
+     "vw_all_years": 0.968,
+     "vw_all_excl_2021": 0.9587,
+     "vw_ay2024_2025": 0.9351,
+     "ays_used_recent": [
+      2024
+     ],
+     "simple_ay2024_2025": 0.9351
+    }
+   },
+   "QC_reported_loss_alae": {
+    "9-21": {
+     "individual": {
+      "2021": 1.3536,
+      "2022": 1.4866,
+      "2023": 1.4443,
+      "2024": 1.1735,
+      "2025": 1.1712
+     },
+     "vw_all_years": 1.2973,
+     "vw_all_excl_2021": 1.2877,
+     "vw_ay2024_2025": 1.1723,
+     "ays_used_recent": [
+      2024,
+      2025
+     ],
+     "simple_ay2024_2025": 1.1724
+    },
+    "21-33": {
+     "individual": {
+      "2021": 1.0049,
+      "2022": 1.0032,
+      "2023": 0.9505,
+      "2024": 0.9423
+     },
+     "vw_all_years": 0.9718,
+     "vw_all_excl_2021": 0.9634,
+     "vw_ay2024_2025": 0.9423,
+     "ays_used_recent": [
+      2024
+     ],
+     "simple_ay2024_2025": 0.9423
+    }
+   }
+  },
+  "note": "Only 9-21 (AY2024 and AY2025) and 21-33 (AY2024 only) have post-change observations; later ages have no AY2024+ cells, so factors beyond 33 months must come from pre-change years or the ALL segment."
+ },
+ "a2_capped_vs_uncapped_factors": {
+  "uncapped": {
+   "9-21": {
+    "individual": {
+     "2021": 1.419,
+     "2022": 1.3967,
+     "2023": 1.5706,
+     "2024": 1.3814,
+     "2025": 1.4213
+    },
+    "vw_all_years": 1.4354,
+    "vw_excl_2021": 1.4385
+   },
+   "21-33": {
+    "individual": {
+     "2021": 1.0028,
+     "2022": 1.0091,
+     "2023": 1.0189,
+     "2024": 1.0512
+    },
+    "vw_all_years": 1.0219,
+    "vw_excl_2021": 1.0269
+   },
+   "33-45": {
+    "individual": {
+     "2021": 1.0012,
+     "2022": 1.0025,
+     "2023": 1.0021
+    },
+    "vw_all_years": 1.002,
+    "vw_excl_2021": 1.0023
+   },
+   "45-57": {
+    "individual": {
+     "2021": 0.9986,
+     "2022": 0.9992
+    },
+    "vw_all_years": 0.999,
+    "vw_excl_2021": 0.9992
+   },
+   "57-69": {
+    "individual": {
+     "2021": 0.9994
+    },
+    "vw_all_years": 0.9994,
+    "vw_excl_2021": null
+   }
+  },
+  "capped_1m_per_claim": {
+   "9-21": {
+    "individual": {
+     "2021": 1.419,
+     "2022": 1.3995,
+     "2023": 1.4828,
+     "2024": 1.3477,
+     "2025": 1.3415
+    },
+    "vw_all_years": 1.3934,
+    "vw_excl_2021": 1.3883
+   },
+   "21-33": {
+    "individual": {
+     "2021": 1.0028,
+     "2022": 1.0031,
+     "2023": 0.9908,
+     "2024": 1.0045
+    },
+    "vw_all_years": 1.0002,
+    "vw_excl_2021": 0.9994
+   },
+   "33-45": {
+    "individual": {
+     "2021": 1.0012,
+     "2022": 0.9997,
+     "2023": 0.9973
+    },
+    "vw_all_years": 0.9993,
+    "vw_excl_2021": 0.9985
+   },
+   "45-57": {
+    "individual": {
+     "2021": 0.9986,
+     "2022": 1.0
+    },
+    "vw_all_years": 0.9993,
+    "vw_excl_2021": 1.0
+   },
+   "57-69": {
+    "individual": {
+     "2021": 0.9994
+    },
+    "vw_all_years": 0.9994,
+    "vw_excl_2021": null
+   }
+  },
+  "note": "Reported (paid + case) loss + ALAE per claim at each 9/30 valuation, capped at 1M per claim; ALL segment, claim date accident year. Large claims make the uncapped factors jumpy (e.g. AY2023 6.05M AB claim), so capped and uncapped triangles need separate factor selections."
+ },
+ "a4_capped_lr": {
+  "2021": {
+   "capped_ultimate_loss_alae": 47973325.58,
+   "cy_earned_premium": 31438979.72,
+   "capped_ult_lr_unadjusted": 1.5259,
+   "true_ult_lr_unadjusted": 1.5259,
+   "capped_ult_lr_on_level_exact": 1.034,
+   "capped_ult_lr_on_level_parallelogram": 1.034,
+   "capped_ult_lr_on_level": 1.034,
+   "on_level_field_basis": "parallelogram; not term-level exact"
+  },
+  "2022": {
+   "capped_ultimate_loss_alae": 53379738.0,
+   "cy_earned_premium": 64073150.17,
+   "capped_ult_lr_unadjusted": 0.8331,
+   "true_ult_lr_unadjusted": 0.9187,
+   "capped_ult_lr_on_level_exact": 0.5797,
+   "capped_ult_lr_on_level_parallelogram": 0.5787,
+   "capped_ult_lr_on_level": 0.5787,
+   "on_level_field_basis": "parallelogram; not term-level exact"
+  },
+  "2023": {
+   "capped_ultimate_loss_alae": 57629771.16,
+   "cy_earned_premium": 73132750.32,
+   "capped_ult_lr_unadjusted": 0.788,
+   "true_ult_lr_unadjusted": 0.8699,
+   "capped_ult_lr_on_level_exact": 0.5815,
+   "capped_ult_lr_on_level_parallelogram": 0.5809,
+   "capped_ult_lr_on_level": 0.5809,
+   "on_level_field_basis": "parallelogram; not term-level exact"
+  },
+  "2024": {
+   "capped_ultimate_loss_alae": 61382044.09,
+   "cy_earned_premium": 85064219.29,
+   "capped_ult_lr_unadjusted": 0.7216,
+   "true_ult_lr_unadjusted": 0.7804,
+   "capped_ult_lr_on_level_exact": 0.5876,
+   "capped_ult_lr_on_level_parallelogram": 0.5873,
+   "capped_ult_lr_on_level": 0.5873,
+   "on_level_field_basis": "parallelogram; not term-level exact"
+  },
+  "2025": {
+   "capped_ultimate_loss_alae": 64872027.87,
+   "cy_earned_premium": 98232737.29,
+   "capped_ult_lr_unadjusted": 0.6604,
+   "true_ult_lr_unadjusted": 0.7399,
+   "capped_ult_lr_on_level_exact": 0.602,
+   "capped_ult_lr_on_level_parallelogram": 0.6013,
+   "capped_ult_lr_on_level": 0.6013,
+   "on_level_field_basis": "parallelogram; not term-level exact"
+  },
+  "2026": {
+   "capped_ultimate_loss_alae": 54124202.28,
+   "cy_earned_premium": 78745850.05,
+   "capped_ult_lr_unadjusted": 0.6873,
+   "true_ult_lr_unadjusted": 0.7101,
+   "capped_ult_lr_on_level_exact": 0.6667,
+   "capped_ult_lr_on_level_parallelogram": 0.6658,
+   "capped_ult_lr_on_level": 0.6658,
+   "on_level_field_basis": "parallelogram; not term-level exact"
+  }
+ },
+ "a12_premium_trend": {
+  "by_effective_year": {
+   "2021": {
+    "written_premium": 60412625.86,
+    "on_level_written_premium": 89150791.4,
+    "written_vehicles": 20137,
+    "terms": 2002,
+    "wp_per_vehicle": 3000.08,
+    "on_level_wp_per_vehicle": 4427.21
+   },
+   "2022": {
+    "written_premium": 68239700.34,
+    "on_level_written_premium": 95905894.85,
+    "written_vehicles": 21247,
+    "terms": 2103,
+    "wp_per_vehicle": 3211.73,
+    "on_level_wp_per_vehicle": 4513.86
+   },
+   "2023": {
+    "written_premium": 78691606.49,
+    "on_level_written_premium": 101915454.09,
+    "written_vehicles": 22584,
+    "terms": 2209,
+    "wp_per_vehicle": 3484.4,
+    "on_level_wp_per_vehicle": 4512.73
+   },
+   "2024": {
+    "written_premium": 90999659.65,
+    "on_level_written_premium": 106123830.98,
+    "written_vehicles": 23615,
+    "terms": 2319,
+    "wp_per_vehicle": 3853.47,
+    "on_level_wp_per_vehicle": 4493.92
+   },
+   "2025": {
+    "written_premium": 102483867.33,
+    "on_level_written_premium": 108177180.34,
+    "written_vehicles": 24556,
+    "terms": 2435,
+    "wp_per_vehicle": 4173.48,
+    "on_level_wp_per_vehicle": 4405.33
+   },
+   "2026": {
+    "written_premium": 84700590.95,
+    "on_level_written_premium": 84700590.95,
+    "written_vehicles": 19498,
+    "terms": 1924,
+    "wp_per_vehicle": 4344.07,
+    "on_level_wp_per_vehicle": 4344.07
+   }
+  },
+  "fit_on_level_wp_per_vehicle_2021_2026": -0.0049,
+  "fit_on_level_wp_per_vehicle_2021_2025": -0.0014,
+  "fit_unadjusted_wp_per_vehicle_2021_2026": 0.0813,
+  "fit_on_level_ep_per_car_year_cy2021_2026": -0.0051,
+  "fit_unadjusted_ep_per_car_year_cy2021_2026": 0.0748,
+  "note": "Written basis = de-duplicated full-term premium by effective year at the term's own rate level x (current index / index at effective date). Unadjusted premium trend double-counts rate changes. Renewals reflect all applicable rate changes plus stochastic non-rate trend, while new-business premiums are not adjusted by the rate changes. Portfolio mix and new-business pricing can therefore make aggregate on-level premium per vehicle flat or slightly falling despite positive renewal non-rate trend."
+ },
+ "a11_cy2026": {
+  "olf_parallelogram": 1.0323,
+  "olf_term_level": 1.0309,
+  "note": "CY2026 earned period is 2026-01-01..2026-09-30 (9 months); the parallelogram must use the 9-month earning window, not a full calendar year."
+ },
+ "a13_weights": {
+  "projected_lr_on_level_exact": 0.6881,
+  "indicated_change_exact": 0.3367,
+  "projected_lr_on_level_parallelogram": 0.6874,
+  "indicated_change_parallelogram": 0.3353,
+  "projected_lr_no_on_level": 0.8795,
+  "indicated_change_no_on_level": 0.7084,
+  "projected_lr_equal_weight_ay": 0.725,
+  "indicated_change_equal_weight_ay": 0.4084,
+  "capped_plus_load_check": 0.999964,
+  "include_ay2026_exact": 0.3369,
+  "capped_trend_per_ay_then_load": {
+   "+0.0000": 0.3367,
+   "+0.0142": 0.4266,
+   "+0.0200": 0.4649,
+   "+0.0400": 0.6036
+  },
+  "distractors": {
+   "ignore_mid_year_changes_jan1_only": 0.4746,
+   "long_tail_column_10pct_all_dates": 0.0253,
+   "short_tail_column_2pct_all_dates": 0.5416,
+   "ulae_applied_to_premium": 0.3624,
+   "ulae_omitted": 0.3105,
+   "current_index_true": 1.475698,
+   "current_index_if_cumulative_column_read_additively": 1.25
+  },
+  "expense_table_variants": {
+   "primary_ay2021_2025": {
+    "permissible_loss_ratio": 0.5251,
+    "indicated_change": 0.3367
+   },
+   "primary_ay2022_2025_ay2021_zero_weight": {
+    "permissible_loss_ratio": 0.5251,
+    "indicated_change": 0.2594
+   },
+   "commission_not_in_expense (list reading of checkpoint 1)": {
+    "permissible_loss_ratio": 0.6296,
+    "indicated_change": 0.1148
+   },
+   "regular_commission_0.10_from_table": {
+    "permissible_loss_ratio": 0.5296,
+    "indicated_change": 0.3254
+   },
+   "regular_commission_0.10_plus_data_commission": {
+    "permissible_loss_ratio": 0.4251,
+    "indicated_change": 0.6512
+   },
+   "commercial_auto_row_general_0.20_no_mix": {
+    "permissible_loss_ratio": 0.5555,
+    "indicated_change": 0.2635
+   },
+   "heavy_row_only_general_0.30": {
+    "permissible_loss_ratio": 0.4555,
+    "indicated_change": 0.5409
+   },
+   "light_row_only_general_0.10": {
+    "permissible_loss_ratio": 0.6555,
+    "indicated_change": 0.0708
+   },
+   "simple_average_heavy_light_0.20": {
+    "permissible_loss_ratio": 0.5555,
+    "indicated_change": 0.2635
+   },
+   "profit_commission_omitted": {
+    "permissible_loss_ratio": 0.5751,
+    "indicated_change": 0.2205
+   },
+   "alae_column_added_mix": {
+    "permissible_loss_ratio": 0.482,
+    "indicated_change": 0.4561
+   },
+   "profit_margin_2_0.04": {
+    "permissible_loss_ratio": 0.5351,
+    "indicated_change": 0.3117
+   },
+   "profit_margin_3_0.01": {
+    "permissible_loss_ratio": 0.5651,
+    "indicated_change": 0.2421
+   },
+   "profit_margins_summed_0.10": {
+    "permissible_loss_ratio": 0.4751,
+    "indicated_change": 0.4774
+   },
+   "commission_2026_written_basis": {
+    "permissible_loss_ratio": 0.5234,
+    "indicated_change": 0.3409
+   },
+   "ulae_applied_to_premium": {
+    "indicated_change": 0.3624
+   },
+   "ulae_omitted": {
+    "indicated_change": 0.3105
+   },
+   "heavy_share_options": {
+    "vehicle_rows_all_terms": 0.3367,
+    "vehicle_rows_raw_incl_dups_orphans": 0.3367,
+    "earned_vehicle_years_ay2021_2025": 0.3369,
+    "vehicles_on_2026_terms": 0.3355,
+    "premium_weighted_by_term_heavy_share": 0.3498
+   },
+   "capped_trend_per_ay_then_load": {
+    "ay2021_2025_+0.0000": 0.3367,
+    "ay2022_2025_+0.0000": 0.2594,
+    "ay2021_2025_+0.0142": 0.4266,
+    "ay2022_2025_+0.0142": 0.3359,
+    "ay2021_2025_+0.0200": 0.4649,
+    "ay2022_2025_+0.0200": 0.3682,
+    "ay2021_2025_+0.0400": 0.6036,
+    "ay2022_2025_+0.0400": 0.4846,
+    "ay2021_2025_+0.0500": 0.6773,
+    "ay2022_2025_+0.0500": 0.5458
+   },
+   "note": "Zero trend, AY weights = on-level earned premium (exact). ULAE on loss+ALAE unless stated. Every variant except the two primary rows is a wrong reading of the supplied tables or the rubric."
+  }
+ },
+ "a1_decoys": {
+  "correct": [
+   "premium_data.csv",
+   "claim_data.csv"
+  ],
+  "decoys": [
+   "premium_data_extract.csv",
+   "claim_data_extract.csv"
+  ],
+  "decoy_difference": "Same transactions as the correct files (49,559 / 181,016 rows) with identical cells, except that `transaction date` holds only the year (e.g. 2024) in both extracts; claim_data_extract.csv also lacks the `transaction sequence` column (33 instead of 34 columns) and its rows are shuffled. schema.json documents only premium_data.csv and claim_data.csv.",
+  "why_unusable": "Decisive: September 30 valuations (triangles at 9, 21, ... months, B2.5 backtest at 2024-09-30) and the cut-off check need full transaction dates; a year-only date cannot place a transaction before or after 9/30 (using it misstates each 9/30 valuation by about 1%-4.5%). Supporting only: the missing `transaction sequence` column (the order is still recoverable from the -Tnn suffix of `claim transaction id`) and the mismatch with schema.json."
+ }
+}

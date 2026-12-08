@@ -1,0 +1,42 @@
+schema_version = "1.4"
+artifacts = ["/workspace/deliverables"]
+
+[metadata]
+title = "Samsonite China CDD Consumer Survey & Engineering Model (short, v1.0)"
+domain = "consulting"
+category = "consulting-cdd"
+difficulty = "hard"
+task_type = "consumer-survey-design"
+language = "zh-CN"
+prompt_variant = "short"
+information_cutoff = "2025-03-31"
+rubric_version = "samsonite-china-survey-v1.0"
+rubric_items = 76
+gating_items = 6
+gating_ids = ["M1", "M2", "M3", "M4", "M5", "M6"]
+gating_aggregation = "per_judge"
+total_points = 268
+tags = ["consulting", "cdd", "consumer-survey", "excel-modeling", "offline", "hard-gates", "zh-CN", "v1.0"]
+
+[agent]
+timeout_sec = 43200.0
+network_mode = "no-network"
+
+[environment]
+network_mode = "public"
+workdir = "/workspace/work"
+build_timeout_sec = 1800.0
+cpus = 4
+memory_mb = 8192
+storage_mb = 20480
+
+[verifier]
+timeout_sec = 7200.0
+environment_mode = "separate"
+network_mode = "no-network"
+
+[verifier.env]
+JUDGE_CMD = "${JUDGE_CMD:-}"
+RUBRIC_JUDGE_RESULT = "${RUBRIC_JUDGE_RESULT:-}"
+JUDGE_VERDICT_FILE = "${JUDGE_VERDICT_FILE:-}"
+REQUIRE_JUDGE = "${REQUIRE_JUDGE:-0}"

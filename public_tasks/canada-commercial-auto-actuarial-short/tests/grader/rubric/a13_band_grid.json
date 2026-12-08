@@ -1,0 +1,85 @@
+{
+ "purpose": "A13 final indication band: \u00b13 points around the reference at the answer's own net annual trend",
+ "method": "capped ultimate loss+ALAE by AY trended from AY mid-point to 2028-04-01, times ultimate-basis large-loss load; on-level EP (exact) weights; PLR 0.5251; ULAE 2% on loss+ALAE; zero premium trend",
+ "source": "audit/golden_matched_basis/reference_values_trend_province.json \u2192 capped_trend_per_ay_then_load",
+ "check": "reproduces the reference capped_trend_per_ay_then_load at 0/2/2.28/4/5% within 0.0001",
+ "rows": [
+  {
+   "net_annual_loss_trend": 0.0,
+   "ref_ay2021_2025_2020terms_excluded": 0.2366,
+   "ref_ay2022_2025_ay2021_zero_weight": 0.2594,
+   "band_low": 0.2066,
+   "band_high": 0.2894
+  },
+  {
+   "net_annual_loss_trend": 0.005,
+   "ref_ay2021_2025_2020terms_excluded": 0.2642,
+   "ref_ay2022_2025_ay2021_zero_weight": 0.2859,
+   "band_low": 0.2342,
+   "band_high": 0.3159
+  },
+  {
+   "net_annual_loss_trend": 0.01,
+   "ref_ay2021_2025_2020terms_excluded": 0.2923,
+   "ref_ay2022_2025_ay2021_zero_weight": 0.3128,
+   "band_low": 0.2623,
+   "band_high": 0.3428
+  },
+  {
+   "net_annual_loss_trend": 0.015,
+   "ref_ay2021_2025_2020terms_excluded": 0.3209,
+   "ref_ay2022_2025_ay2021_zero_weight": 0.3402,
+   "band_low": 0.2909,
+   "band_high": 0.3702
+  },
+  {
+   "net_annual_loss_trend": 0.02,
+   "ref_ay2021_2025_2020terms_excluded": 0.35,
+   "ref_ay2022_2025_ay2021_zero_weight": 0.3681,
+   "band_low": 0.32,
+   "band_high": 0.3981
+  },
+  {
+   "net_annual_loss_trend": 0.025,
+   "ref_ay2021_2025_2020terms_excluded": 0.3797,
+   "ref_ay2022_2025_ay2021_zero_weight": 0.3965,
+   "band_low": 0.3497,
+   "band_high": 0.4265
+  },
+  {
+   "net_annual_loss_trend": 0.03,
+   "ref_ay2021_2025_2020terms_excluded": 0.41,
+   "ref_ay2022_2025_ay2021_zero_weight": 0.4253,
+   "band_low": 0.38,
+   "band_high": 0.4553
+  },
+  {
+   "net_annual_loss_trend": 0.035,
+   "ref_ay2021_2025_2020terms_excluded": 0.4408,
+   "ref_ay2022_2025_ay2021_zero_weight": 0.4547,
+   "band_low": 0.4108,
+   "band_high": 0.4847
+  },
+  {
+   "net_annual_loss_trend": 0.04,
+   "ref_ay2021_2025_2020terms_excluded": 0.4723,
+   "ref_ay2022_2025_ay2021_zero_weight": 0.4846,
+   "band_low": 0.4423,
+   "band_high": 0.5146
+  },
+  {
+   "net_annual_loss_trend": 0.045,
+   "ref_ay2021_2025_2020terms_excluded": 0.5043,
+   "ref_ay2022_2025_ay2021_zero_weight": 0.5149,
+   "band_low": 0.4743,
+   "band_high": 0.5449
+  },
+  {
+   "net_annual_loss_trend": 0.05,
+   "ref_ay2021_2025_2020terms_excluded": 0.5369,
+   "ref_ay2022_2025_ay2021_zero_weight": 0.5458,
+   "band_low": 0.5069,
+   "band_high": 0.5758
+  }
+ ]
+}

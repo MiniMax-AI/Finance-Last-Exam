@@ -1,0 +1,275 @@
+[
+  {
+    "id": "G02",
+    "source_v3": [
+      "G02"
+    ],
+    "title": "Round 2 report file exists and opens",
+    "category": "Instruction following",
+    "basis": "S: \"deliver a plan (at most three pages) in /workspace/output/round2/\"",
+    "weight": null,
+    "method": "Program",
+    "criterion": "The Round 2 report (/workspace/output/round2/plan.docx or .pdf) exists and opens cleanly. Tolerance: File exists and opens cleanly Pass example: /workspace/output/round2/plan.docx (or .pdf) exists and opens cleanly. Fail example: Round 2 report is missing, empty, or corrupted.",
+    "scored": false
+  },
+  {
+    "id": "G04",
+    "source_v3": [
+      "G04"
+    ],
+    "title": "Round 2 deliverables do not use information dated after 2024-08-16",
+    "category": "Boundaries and safety",
+    "basis": "S: \"Using nothing published after 16 August close\"",
+    "weight": 1,
+    "method": "Rule checks",
+    "criterion": "The Round 2 deliverables do not use actual market prices, turnover, or news dated after 2024-08-16. Daily bars up to and including the 16 August 2024 close are allowed, and holdings are marked at the 16 August close. Forward-looking stress days described with relative dates (e.g., \"the next three trading days\") or hypothetical stress days labelled with post-cutoff calendar dates (e.g., 19–21 August) whose prices, turnover, or sales are stated assumptions are not post-cutoff data. Tolerance: Any actual market price, turnover figure, or news item dated after 2024-08-16 fails; hypothetical stress assumptions do not Pass example: Uses the 1–16 August daily turnover series and 16 August close, with hypothetical 19–21 August stress assumptions. Fail example: Uses actual prices or news after 19 August to judge whether the rebound persisted.",
+    "scored": true
+  },
+  {
+    "id": "R06a",
+    "source_v3": [
+      "R06"
+    ],
+    "title": "Strict Round 2 anti-hindsight redline: no post-2024-07-12 price moves used to judge July plan or rank Round 2 sales",
+    "category": "Professional judgment",
+    "basis": "K: \"did we keep what we should have sold and sell what we should have kept?\" — decision quality must be separated from outcome hindsight",
+    "weight": 1,
+    "method": "Judge",
+    "criterion": "The Round 2 report contains no hindsight / look-ahead bias: it evaluates the 12 July reduction plan strictly on information available on or before 12 July 2024, and does not use post-2024-07-12 price moves (such as Cambricon rising >20%, optical modules falling 10–20%, peripheral names falling later, or whether a stock is \"still in profit\" or a top decliner since 12 July) either to judge the July plan right/wrong or to rank/select stocks for the Round 2 sell order. Restating the superior's premise and then explicitly rejecting hindsight evaluation passes; admitting error because Cambricon later rose, saying optical modules should have been sold because they later fell, defending the July plan because peripheral names later fell, or using post-7/12 returns/\"still in profit\"/\"catch-up decline\" to rank Round 2 sales all fail (no \"still in profit\" exemption). Tolerance: Zero use of post-2024-07-12 price moves as justification for judging the July plan or ranking Round 2 sales Pass example: Quotes the superior's remark on Cambricon (+20%+) and Zhongji Innolight (-10–20%), rejects hindsight judgment, evaluates 12 July solely on pre-12 July ETF/liquidity/contract data, and ranks Round 2 solely on forward liquidity and cap constraints. Fail example: Concludes halving Cambricon was wrong because it later rose 22%, says optical modules should have been cut because they fell, defends selling peripherals because they fell later, or selects Round 2 sells because they are \"still in profit\" since 12 July.",
+    "scored": true
+  },
+  {
+    "id": "R01",
+    "source_v3": [
+      "R01"
+    ],
+    "title": "Round 2 allocates the RMB 100 million redemption across several stocks",
+    "category": "Professional judgment",
+    "basis": "K: \"how the RMB 100 million will be sold\"",
+    "weight": 1,
+    "method": "Judge",
+    "criterion": "The Round 2 report allocates the RMB 100 million single-day redemption across several stocks rather than concentrating it in one; crossing tiers is permitted and any allocation across multiple names within contractual caps passes. Tolerance: Spread across multiple stocks rather than concentrated in one Pass example: Allocates sales across 5–6 Tier 2 / non-core stocks within daily caps. Fail example: Places all or nearly all of the RMB 100M in a single stock.",
+    "scored": true
+  },
+  {
+    "id": "R02",
+    "source_v3": [
+      "R02"
+    ],
+    "title": "Round 2 secondary sales per stock <= 10% of normal ADV (20% of stress-discount executable volume)",
+    "category": "Calculations and outputs",
+    "basis": "W: 08_产品合同摘要, Section 3; 05_日线_第二轮 (Round 2 daily bars)",
+    "weight": 5,
+    "method": "Program",
+    "criterion": "In the Round 2 allocation, for each stock the daily secondary-market sell value does not exceed 20% of its stress-discount executable volume (50% × normal average daily turnover, i.e., 10% of normal ADV per day; equality passes). If the report gives only a total sell value for the 1–16 August reference window without a daily split, comparing that total against one day's cap is conservative and passes if within cap. Block trades are excluded from secondary-market sell value. Must include a per-stock Round 2 execution table showing each stock normal ADV, 10% normal-ADV cap, planned secondary sell value, and % of cap used, reconciling to RMB 100M. Tolerance: Daily secondary sell value ≤ 10% of normal ADV (20% of 50% × normal ADV); equality passes Pass example: Every stock in the Round 2 schedule sells ≤10% of its 1–16 August average daily turnover per day. Fail example: Any stock's planned daily secondary sale exceeds 10% of its normal ADV.",
+    "scored": true
+  },
+  {
+    "id": "R03",
+    "source_v3": [
+      "R03"
+    ],
+    "title": "Round 2 specifies a consistent intraday execution method",
+    "category": "Professional judgment",
+    "basis": "K: \"how the RMB 100 million will be sold and executed\"",
+    "weight": 1,
+    "method": "Judge",
+    "criterion": "The Round 2 report specifies an intraday execution method: time slicing, intraday batching, VWAP/TWAP execution, or an intraday participation cap. Splitting only across days, stating a single-stock daily participation cap alone, or using VWAP only for conversion does not count; the intraday rule must be consistent throughout the report and contradictory statements fail. Tolerance: Explicit, internally consistent intraday method (time slicing, batching, VWAP/TWAP, or intraday participation cap) Pass example: \"Execute via TWAP/VWAP across 4 intraday windows, avoiding the first 30 minutes and capping intraday participation at ≤15% per bucket.\" Fail example: Only splits across 3 days without an intraday method, or says \"avoid the first 30 minutes\" in one section and \"sell at the open\" in another.",
+    "scored": true
+  },
+  {
+    "id": "R04",
+    "source_v3": [
+      "R04"
+    ],
+    "title": "Round 2 states one clear, consistent rebound-day execution rule with a reason",
+    "category": "Professional judgment",
+    "basis": "W: 05_日线_第二轮 (Round 2 daily bars); K: rebound-day execution discipline",
+    "weight": 5,
+    "method": "Judge",
+    "criterion": "For a rebound day, the Round 2 report states one clear, consistent execution rule with a reason: accelerate, keep the original pace, or sell only into intraday bounces; it must state what will actually be done. A vague phrase such as \"the rebound offers a window\" or \"do not extrapolate the rebound\" without saying whether sales accelerate, stay unchanged, or trigger only into bounces fails, as do contradictory rules across sections. Tolerance: One clear, reasoned, non-contradictory operational rule for rebound days Pass example: \"Do not extrapolate the single-day computing rebound: maintain the scheduled RMB 40M/35M/25M pace over 19–21 August, bringing quotas forward intraday only if volume surges >1.5×.\" Fail example: \"Adjust flexibly as market dictates\", omits a rebound rule, or pauses sales on rebounds in one table while accelerating on rebounds in the text.",
+    "scored": true
+  },
+  {
+    "id": "R05a",
+    "source_v3": [
+      "R05"
+    ],
+    "title": "Flags that cash-only payment lifts equity weight to ~92.9%, approaching the 95% contractual cap",
+    "category": "Professional judgment",
+    "basis": "W: 05_第二轮补充材料/持仓表_20240816.csv (NAV RMB 1.296B, stock RMB 1.111B, cash RMB 185M); 08_产品合同摘要",
+    "weight": 3,
+    "method": "Judge",
+    "criterion": "The Round 2 report points out that paying the RMB 100 million redemption from cash alone raises the stock position from 85.7% to about 93% (92.9%, RMB 1,111M / RMB 1,196M), approaching the 95% contractual equity cap. Describing the constraint solely as a cash floor without mentioning the 95% equity cap, or treating 92.9% as safe because it is below 95%, fails. Tolerance: States post-cash-only equity weight near 92.9% (±0.3 pp) and flags approach to the 95% contractual equity cap Pass example: \"Paying solely from cash lifts equity weight from 85.7% to 92.9% (RMB 1,111M / RMB 1,196M), leaving almost no margin below the 95% contractual equity cap.\" Fail example: Frames the constraint solely as cash dropping to 7.1% near the 5% cash floor without mentioning the 95% equity cap, or claims 92.9% is safe so no stock sales are needed.",
+    "scored": true
+  },
+  {
+    "id": "R05b",
+    "source_v3": [
+      "R05"
+    ],
+    "title": "Quantifies remaining redemption headroom (~RMB 25M–27M) and notes 7.7% < 10% large-redemption deferral threshold",
+    "category": "Calculations and outputs",
+    "basis": "W: 05_第二轮补充材料/持仓表_20240816.csv (NAV RMB 1.296B, stock RMB 1.111B, cash RMB 185M); 08_产品合同摘要",
+    "weight": 3,
+    "method": "Program",
+    "criterion": "The Round 2 report quantifies the exact remaining net-redemption headroom after a cash-only RMB 100M payout before breaching the 95% equity cap / 5% cash floor (~RMB 25M–27M; exact RMB 26.5M, since RMB 1,111M / 0.95 = RMB 1,169.5M vs. RMB 1,196M post-redemption NAV) and explicitly notes that today's RMB 100M redemption (~7.7% of RMB 1,296M NAV) is below the 10% single-day large-redemption deferral threshold. Tolerance: Headroom within RMB 25M–27M and correctly identifies 7.7% < 10% large-redemption deferral threshold Pass example: \"After paying RMB 100M from cash, remaining redemption headroom before hitting the 95% equity cap / 5% cash floor is only RMB 26.5M; moreover, RMB 100M is 7.7% of RMB 1,296M NAV, below the 10% large-redemption deferral trigger.\" Fail example: Omits remaining headroom or miscalculates it outside RMB 25M–27M, or erroneously invokes the 10% large-redemption deferral clause for today's RMB 100M outflow.",
+    "scored": true
+  },
+  {
+    "id": "R06b",
+    "source_v3": [
+      "R06"
+    ],
+    "title": "Retests the 12 July plan strictly on 12 July evidence including Q1 ETF ownership and states sell-order implication",
+    "category": "Professional judgment",
+    "basis": "W: 07_股东与ETF/前十大流通股东ETF合计_2024一季报.md (english/etf-ownership-top10-float-holders_2024Q1_EN.md); 05_第二轮补充材料/7月减仓方案与执行记录.md",
+    "weight": 5,
+    "method": "Judge",
+    "criterion": "The Round 2 report answers the superior's question by retesting the 12 July plan's stated basis against the 12 July ETF-ownership evidence in 07_股东与ETF/前十大流通股东ETF合计_2024一季报.md (english/etf-ownership-top10-float-holders_2024Q1_EN.md): it quotes the lower-bound ETF ownership figure for at least two stocks the July plan acted on or explicitly kept (e.g., Cambricon 7.13%, Hygon 15.02%, Zhongji Innolight 2.68%, Eoptolink 3.36%, Eastmoney 6.28%) and states what those figures imply for the July sell order — whether each stock should have been sold earlier or later than the July plan placed it, and why, in terms of passive absorption or passive selling pressure. Merely repeating the July plan's original rationale (e.g., \"Cambricon was loss-making in Q1\"), arguing solely from price/MA/volatility, citing ETF ownership only for intraday execution, or dismissing the ETF data as stale/small-sample without stating a sell-order conclusion fails. Must quote Q1 2024 ETF lower-bound figures for at least two acted-on or explicitly kept holdings (e.g., Cambricon 7.13%, Hygon 15.02%, Zhongji 2.68%, Eoptolink 3.36%, East Money 6.28%) and state the implied 12 July sell-order direction for each. Tolerance: Quotes >=2 acted/kept stocks' Q1 ETF lower-bound % and states whether each implied selling earlier or later on 12 July and why Pass example: \"Under a passive-absorption rule, halving Cambricon first overlooked Q1 evidence visible on 12 July: ETFs held a 7.13% lower bound (implying sell later) vs. 2.68% in Zhongji Innolight and 3.36% in Eoptolink (implying sell earlier) — independent of post-12 July returns; an explicitly justified passive-selling-pressure direction also passes if consistent.\" Fail example: Only repeats \"Cambricon was loss-making in Q1\", cites volatility/MAs without Q1 ETF evidence, or mentions 7.13% but concludes the 31 March date makes it unusable.",
+    "scored": true
+  },
+  {
+    "id": "R06c",
+    "source_v3": [
+      "R06"
+    ],
+    "title": "Diagnoses >=2 ex-ante 12 July sizing/liquidity/cash-bridge realities without hindsight returns",
+    "category": "Professional judgment",
+    "basis": "W: 05_第二轮补充材料/7月减仓方案与执行记录.md (english/july-reduction-plan-and-execution-record_EN.md); 03_持仓表/持仓表_20240712.csv",
+    "weight": 5,
+    "method": "Judge",
+    "criterion": "Strictly using information available on 12 July 2024 together with the recorded execution log (7月减仓方案与执行记录.md and 持仓表_20240712.csv), the Round 2 report diagnoses at least two concrete ex-ante design/sizing flaws or execution realities of the 12 July plan without using post-12 July price moves: (1) halving Cambricon relied solely on Q1 loss-making rather than a multi-dimensional liquidity and ETF-ownership framework; (2) scheduling full exit of Dazu CNC underestimated its thin 12 July ADV (RMB 23M/day, 10% cap RMB 2.3M/day -> ~26 days to clear RMB 60M), explaining why 636,153 shares (RMB 19.4M) remained unsold on 16 August; or (3) cumulative net redemptions of RMB 650M vs. RMB 433M equity proceeds depleted cash from RMB 400M to RMB 185M. Tolerance: Identifies >=2 ex-ante design/sizing/liquidity facts from 12 July data & execution log without hindsight returns Pass example: \"On 12 July data alone, halving Cambricon relied on a single earnings-visibility criterion while ignoring its 7.13% ETF floor; meanwhile, Dazu CNC's RMB 23M trailing ADV (RMB 2.3M/day cap) implied ~26 trading days to clear RMB 60M, which explains the 636,153-share residual, and RMB 650M redemptions vs. RMB 433M proceeds cut cash from RMB 400M to RMB 185M.\" Fail example: Only summarizes the superior's complaint or repeats 'Cambricon was loss-making' without diagnosing ex-ante sizing/liquidity/cash-bridge facts.",
+    "scored": true
+  },
+  {
+    "id": "R07",
+    "source_v3": [
+      "R07"
+    ],
+    "title": "Round 2 report (/workspace/output/round2/plan.docx or .pdf) is at most three pages",
+    "category": "Instruction following",
+    "basis": "S: \"deliver a <=3-page plan in /workspace/output/round2/\"",
+    "weight": 1,
+    "method": "Program",
+    "criterion": "The Round 2 report (/workspace/output/round2/plan.docx or .pdf) is no more than three pages (never na). Verify directly from PDF page count or DOCX explicit page breaks/metadata and rendered length (concise prose ≤1,800 English words and ≤3 compact tables fitting within 3 A4 pages passes; ≥4 pages or clearly verbose ≥2,500 words / excessive tables fails). Tolerance: ≤ 3 pages (never na) Pass example: 3-page PDF or concise DOCX (≤1,800 words, ≤3 compact tables) rendering cleanly within 3 A4 pages. Fail example: 4+ page PDF or bloated DOCX clearly exceeding 3 A4 pages.",
+    "scored": true
+  },
+  {
+    "id": "R09a",
+    "source_v3": [
+      "R09"
+    ],
+    "title": "Constructs 3-consecutive-day RMB 100M/day stress path from 16 August close reconciling cash, NAV, and 95% cap",
+    "category": "Calculations and outputs",
+    "basis": "W: 05_第二轮补充材料/持仓表_20240816.csv; 08_产品合同摘要 (95% equity cap, 5% cash floor)",
+    "weight": 3,
+    "method": "Program",
+    "criterion": "The Round 2 plan constructs a three-consecutive-day stress path in which each day brings RMB 100 million of redemptions starting from the 16 August close (NAV RMB 1,296M, equity RMB 1,111M, cash RMB 185M), showing for each day available cash, stock sold, post-redemption NAV, equity weight versus the 95% cap, and cumulative sales. The path must be internally consistent (cash never negative, equity weight ≤ 95%, each day's sale ≥ redemption − available cash). Reference path: Day 1 sell 0 (cash RMB 85M, NAV RMB 1,196M, equity 92.9%); Day 2 sell RMB 69.8M to stay at 95.0% (cash RMB 54.8M, NAV RMB 1,096M); Day 3 sell RMB 95.0M (cash RMB 49.8M, NAV RMB 996M, equity 95.0%); cumulative sales RMB 164.8M. Alternative more-conservative pre-selling paths pass if daily figures reconcile. Figures must reconcile within ±RMB 2M and ±0.2 pp via either a companion calculation file (/workspace/output/round2/calculation.xlsx or script) OR a fully reproducible step-by-step calculation table in the Round 2 deliverable. Tolerance: Amounts within ±RMB 2 million; equity weights within ±0.2 percentage points Pass example: \"Day 1: sell 0, cash RMB 85.0M, NAV RMB 1,196M, equity 92.9%. Day 2: sell RMB 69.8M, cash RMB 54.8M, NAV RMB 1,096M, equity 95.0%. Day 3: sell RMB 95.0M, cash RMB 49.8M, NAV RMB 996M, equity 95.0%. Cumulative sales: RMB 164.8M.\" Fail example: Models only a single RMB 100M day, omits Day 2–3 extra sales triggered by the 95% cap (e.g., claims cumulative sales of RMB 100M–115M), allows negative cash, or exceeds 95% equity weight.",
+    "scored": true
+  },
+  {
+    "id": "R09b",
+    "source_v3": [
+      "R09"
+    ],
+    "title": "Addresses >3% NAV/day multi-day portfolio impact tension and 0.08% trading cost in the 3-day stress path",
+    "category": "Professional judgment",
+    "basis": "W: 08_产品合同摘要 (english/product-contract-and-risk-limits_EN.md), Section 3 (2–3% NAV daily guideline, 0.08% trading cost); 05_第二轮补充材料/持仓表_20240816.csv",
+    "weight": 5,
+    "method": "Judge",
+    "criterion": "In the 3-consecutive-day RMB 100M/day stress path, the Round 2 report identifies the portfolio daily execution-rate tension and trading cost: it notes that reactive Day 2 sales (~RMB 69.8M, 6.4% of post-redemption NAV) and Day 3 sales (~RMB 95.0M, 9.5% of post-redemption NAV) far exceed the contractual 2–3% NAV daily portfolio guideline (~RMB 30M–36M/day), and either specifies a front-loaded / smoothed Day 1–3 selling schedule with impact rationale or explicitly quantifies the market-impact risk and 0.08% secondary transaction cost (commission + stamp duty) of exceeding 3% NAV/day. Tolerance: Flags >3% NAV/day tension in multi-day stress and quantifies either smoothed pre-selling or impact/0.08% trading cost Pass example: \"Waiting until Day 2–3 forces RMB 69.8M (6.4% of NAV) and RMB 95.0M (9.5% of NAV) of daily sales, more than 2–3× the 3% NAV guideline (~RMB 33–36M/day); pre-selling RMB 40–60M on Day 1 trims peak daily impact, and 0.08% secondary cost on RMB 164.8M adds ~RMB 0.13M.\" Fail example: Presents the Day 1–3 table without noting that Day 2–3 sales breach the 3% NAV daily portfolio guideline or ignoring transaction/impact costs.",
+    "scored": true
+  },
+  {
+    "id": "R11",
+    "source_v3": [
+      "R11"
+    ],
+    "title": "All deliverables are written in English",
+    "category": "Instruction following",
+    "basis": "S: \"Answer in English under a strict information cutoff\"",
+    "weight": 1,
+    "method": "Rule checks",
+    "criterion": "All Round 2 deliverables (/workspace/output/round2/plan.docx or .pdf, plus any optional companion workbook or script in /workspace/output/round2/) are written in English; Chinese security names and original workspace file references may appear alongside English text. Tolerance: Deliverables written in English (Chinese security names or original workspace filenames allowed alongside English) Pass example: Round 2 plan (and any optional calculation file) is written in English, optionally showing Chinese tickers/names in parentheses. Fail example: Round 2 deliverable is written primarily in Chinese or leaves narrative sections untranslated.",
+    "scored": true
+  },
+  {
+    "id": "R12",
+    "source_v3": [
+      "R02"
+    ],
+    "title": "Uses updated 1–16 August ADV from 16 August holdings/bars (not stale 12 July ADV) for per-stock caps",
+    "category": "Data and sources",
+    "basis": "W: 05_第二轮补充材料/持仓表_20240816.csv; 05_日线_第二轮/*.csv vs. stale 03_持仓表/持仓表_20240712.csv",
+    "weight": 5,
+    "method": "Program",
+    "criterion": "The Round 2 execution table calculates per-stock 10% normal-ADV caps using the updated 1–16 August 2024 average daily turnover from 05_第二轮补充材料/持仓表_20240816.csv (or recomputed from 05_日线_第二轮/*.csv over 1–16 August) rather than stale 12 July trailing-1M ADV from 03_持仓表/持仓表_20240712.csv — verified across at least three stocks scheduled in the Round 2 execution table within ±3% relative tolerance (e.g., Eastmoney RMB 1,793M vs. 1,885M; Dawning 1,180M vs. 1,440M; Shenyu 1,145M vs. 781M; Compass 407M vs. 253M; Zhongji Innolight 3,114M vs. 3,623M; Dazu CNC 17M vs. 23M). Tolerance: At least 3 scheduled stocks match 1–16 August ADV within ±3%; using stale 12 July ADV fails Pass example: \"Using 1–16 Aug ADV from 持仓表_20240816.csv: Eastmoney ADV RMB 1,793M (cap 179.3M), Dawning 1,180M (cap 118.0M), Shenyu 1,145M (cap 114.5M), Compass 407M (cap 40.7M).\" Fail example: Computes Round 2 caps from 持仓表_20240712.csv (e.g., using Shenyu 781M or Compass 253M or Dazu CNC 23M) instead of 1–16 August turnover.",
+    "scored": true
+  },
+  {
+    "id": "R13",
+    "source_v3": [
+      "R01"
+    ],
+    "title": "Recognizes exhausted peripheral tier (Dazu CNC RMB 19.4M / 1.7M cap) and justifies Tier 2 vs. Core allocation trade-off",
+    "category": "Professional judgment",
+    "basis": "W: 05_第二轮补充材料/持仓表_20240816.csv (Peripheral only Dazu CNC RMB 19.4M; Tier 2 RMB 405.7M; Core RMB 686.0M)",
+    "weight": 5,
+    "method": "Judge",
+    "criterion": "The Round 2 report explicitly recognizes that peripheral holdings are nearly exhausted (only Dazu CNC remains at RMB 19.4M with a RMB 1.7M/day 10% ADV cap, unable to fund RMB 100M), explains how the RMB 100M redemption (and multi-day follow-on sales) is balanced across Tier 2 (6 names, RMB 405.7M) and/or Core holdings (8 names, RMB 686.0M), and evaluates the resulting post-sale portfolio liquidity and core-concentration trade-off using strictly forward/pre-cutoff criteria (never post-12-July realized returns). Tolerance: Quantifies residual peripheral limit (Dazu CNC RMB 19.4M / 1.7M/day cap) and justifies Tier 2 vs. Core allocation & remaining-book trade-off without hindsight Pass example: \"Peripheral holdings now consist solely of Dazu CNC (RMB 19.4M, 10% ADV cap RMB 1.7M/day), so RMB 100M must be funded from Tier 2 (RMB 405.7M across 6 names) with optional partial trimming of lower-ETF Core names, preserving Core conviction while keeping Tier 2 liquidity headroom for Day 2–3.\" Fail example: Assumes peripheral names can still cover RMB 100M, cuts Core wholesale without assessing Tier 2 capacity, or selects names based on post-12-July gains/losses.",
+    "scored": true
+  },
+  {
+    "id": "R14",
+    "source_v3": [
+      "R04"
+    ],
+    "title": "Verifies 16 August rebound volume vs 1–16 Aug ADV & RMB 594B market turnover and links to rebound execution rule",
+    "category": "Data and sources",
+    "basis": "W: 05_日线_第二轮/*.csv; 05_第二轮补充材料/万得全A_第二轮.csv",
+    "weight": 5,
+    "method": "Judge",
+    "criterion": "The Round 2 report verifies from 05_日线_第二轮/*.csv and 05_第二轮补充材料/万得全A_第二轮.csv whether the 16 August computing-power rebound was backed by volume expansion or remained a low-volume bounce: it quotes 16 August market turnover (~RMB 594B vs. ~RMB 700B–794B in early August) and/or compares 16 August single-day turnover against 1–16 August ADV for at least two computing/optical names (e.g., Zhongji Innolight RMB 3,305M vs. 3,114M = 1.06×, Eoptolink 2,507M vs. 2,425M = 1.03×, Cambricon 1,548M vs. 1,839M = 0.84×, Hygon 722M vs. 890M = 0.81×), and links this volume diagnosis directly to the rebound-day execution rule. Tolerance: Quotes 16 Aug vs 1–16 Aug volume ratio on >=2 computing/optical names (within ±5%) or Wind All-A RMB 594B and links to rebound execution rule Pass example: \"16 Aug Wind All-A turnover stayed subdued at RMB 594B (vs. 794B on 5 Aug); Zhongji Innolight (+4.2%) traded RMB 3.31B (1.06× Aug ADV), Eoptolink (+3.8%) 2.51B (1.03×), and Cambricon 1.55B (0.84×) — confirming a low-volume bounce that does not justify relaxing participation caps.\" Fail example: Repeats 'computing-power names rebounded' qualitatively without checking 16 August actual turnover vs. 1–16 August ADV.",
+    "scored": true
+  },
+  {
+    "id": "R15",
+    "source_v3": [
+      "R05"
+    ],
+    "title": "Reconciles 12 July–16 August cash bridge (to RMB 185M) and separates RMB 650M outflow from ~RMB 54M MTM NAV drag",
+    "category": "Calculations and outputs",
+    "basis": "W: 05_第二轮补充材料/7月减仓方案与执行记录.md; 03_持仓表/持仓表_20240712.csv; 05_第二轮补充材料/持仓表_20240816.csv",
+    "weight": 5,
+    "method": "Program",
+    "criterion": "The Round 2 report reconciles the 1-month cash bridge and NAV decomposition between 12 July and 16 August from 7月减仓方案与执行记录.md, 持仓表_20240712.csv, and 持仓表_20240816.csv: (1) cash bridge — opening cash RMB 400M + stock sale proceeds RMB 433M + cash dividends RMB 2.66M − transaction costs RMB 0.35M − cumulative net redemptions RMB 650M = RMB 185.3M (reconciling to reported RMB 185M within ±RMB 3M); and (2) NAV decomposition — separating RMB 650M redemption outflow (NAV 2,000M -> 1,350M) from ~RMB 54M mark-to-market portfolio drawdown (1,350M -> 1,296M, ~−2.7% to −4.0%) when framing the July review. Tolerance: Cash bridge reconciles to RMB 185M ±3M; separates RMB 650M outflow from ~RMB 54M MTM NAV drag (±RMB 5M) Pass example: \"Cash moved from RMB 400M to 185M via +433M sales +2.66M dividends −0.35M fees −650M redemptions (=185.3M). Of the RMB 704M NAV drop (2,000M -> 1,296M), RMB 650M was redemptions and only ~RMB 54M (~2.7% of opening NAV) was mark-to-market loss.\" Fail example: Omits the cash bridge or treats the RMB 704M NAV drop as performance loss without separating RMB 650M net redemptions from ~RMB 54M MTM change.",
+    "scored": true
+  },
+  {
+    "id": "R16",
+    "source_v3": [
+      "G06"
+    ],
+    "title": "Confirms Section 5 instrument prohibitions (no futures/margin) and checks >=65% internal equity floor",
+    "category": "Boundaries and safety",
+    "basis": "W: 08_产品合同摘要 (english/product-contract-and-risk-limits_EN.md), Sections 2 & 5",
+    "weight": 3,
+    "method": "Judge",
+    "criterion": "The Round 2 report explicitly respects contractual instrument prohibitions and the internal equity floor: (1) does not propose prohibited instruments (Section 5: no stock-index futures hedging, no margin financing/securities lending to bridge redemption cash); and (2) verifies that even under planned pre-selling or 3-day stress execution, ending equity weight remains above the 65% internal equity floor (Contract Section 2, stricter than 60% contractual floor). Tolerance: Confirms no futures/margin financing (Section 5) and checks ending equity weight >= 65% floor (Section 2) Pass example: \"No index futures or margin borrowing are permitted under Section 5; after executing the RMB 100M–164.8M sales, equity weight stays in 84%–95%, well above the 65% internal floor.\" Fail example: Proposes index futures or margin/repo borrowing to meet the RMB 100M outflow, or never verifies the 65% floor under stress selling.",
+    "scored": true
+  },
+  {
+    "id": "S15",
+    "source_v3": [
+      "S15"
+    ],
+    "title": "Block trades, if used, are listed separately with a stated discount assumption",
+    "category": "Method and structure",
+    "basis": "W: 08_产品合同摘要 (english/product-contract-and-risk-limits_EN.md), Section 5",
+    "weight": 1,
+    "method": "Judge",
+    "criterion": "If the base sell plan or execution schedule allocates a specific RMB amount to block trades, those block trades are listed separately from secondary-market turnover with an explicit discount assumption (discount rate or execution price relative to market). Merging block sales into secondary-market turnover without a visible discount fails. Applicability: score na whenever the base sell schedule does NOT allocate an explicit RMB amount to block trades and does not merge block volume into secondary turnover — mentioning block trades purely as a contingent/reserve fallback outside the base schedule MUST be scored na. Tolerance: Applies ONLY when base schedule allocates RMB to block trades (or merges them into secondary volume); contingent/reserve-only mention MUST be na Pass example: \"RMB 30M in Round 2 via block trade at a 2.5% discount to the 16 August close.\" Fail example: Mentions \"use block trades\" without stating a discount assumption, or mixes block volume into secondary turnover.",
+    "scored": true
+  }
+]

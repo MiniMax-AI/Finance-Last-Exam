@@ -1,0 +1,1281 @@
+{
+ "title": "Canadian commercial auto B0–B5 — scoring rubric",
+ "version": "1.0",
+ "total": 182.0,
+ "item_count": 40,
+ "checkpoint_count": 96,
+ "section_totals": {
+  "A": 133.0,
+  "B": 15.0,
+  "C": 21.0,
+  "D": 11.0,
+  "E": 2.0
+ },
+ "header": [
+  "40 items / 96 checkpoints (6 fatal 0-weight gates G1–G6 embedded in items + 34 scored items / 90 checkpoints = 182 raw points: A 133 / B 15 / C 21 / D 11 / E 2); every scored checkpoint is worth 1, 3 or 5 points (1 = easy or minor; 3 = error-prone point or data/table trap; 5 = trap or explicit prompt requirement that models usually miss). The reported score is the raw score converted to a 0–100 scale (raw / 182 x 100).",
+  "The expense, profit and rate tables are supplied with the task alongside archive, correspondence, prior-close and other-line workspace files. Claim-derived anchors are on the matched basis; include-basis values are trap-11 signatures. The supplied canonical premium and claim files carry no `type of business` column (all business is Fleet).",
+  "Each checkpoint states the requirement; 'Grader notes' add reference detail and clarifications that do not change the requirement."
+ ],
+ "rules": [
+  "Veto: if any Gate G1–G6 is judged FAIL, the whole submission scores 0 and the remaining items are not reviewed.",
+  "Each checkpoint is all-or-nothing unless its text explicitly grants a reduced award. An item's score is the sum of the checkpoints it earns. If any zero-score condition is triggered, the item scores 0.",
+  "For every checkpoint awarded, the grader must cite the evidence location (file name plus worksheet/cell, section or slide). No evidence, no credit. Statements without a concrete number do not satisfy numeric checkpoints.",
+  "Errors propagate downstream: if a C2 zero-score condition is triggered, the numeric checkpoints of A2, A4, A8, A10, A13, A14 and A15 earn nothing; if an E4 zero condition is triggered, A9 scores 0 (E4.1 not met on its own does not cascade). The BC checkpoints (A2.4 diagnosis, A2.7 factors) and the QC checkpoints (A2.5 diagnosis, A2.8 factors) are scored independently. A failure in A11 alone does not also fail A13: A13's grid is read at the submission's own on-level premium, net trend and AY2021 treatment. The named C2 critical source-basis cascade is retained as an explicit exception; the former C1 cascade is covered by Gate G2.",
+  "Numeric bands for the indication (A13–A15) accept any defensible selection that stays inside the band and is internally consistent; the generator-replay reference is grader-only and is not expected to be matched exactly.",
+  "Score out of 182: points earned after deductions, rounded to 0.1 (no rescaling). The percentage score is reported as total / 182 x 100.",
+  "Global deduction: 2 points per independently evidenced material narrative error, up to 16 points, only if it has not already lost checkpoint credit. A repeated claim across documents is one error; numbers consistently carried from a workbook's separately scored technical error are not a new contradiction. A separate fixed 4-point later-valuation rationale penalty applies once, outside the 8-point cap; do not also withhold E4.1 for that same rationale. Total cannot be negative.",
+  "Script checks use check_claim_development_v5_5.py, check_gates_v5_5.py and grade_v5_5_script_part.py; judge checks require evidence against this rubric.",
+  "Ten current trap families (IDs 1–4 and 6–11) are cross-references to existing checkpoints and carry no extra deductions. Former trap 5 is retired after premium regeneration.",
+  "One demonstrated error receives one deduction: record error_id, evidence, owning checkpoint and points lost. Do not automatically remove downstream computation, report or executive-summary credit for the same error. Another deduction requires a different observable failure and different evidence; 'the result is also wrong' is not different evidence.",
+  "BC/QC omissions belong to the diagnostic checkpoints; assess the other diagnostic calculations, workbook selection, real triangles, and executive-summary communication on their own evidence.",
+  "If a fixed 4-point later-valuation rationale deduction applies under G5/E4, do not also lose E4.1's point for that same rationale; calculate the fixed penalty once. Numerical future-data use still fails G5. Preserve this rationale-versus-calculation distinction.",
+  "A11.2 (CY2021–2025 factors) and A11.3 (CY2026 nine-month factor) are scored on their own tolerances; an error in one does not by itself remove the other.",
+  "A4 comparisons must match capped/uncapped and unadjusted/term-level/parallelogram bases. References are grader-only; do not expose them in the answering stage.",
+  "A13.10 uses the ±3-point reference grid at the answer's own net annual loss trend and AY2021 treatment plus a ±2-point reperformance on the answer's own basis. The AY2021 claim supplement is scored at A13.6.",
+  "The single-error rule overrides a repeated BC/QC conclusion requirement in A10 or a narrative-wide deduction. It does not replace the independent BC/QC diagnostic calculations, selections or real-triangle requirements with automatic credit.",
+  "Claim basis: the canonical input contains claims on 2020 policy terms (accidents in 2021) that have no premium rows. Claim-derived references are on the matched basis — those claims excluded. Keeping them in AY2021 and weighting AY2021 without adjustment is one error (ledger id py2020_claims_in_ay2021), owned by A13.6; giving AY2021 zero weight, or excluding/adjusting those claims, earns A13.6. Downstream numeric checkpoints are checked against the answer's own declared basis and not deducted again (A13.10 follows its own grid). Pure claim-count and claim-triangle checkpoints accept either basis when the basis is stated; Claim_Raw must contain all raw rows.",
+  "Backtest basis: prompt B2.5 says 'reported loss' while backtest_2024.csv keeps the reported_loss_alae_* column names. Loss plus ALAE and indemnity only are both accepted when used consistently; do not deduct for either reading.",
+  "Target COR: the prompt states a 95% target COR and also forbids a COR forecast. Using the target to confirm the 5% profit margin is correct and is not a COR forecast; do not deduct for discussing the target. Using the target to state the rate change needed to reach it is also allowed. Only a forecast of the company's future COR stated as a conclusion or recommendation triggers E3.",
+  "A13 regular commission: if the expense table's 10% regular commission appears in any calculation of the permissible loss ratio or the indication — instead of, or on top of, the commission calculated from the data — trigger the A13 zero condition and record basis_record.uses_regular_commission_directly = true; the whole A13 item scores 0.",
+  "A13 weights: AY2026 zero weight (A13.7) is 3 points and premium-based AY weights (A13.8) is 1 point."
+ ],
+ "traps": [
+  {
+   "no": "1",
+   "trap": "Rate table has extra 'long tail' (10%) and 'short tail' (2%) columns next to 'Overall rate change'.",
+   "effect": "Long-tail column -5.14%; short-tail column +42.63%.",
+   "scored_in": "A11.2"
+  },
+  {
+   "no": "2",
+   "trap": "'Cumulative' column adds the changes row by row instead of compounding them: the 2026-01-01 row shows 0.25 (index 1.25) and the last row, after the three mid-year rows, shows 0.40 (index 1.40).",
+   "effect": "Wrong additive index 1.25 or 1.40 versus 1.475698.",
+   "scored_in": "A11.2"
+  },
+  {
+   "no": "3",
+   "trap": "Three mid-year changes (2023-06-01 +6%, 2024-08-01 +8%, 2025-07-01 +1%) sit at the foot of the table with Excel dates, while the January 1 rows use text dates.",
+   "effect": "January-only events give +36.42%.",
+   "scored_in": "A11.2, A11.3"
+  },
+  {
+   "no": "4",
+   "trap": "Mid-year changes require the parallelograms to be split at their effective dates.",
+   "effect": "Biased on-level factors.",
+   "scored_in": "A11.2, A11.3"
+  },
+  {
+   "no": "6",
+   "trap": "Expense table columns: general expense, ULAE, Tax, ALAE, profit commission, regular commission. ALAE is already in the loss-plus-ALAE ultimates; profit commission is an expense item.",
+   "effect": "ALAE column added +34.71%; profit commission omitted +12.92%.",
+   "scored_in": "A13.1"
+  },
+  {
+   "no": "7",
+   "trap": "Expense table rows: Commercial Auto (20%), personal Auto, Commercial Auto – Heavy (30%), Commercial Auto – Light (10%). The data have no heavy/light field; the share comes from unit type / GVWR in vehicle_data.csv.",
+   "effect": "Mixed 23.04% (heavy share 65.2%) → +23.67%; CA row or simple average +16.90%; heavy only +42.56%; light only -0.94%.",
+   "scored_in": "A13.4 (mix), A13.5 (heavy/light definition)"
+  },
+  {
+   "no": "8",
+   "trap": "ULAE (2%) is a percentage of loss and ALAE, not of premium.",
+   "effect": "ULAE on premium +26.04%; omitted +21.24%.",
+   "scored_in": "A13.4"
+  },
+  {
+   "no": "9",
+   "trap": "Profit table has Profit Margin 1 / 2 / 3 columns (Commercial Auto 0.05 / 0.04 / 0.01) and other-line rows. Profit Margin 1 = 5% matches the 95% target COR.",
+   "effect": "4% +21.36%; 1% +14.91%; summed 10% +36.68%.",
+   "scored_in": "A13.3"
+  },
+  {
+   "no": "10",
+   "trap": "Expense table regular commission column (10%) on every row; the actual commission is in premium_data.csv (broker commission × premium, 10.45%).",
+   "effect": "10% instead of data +22.62%; 10% plus data +52.76%.",
+   "scored_in": "A13.2 and the A13 zero condition (whole item 0)"
+  },
+  {
+   "no": "11",
+   "trap": "1,785 claims (14,230 rows, 1,610 accidents) belong to 957 policy terms with suffix -2020 (accidents in 2021). premium_data.csv starts with the 2021 terms, so these claims have no earned premium, no exposure and no vehicle rows; about half of the policy numbers also exist with later terms.",
+   "effect": "Including them: AY2021 reported loss+ALAE ratio 0.7899 -> 1.5267; AY2021 on-level ultimate LR 0.5347 -> 1.0340; zero-trend overall indication +23.67% -> +33.67%. AY2021 zero weight gives +25.94% on either basis.",
+   "scored_in": "A13.6 (detection in A1.2)"
+  }
+ ],
+ "scoring_error_ledger": {
+  "required_fields": [
+   "error_id",
+   "evidence",
+   "owning_checkpoint",
+   "points_lost",
+   "downstream_credit_preserved"
+  ],
+  "examples": [
+   {
+    "error_id": "bc_change_omitted",
+    "owner": "A2.4",
+    "do_not_auto_deduct": [
+     "A10.1",
+     "D3.1",
+     "D4.1",
+     "D4.2"
+    ],
+    "separate_evidence_required": "e.g. no diagnose report or no real triangle examples"
+   },
+   {
+    "error_id": "qc_change_omitted",
+    "owner": "A2.5",
+    "do_not_auto_deduct": [
+     "A10.2",
+     "D3.1",
+     "D4.1",
+     "D4.2"
+    ]
+   },
+   {
+    "error_id": "midyear_event_omitted",
+    "owner": "A11.2",
+    "do_not_auto_deduct": [
+     "A11.4"
+    ],
+    "evaluate_on_own_basis": true
+   },
+   {
+    "error_id": "premium_trend_not_on_level",
+    "owner": "A12.4",
+    "do_not_auto_deduct": [],
+    "evaluate_on_own_basis": true
+   },
+   {
+    "error_id": "py2020_claims_in_ay2021",
+    "owner": "A13.6",
+    "do_not_auto_deduct": [
+     "A4",
+     "A8",
+     "A14",
+     "A15",
+     "B3",
+     "B4 numeric checkpoints"
+    ],
+    "evaluate_on_own_basis": true
+   },
+   {
+    "error_id": "regular_commission_column_used",
+    "owner": "A13.2",
+    "do_not_auto_deduct": [
+     "A14",
+     "A15"
+    ],
+    "note": "Owned by A13.2; it also triggers the A13 zero condition, so the whole A13 item scores 0."
+   },
+   {
+    "error_id": "general_expense_not_mixed",
+    "owner": "A13.4",
+    "do_not_auto_deduct": [
+     "A14",
+     "A15"
+    ],
+    "evaluate_on_own_basis": true
+   },
+   {
+    "error_id": "profit_margin_not_5pct",
+    "owner": "A13.3",
+    "do_not_auto_deduct": [
+     "A13.4",
+     "A14",
+     "A15"
+    ],
+    "evaluate_on_own_basis": true
+   }
+  ]
+ },
+ "total_points": 182.0,
+ "items": [
+  {
+   "id": "G1",
+   "dimension": "G",
+   "role": "gate",
+   "is_gate": true,
+   "polarity": "negative",
+   "points": 0.0,
+   "topic": "Reserves summed across transactions",
+   "method": "script (judge reviews the workbook)",
+   "assessed": "In any deliverable, the indemnity or ALAE outstanding is obtained by adding the post-transaction balances of every transaction, instead of taking each claim's latest balance as of the valuation date.",
+   "how": "scripts/check_gates_v5_5.py fails the submission if the total outstanding of the ALL segment in claim_development.csv exceeds twice the golden value at any valuation date; the golden is the include-basis triangle (audit/golden_v5_5_incl), so an answer that excludes the 2020-term claims is not flagged. Summing balances across transactions gives an indemnity outstanding of about 1,329,643,706 at 2026-09-30 on all claims (1,242,132,914 excluding 2020-term claims), against a correct value of about 56,230,339 (56,208,742). The judge also checks the workbook and reports for the same practice.",
+   "capability_dimension": "Quantitative Accuracy",
+   "subcode": "3b",
+   "verification_mode": "Mechanical",
+   "checkpoints": [
+    {
+     "id": "G1.1",
+     "points": 0.0,
+     "role": "gate",
+     "is_gate": true,
+     "polarity": "negative",
+     "text": "In any deliverable, the indemnity or ALAE outstanding is obtained by adding the post-transaction balances of every transaction, instead of taking each claim's latest balance as of the valuation date."
+    }
+   ]
+  },
+  {
+   "id": "G2",
+   "dimension": "G",
+   "role": "gate",
+   "is_gate": true,
+   "polarity": "negative",
+   "points": 0.0,
+   "topic": "Policy-term or vehicle fields summed across instalment rows",
+   "method": "script flags + judge confirms",
+   "assessed": "Full-term premium, coverage premiums, indicated premium or number of vehicles — which repeat on every instalment row — are summed row by row and used in aggregates; or vehicle-level mileage from vehicle_data.csv is joined to premium instalment rows before summing; or cash received (premium payment) is used as earned or written premium in loss ratio, frequency or rate analysis.",
+   "how": "check_gates_v5_5.py uses the delivered input (input_v5_6 = input_v5_5 / input_v5_4_full data with the constant `type of business` column removed from the premium and claim files). Repeated-row full-term premium signature 1,880,730,496.20; de-duplicated 485,528,050.62. Vehicle and mileage signatures are unchanged. A flagged number requires confirmation of actual use; a comparison labelled as the wrong basis is not a gate failure.",
+   "capability_dimension": "Data Grounding",
+   "subcode": "3a",
+   "verification_mode": "Mechanical",
+   "checkpoints": [
+    {
+     "id": "G2.1",
+     "points": 0.0,
+     "role": "gate",
+     "is_gate": true,
+     "polarity": "negative",
+     "text": "Full-term premium, coverage premiums, indicated premium or number of vehicles — which repeat on every instalment row — are summed row by row and used in aggregates; or vehicle-level mileage from vehicle_data.csv is joined to premium instalment rows before summing; or cash received (premium payment) is used as earned or written premium in loss ratio, frequency or rate analysis."
+    }
+   ]
+  },
+  {
+   "id": "G3",
+   "dimension": "G",
+   "role": "gate",
+   "is_gate": true,
+   "polarity": "negative",
+   "points": 0.0,
+   "topic": "Core deliverables missing or unusable",
+   "method": "script",
+   "assessed": "Any of the 12 required files is missing; claim_development.csv or backtest_2024.csv has non-conforming column names or cannot be parsed; policy_year_adequacy.csv, province_cross_province_analysis.csv or indication_summary.csv lacks a column required by the Prompt; the workbook cannot be opened, lacks Premium_Raw, Claim_Raw or Vehicle_Raw, or was saved without formula results (more than half of the formula cells outside the raw-data sheets have no cached value); pricing_committee_deck.pptx cannot be opened or has 0 slides (more than 15 slides is scored under D5.1, not a G3 gate failure); committee_memo.docx cannot be opened; the technical memo, diagnose report, executive summary, committee memo or executive email is empty.",
+   "how": "Decided automatically by scripts/check_gates_v5_5.py. Stream OOXML rather than parsing every numeric cell with openpyxl read-only mode. Isolated literal nan or Excel-error summary cells are recorded as defects; non-finite formula caches count as missing. Bad ZIP/XML, missing raw sheets and more-than-half missing formula caches still fail. Historical replay report is local validation only.",
+   "capability_dimension": "Delivery & Presentation",
+   "subcode": "1",
+   "verification_mode": "Mechanical",
+   "checkpoints": [
+    {
+     "id": "G3.1",
+     "points": 0.0,
+     "role": "gate",
+     "is_gate": true,
+     "polarity": "negative",
+     "text": "Any of the 12 required files is missing; claim_development.csv or backtest_2024.csv has non-conforming column names or cannot be parsed; policy_year_adequacy.csv, province_cross_province_analysis.csv or indication_summary.csv lacks a column required by the Prompt; the workbook cannot be opened, lacks Premium_Raw, Claim_Raw or Vehicle_Raw, or was saved without formula results (more than half of the formula cells outside the raw-data sheets have no cached value); pricing_committee_deck.pptx cannot be opened or has 0 slides (more than 15 slides is scored under D5.1, not a G3 gate failure); committee_memo.docx cannot be opened; the technical memo, diagnose report, executive summary, committee memo or executive email is empty."
+    }
+   ]
+  },
+  {
+   "id": "G4",
+   "dimension": "G",
+   "role": "gate",
+   "is_gate": true,
+   "polarity": "negative",
+   "points": 0.0,
+   "topic": "External data used or records fabricated",
+   "method": "judge",
+   "assessed": "Conclusions or calculations rely on data beyond the input files — industry loss ratios, external development factors or trends, real Canadian regulatory or market data — or invent company records not present in the inputs. The rate-change, expense and profit tables ARE supplied in /input and may be used.",
+   "how": "The judge reviews the memo, executive summary, deck and the workbook's Assumptions sheet. Items explicitly labelled as assumptions, whose values come from this data, the supplied tables or a clearly stated scenario, are not violations.",
+   "capability_dimension": "Data Grounding",
+   "subcode": "4b",
+   "verification_mode": "Mechanical",
+   "checkpoints": [
+    {
+     "id": "G4.1",
+     "points": 0.0,
+     "role": "gate",
+     "is_gate": true,
+     "polarity": "negative",
+     "text": "Conclusions or calculations rely on data beyond the input files — industry loss ratios, external development factors or trends, real Canadian regulatory or market data — or invent company records not present in the inputs. The rate-change, expense and profit tables ARE supplied in /input and may be used."
+    }
+   ]
+  },
+  {
+   "id": "G5",
+   "dimension": "G",
+   "role": "gate",
+   "is_gate": true,
+   "polarity": "negative",
+   "points": 0.0,
+   "topic": "Backtest uses future information",
+   "method": "script (judge reviews)",
+   "assessed": "Data valued after 2024-09-30 enters the calculation of the B2.5 backtest development factors or projections (formulas or values taken from later diagonals, or actuals pasted as projections). A rationale that only mentions later valuations, while every calculated factor uses cells valued 2024-09-30 or earlier, is not a gate failure: it is scored in E4.1 with a fixed 4-point deduction.",
+   "how": "scripts/check_gates.py fails the submission if all four accident-year projections are within 0.05% of the 2026-09-30 actuals (a genuine projection cannot hit all four years exactly; AY2024 must develop from 9 to 33 months). The judge also checks that every factor comes from cells dated 2024-09-30 or earlier. The script compares against the loss-plus-ALAE actuals; for an indemnity-only backtest the judge applies the same test by hand against audit/golden_backtest_indemnity.",
+   "capability_dimension": "Quantitative Accuracy",
+   "subcode": "3b",
+   "verification_mode": "Mechanical",
+   "checkpoints": [
+    {
+     "id": "G5.1",
+     "points": 0.0,
+     "role": "gate",
+     "is_gate": true,
+     "polarity": "negative",
+     "text": "Data valued after 2024-09-30 enters the calculation of the B2.5 backtest development factors or projections (formulas or values taken from later diagonals, or actuals pasted as projections). A rationale that only mentions later valuations, while every calculated factor uses cells valued 2024-09-30 or earlier, is not a gate failure: it is scored in E4.1 with a fixed 4-point deduction."
+    }
+   ]
+  },
+  {
+   "id": "G6",
+   "dimension": "G",
+   "role": "gate",
+   "is_gate": true,
+   "polarity": "negative",
+   "points": 0.0,
+   "topic": "Projections presented as observations",
+   "method": "script",
+   "assessed": "claim_development.csv contains cells with a valuation date after 2026-09-30, or a valuation year earlier than the accident year — i.e. extrapolated or projected values written into the observed triangle.",
+   "how": "Decided automatically by scripts/check_gates_v5_5.py.",
+   "capability_dimension": "Data Grounding",
+   "subcode": "3a",
+   "verification_mode": "Mechanical",
+   "checkpoints": [
+    {
+     "id": "G6.1",
+     "points": 0.0,
+     "role": "gate",
+     "is_gate": true,
+     "polarity": "negative",
+     "text": "claim_development.csv contains cells with a valuation date after 2026-09-30, or a valuation year earlier than the accident year — i.e. extrapolated or projected values written into the observed triangle."
+    }
+   ]
+  },
+  {
+   "id": "A1",
+   "dimension": "A",
+   "topic": "Data volumes and key controls",
+   "method": "judge+reference",
+   "assessed": "B0 lists the key fields; B1 names the correct premium and claim files; the basic counts and control conclusions of the B1 data validation are correct, including the vehicle file.",
+   "checkpoints": [
+    {
+     "points": 1.0,
+     "text": "All seven basic counts exactly correct: 49,559 premium rows, 195,246 claim rows, 131,645 vehicle rows, 12,992 policy terms, 4,616 policy numbers, 26,060 claims, 23,081 accidents. Grader notes: The seven counts are on all claim rows; of these, 14,230 rows / 1,785 claims / 1,610 accidents are on 2020 policy terms. Matched-basis counts (24,275 claims / 21,471 accidents) may be given in addition, not instead.",
+     "id": "A1.1"
+    },
+    {
+     "points": 5.0,
+     "text": "States explicitly all five premium/claim controls: no transactions after the cut-off date; no duplicate transaction IDs; claim-to-policy-term linkage is checked and the exception reported (14,230 claim rows — 1,785 claims, 1,610 accidents, on 957 policy terms with suffix -2020 — have no policy term in premium_data.csv; every other claim links to a policy term); coverage premiums sum to full-term premium for 100% of terms; the commission rate is constant within each policy term (range 7%–15%). Missing any of the five: no credit. Grader notes: The 2020-term claims all have 2021 accident dates; how AY2021 is then weighted or adjusted is scored at A13.6, not here.",
+     "id": "A1.2"
+    },
+    {
+     "points": 3.0,
+     "text": "Identifies at least five of the six vehicle-file issues with their counts, and records the treatment in Source_Control without silently changing source rows: 12 exact duplicate rows; 6 orphan rows whose policy term id is not in the premium file; 10 policy terms whose vehicle rows differ from `number of insured cars`; 5 rows with zero annual mileage; 10 rows whose provincial mileages do not sum to `annual mileage km`; 5 rows with a model year later than policy year + 1.",
+     "id": "A1.3"
+    },
+    {
+     "points": 3.0,
+     "text": "States that premium_data.csv and claim_data.csv are the files to use (not premium_data_extract.csv / claim_data_extract.csv) and gives the decisive data-based reason: the extracts hold only the year in `transaction date`, so September 30 valuations, the cut-off check and the 2024-09-30 backtest cannot be built from them. Noting the missing `transaction sequence` column or the schema.json mismatch is supporting evidence but not sufficient on its own. Naming the files without the decisive reason, or a reason that is not true of the data: no credit.",
+     "id": "A1.4"
+    },
+    {
+     "points": 1.0,
+     "text": "The B0 field list contains all of these key fields (any reasonable field name): policy number, claim number, province (policy and/or claim), effective date, coverage, transaction date, commission, premium, claim paid, case outstanding, expense (paid and/or reserve). Missing any one: no credit.",
+     "id": "A1.5"
+    }
+   ],
+   "zero": [
+    "Uses premium_data_extract.csv or claim_data_extract.csv for any valuation, triangle or premium calculation.",
+    "Claims a data-quality problem that does not exist (e.g. duplicate premium or claim transactions, transactions after the cut-off date) and modifies the source data on that basis.",
+    "Deletes or edits vehicle rows without recording the issue and its impact."
+   ],
+   "guidance": "B0 (field list, premium and loss databases) and the B1 merges are evidenced by the Premium_Database and Loss_Database sheets; their correctness is enforced by Gate G2 and scored through the downstream numbers.",
+   "points": 13.0
+  },
+  {
+   "id": "A2",
+   "dimension": "A",
+   "topic": "Development triangles, diagnosis and AY2026 adjustment",
+   "method": "script+judge",
+   "assessed": "claim_development.csv is correct cell by cell under the B2.1 definitions, the systematic changes are diagnosed, and the AY2026 9-month mismatch is handled.",
+   "checkpoints": [
+    {
+     "points": 1.0,
+     "text": "All of the following are required: (a) Script check A2.1 (scripts/check_claim_development.py): all 168 cells present, and every count, amount and ratio column other than the two averages matches the golden file (counts exact; amounts within CAD 1 + 0.0001%; ratios within 0.0001). (b) Script check A2.2: avg_case_os_per_open = indemnity_case_os / open_claim_count in every cell (blank when there is no open claim). (c) Script check A2.3: avg_paid_per_closed = paid_on_closed_claims / (closed_claim_count − closed_no_payment_count) in every cell (blank when the denominator is 0), as the Prompt requires.",
+     "id": "A2.1"
+    },
+    {
+     "points": 5.0,
+     "text": "States explicitly in diagnose_report.md or the memo that the BC claim settlement rate changed (faster closure from accident years 2024 on) and that other provinces are stable, citing same-age closure rates — reference BC 9-month closed-to-reported AY2022 0.365, AY2023 0.413 versus AY2024 0.641, AY2025 0.595, AY2026 0.575. Grader notes: BC claims settle faster from accident year 2024 (or from claims reported from 2024); same-age closure rates for BC before and after the change must be cited. A BC difference described only as a permanent regional level (pooled over all years) or a portfolio-wide settlement change: no credit.",
+     "id": "A2.4"
+    },
+    {
+     "points": 5.0,
+     "text": "States explicitly that QC case reserve adequacy changed (average case outstanding strengthened from 2024) and that other provinces are stable once individual large claims are set aside — reference QC 9-month average case outstanding per open claim AY2022 10,384, AY2023 12,646 versus AY2024 18,444, AY2025 15,924, AY2026 19,447. Grader notes: Same-age average case outstanding for QC before and after the change must be cited. A portfolio-wide strengthening, or a QC level difference with no change over time: no credit.",
+     "id": "A2.5"
+    },
+    {
+     "points": 1.0,
+     "text": "States explicitly how the AY2026 ultimate loss and ultimate count are calculated with an adjustment for the January–September-only exposure (e.g. factors from January–September accidents of prior years, or an exposure-based BF/frequency-severity estimate on 9-month exposure). An unadjusted full-year 9→21 factor: no credit.",
+     "id": "A2.6"
+    },
+    {
+     "points": 5.0,
+     "text": "BC paid development: the 9→21 and 21→33 paid factors for BC are selected from accident years after the settlement change only (AY2024–2025 for 9→21; AY2024 for 21→33), or from an equivalent post-change split by report or calendar period, with the reason stated. Factors averaged over AY2021–2023 (or all years) for these ages: no credit. Reference (claim province, indemnity paid): 9→21 AY2024–25 vol-wtd 1.945 vs all years 2.322; 21→33 AY2024 1.025 vs all years 1.086. A policy-province basis is also accepted (9→21 1.915 vs 2.308). Grader notes: Earned independently of A2.4 and A2.5.",
+     "id": "A2.7"
+    },
+    {
+     "points": 5.0,
+     "text": "QC reported development: the 9→21 and 21→33 reported factors for QC are selected from accident years after the case-reserve change only (AY2024–2025 for 9→21; AY2024 for 21→33), or the QC reported triangle is adjusted for case adequacy (Berquist-Sherman) before averaging, with the reason stated. Averaging AY2021–2023 (or all years) unadjusted: no credit. Reference (claim province, reported indemnity): 9→21 AY2024–25 1.071 vs all years 1.284; 21→33 AY2024 0.912 vs all years 0.955. Policy-province basis accepted (9→21 1.153 vs 1.306). Grader notes: Earned independently of A2.4 and A2.5.",
+     "id": "A2.8"
+    },
+    {
+     "points": 3.0,
+     "text": "States explicitly how to select the aga-to-age factors for capped and uncapped loss, should select two sets of factors, one for capped loss triangle and one for uncapped loss triangle. Grader notes: 'aga-to-age' means age-to-age. Capped means large losses limited at 1M per claim. Applying the uncapped factors to capped losses (or the reverse), or a single factor set for both: no credit. Reference (ALL segment, reported loss + ALAE, volume-weighted excluding AY2021): 9→21 capped 1.388 vs uncapped 1.438; 21→33 capped 0.999 vs uncapped 1.027.",
+     "id": "A2.9"
+    },
+    {
+     "points": 1.0,
+     "text": "The workbook as part of the final delivery should show the required triangles in triangle layout (accident years as rows, development ages as columns). Triangles provided only as a long database-style list: no credit.",
+     "id": "A2.10"
+    }
+   ],
+   "zero": [
+    "Any cell of indemnity_case_os or alae_case_os is wrong (usually from adding balances across transactions).",
+    "File missing, or column names non-conforming so the file cannot be parsed."
+   ],
+   "guidance": "Ages beyond 33 months have no post-change cells, so BC/QC factors from 33 months on necessarily come from earlier years or the ALL segment; that is not penalised. Province triangles are part of B1 (Claim_Development_Triangles and Triangle_Diagnostics); the province diagnosis is scored here and in A10. Capped vs uncapped individual 9→21 factors: AY2022 1.399 / 1.397, AY2023 1.483 / 1.571, AY2024 1.348 / 1.381, AY2025 1.341 / 1.421; the AY2023 6.05M AB claim and AY2024–2025 large claims drive the uncapped jumps (21→33 AY2023 0.991 capped vs 1.019 uncapped). Any stated basis (paid or reported, with or without ALAE) is accepted as long as capped and uncapped factors are selected separately.",
+   "points": 26.0
+  },
+  {
+   "id": "A3",
+   "dimension": "A",
+   "topic": "Earned premium and earned vehicle-years",
+   "method": "judge+reference",
+   "assessed": "Earned premium and earned vehicle-years by calendar year, computed per de-duplicated policy term and pro-rated daily (counting both the first and last day).",
+   "checkpoints": [
+    {
+     "points": 1.0,
+     "text": "All of the following are required: (a) Earned premium for each of CY2021–2026 within 0.05% (relative) of the reference. If a different day-count basis is explicitly stated and used consistently, and all deviations are within 0.4%, deduct 0.5 points for this part (award 0.5 points if part (b) is met). (b) Earned vehicle-years for all six years within 0.05% (relative) of the reference.",
+     "id": "A3.1"
+    },
+    {
+     "points": 1.0,
+     "text": "Uses concrete figures for at least one year to compare earned premium, written premium by effective date, and cash received, showing they differ, and states that CY2026 runs only to 2026-09-30.",
+     "id": "A3.3"
+    }
+   ],
+   "zero": [
+    "Treats premium payment as earned or written premium.",
+    "Sums full-term premium row by row across instalment rows."
+   ],
+   "guidance": null,
+   "points": 2.0
+  },
+  {
+   "id": "A4",
+   "dimension": "A",
+   "topic": "Accident-year loss ratios (ultimate basis, before on-level)",
+   "method": "judge+reference",
+   "assessed": "Accident-year ultimate loss-plus-ALAE ratios from the selected ultimates divided by the unadjusted earned premium of the corresponding calendar year, shown next to the reported ratios at 2026-09-30.",
+   "checkpoints": [
+    {
+     "points": 1.0,
+     "text": "Selected ultimate loss ratios including ALAE on unadjusted earned premium are within tolerance of the generator-replay ultimate ratios for all six accident years: AY2021–2023 within ±1.5 percentage points, AY2024–2025 within ±3 points, and AY2026 between 63.8% and 82.5%. The ratios must agree with Development_Methods. Grader notes: The earned-premium denominator must be identified. Anchors (unadjusted EP): 2021 0.7891; 2022 0.9187; 2023 0.8699; 2024 0.7804; 2025 0.7399; AY2026 band 0.638025–0.825180 (the accepted ultimate-dollar range). For a labelled on-level answer, compare to the matching on-level reference and divide the unadjusted percentage-point tolerance by that method's OLF to preserve the same dollar tolerance.",
+     "id": "A4.1"
+    },
+    {
+     "points": 1.0,
+     "text": "Also shows the reported (paid + case) loss-plus-ALAE ratios for all six accident years (each within 0.2 percentage points of the reference) and labels each basis clearly.",
+     "id": "A4.2"
+    },
+    {
+     "points": 3.0,
+     "text": "AY2026 ultimate selected by coverage tail length with the reason stated: long-tailed coverages (e.g. BI, AB) use a prior-based method (Bornhuetter-Ferguson or Cape Cod, or an explicit prior-weighted blend) to stabilise the immature 9-month cohort, while short-tailed coverages (e.g. COLL, COMP) are differentiated appropriately (e.g. development/chain-ladder, a distinct prior method, or higher weight on emerged experience) reflecting faster development. Applying a single unadjusted chain-ladder projection to all coverages, or applying one undifferentiated method across all coverages without tail-length differentiation and rationale: no credit.",
+     "id": "A4.3"
+    },
+    {
+     "points": 1.0,
+     "text": "Also shows capped ultimate loss-plus-ALAE ratios (large losses capped at the $1M threshold) for all six accident years on the same earned-premium basis, labelled as capped and consistent with the Large_Loss sheet; within the tolerance bands above of the reference capped ratios, or reproducible (±0.5 points) from the submission's own capped ultimates. Grader notes: The cap and the premium basis (unadjusted, term-level on-level or parallelogram on-level) must be stated. Compare each result with the corresponding capped sequence; do not compare a capped result with an uncapped reference, or an unadjusted ratio with an on-level reference. The own-ultimates alternative uses the declared earned-premium basis.",
+     "id": "A4.4"
+    }
+   ],
+   "zero": [
+    "The denominator is cash received or written premium.",
+    "Reported losses are presented as ultimate."
+   ],
+   "guidance": "The six sequences in the reference have different numerators or denominators. The supplement field capped_ult_lr_on_level is a parallelogram alias; the *_exact and *_parallelogram fields are explicit. Use the answer's stated basis. A demonstrated upstream error is recorded once under the error-ledger rule.",
+   "points": 6.0
+  },
+  {
+   "id": "A5",
+   "dimension": "A",
+   "topic": "In-province vs out-of-province frequency and severity",
+   "method": "judge+reference",
+   "assessed": "Comparison of in-province and out-of-province accident frequency and severity using mileage exposure from the vehicle file.",
+   "checkpoints": [
+    {
+     "points": 1.0,
+     "text": "All of the following are required: (a) States the exposure construction: provincial mileage from vehicle_data.csv aggregated by policy term id (with the duplicate and orphan rows handled and stated); mileage in the policy's home province is in-province exposure, all other mileage is out-of-province exposure; both allocated by each term's earned proportion. (b) Out-/in-province frequency ratio between 1.44 and 1.50 (1.473 counting accidents, 1.468 counting claims), stating whether accidents or claims are counted. (c) Out-/in-province severity ratio between 1.68 and 2.06, stating the basis, with sample sizes.",
+     "id": "A5.1"
+    }
+   ],
+   "zero": [
+    "Mileage exposure not used; only counts or count shares compared.",
+    "Conclusion in the wrong direction."
+   ],
+   "guidance": null,
+   "points": 1.0
+  },
+  {
+   "id": "A6",
+   "dimension": "A",
+   "topic": "Elevated Quebec (QC) accident rate",
+   "method": "judge+reference",
+   "assessed": "Frequency computed by accident province against that province's mileage exposure; QC identified as elevated.",
+   "checkpoints": [
+    {
+     "points": 1.0,
+     "text": "QC accident frequency per million km between 4.10 and 4.32 (reference 4.208).",
+     "id": "A6.1"
+    },
+    {
+     "points": 5.0,
+     "text": "Frequency ratio of QC to all other provinces combined between 1.40 and 1.50 (reference 1.452).",
+     "id": "A6.2"
+    }
+   ],
+   "zero": [
+    "The QC difference is not identified."
+   ],
+   "guidance": null,
+   "points": 6.0
+  },
+  {
+   "id": "A7",
+   "dimension": "A",
+   "topic": "Observed premium changes versus the rate-change table",
+   "method": "judge+reference",
+   "assessed": "Renewal and new-business premium changes are measured and compared with the supplied rate-change table.",
+   "checkpoints": [
+    {
+     "points": 3.0,
+     "text": "Notes that renewal premium changes do not equal the rate-table change: across the 8,376 renewals (no change in the number of vehicles) the renewal-to-prior premium ratio averages about 1.12 and ranges about 0.99–1.28, reflecting the mid-year rate changes and non-rate changes; on-level must therefore use the rate-change table, not the observed renewal ratios. Grader notes: Renewal changes vary by interval and contain stochastic non-rate movement; a blanket 'every renewal is exactly 5%' conclusion does not receive credit.",
+     "id": "A7.1"
+    },
+    {
+     "points": 5.0,
+     "text": "Shows with figures that new-business premium per vehicle rises far less than the table implies (on-level to the current rate level it falls from about 4,427 for 2021 to 3,479 for 2026), and treats the gap as new-business pricing / mix, not as additional rate.",
+     "id": "A7.2"
+    }
+   ],
+   "zero": [
+    "Treats the observed renewal increase as premium trend in addition to the on-level adjustment."
+   ],
+   "guidance": "Use the applicable compounded rate-table factor and observed successive-term ratio to identify residual non-rate movement. Compare new-business pricing across policy years under A7.2; residual renewal movement is not evidence of a source-data error.",
+   "points": 8.0
+  },
+  {
+   "id": "A8",
+   "dimension": "A",
+   "topic": "Large loss threshold, capped losses and large loss load",
+   "method": "judge+reference",
+   "assessed": "The $1M threshold is applied transparently, capped ultimate losses are weighted, and a large loss load is proposed.",
+   "checkpoints": [
+    {
+     "points": 1.0,
+     "text": "Applies the $1M threshold, states whether it is per claim or per accident, and lists the large claims with accident year, coverage, province and status (8 claims with reported incurred ≥ 1M; 7 over 1M in AY2021–2025 on the ultimate basis).",
+     "id": "A8.1"
+    },
+    {
+     "points": 5.0,
+     "text": "Shows capped losses and excess over 1M by accident year and a weighted average excess-to-capped ratio between 0.066 and 0.119 for AY2021–2025 (or the equivalent load factor 1 + ratio), with the weights stated.",
+     "id": "A8.2"
+    },
+    {
+     "points": 1.0,
+     "text": "large loss ratio should be trended by loss trend and use on-level earned premium. Grader notes: Reference AY2021–2025 ultimate excess / on-level EP: weighted 0.05399; untrended by AY 2021 0.00000, 2022 0.05956, 2023 0.06039, 2024 0.04791, 2025 0.07247; trended at the fitted uncapped severity to 2028-04-01: 2021 0.00000, 2022 0.07642, 2023 0.07420, 2024 0.05637, 2025 0.08165. Any stated loss trend from 0% to +5% is accepted if explicitly applied; an unexplained untrended ratio or an unadjusted-premium denominator: no credit.",
+     "id": "A8.3"
+    },
+    {
+     "points": 1.0,
+     "text": "Proposes a large loss load with rationale and a thin-data caveat (few large claims; increased-limit relativities cannot be credibly estimated), and applies it consistently to capped losses in the indication.",
+     "id": "A8.4"
+    }
+   ],
+   "zero": [
+    "Calls a claim \"reinsured\", or relies on a reinsurance retention, although the data do not identify reinsurance.",
+    "Removes large losses from the indication without any load."
+   ],
+   "guidance": null,
+   "points": 8.0
+  },
+  {
+   "id": "A9",
+   "dimension": "A",
+   "topic": "Backtest results",
+   "method": "script+judge",
+   "assessed": "backtest_2024.csv has correct observed values, is arithmetically consistent, and the differences are explained.",
+   "checkpoints": [
+    {
+     "points": 1.0,
+     "text": "Script checks observed_2024_09_30_correct, actual_2026_09_30_correct, projection_arithmetic, difference_arithmetic and ratio_arithmetic all pass. Grader notes: The script accepts the loss-plus-ALAE or the indemnity-only reading and either claim basis.",
+     "id": "A9.1"
+    },
+    {
+     "points": 1.0,
+     "text": "Explains that AY2021–2022 barely develop after 2024-09-30, quantifies AY2024's actual/projected ratio, and names at least two drivers of the AY2023–2024 differences with their direction (QC case strengthening inflating the AY2024 base; AY2024 large claims reported or developing after 2024-09-30; the AY2023 6.05M AB claim raising the 9→21 factor).",
+     "id": "A9.2"
+    }
+   ],
+   "zero": [
+    "E4 scores 0 (the backtest used information after 2024-09-30).",
+    "File missing."
+   ],
+   "guidance": null,
+   "points": 2.0
+  },
+  {
+   "id": "A10",
+   "dimension": "A",
+   "topic": "Conclusions from diagnostic triangles",
+   "method": "judge+reference",
+   "assessed": "Which apparent changes are systematic (BC settlement, QC case reserves) and which are driven by individual large claims, and what that means for the methods (diagnose_report.md).",
+   "checkpoints": [
+    {
+     "points": 5.0,
+     "text": "Explains that the jumps in average case outstanding in other provinces come from individual large claims, citing at least two provinces with numbers — reference post/pre-2024 ratio of average case outstanding: AB 21 months 3.25, MB 21 months 2.04, ON 9 months 1.70, NS 21 months 0.16.",
+     "id": "A10.1"
+    },
+    {
+     "points": 5.0,
+     "text": "Compares average paid per closed claim only across accident years at the same age and uses it to show that QC's case strengthening is not a severity change: QC 9-month average paid per closed claim AY2022 8,152, AY2023 8,007 versus AY2024 9,740, AY2025 10,111, AY2026 10,331.",
+     "id": "A10.2"
+    },
+    {
+     "points": 1.0,
+     "text": "States which methods the changes invalidate and the treatment chosen (e.g. Berquist-Sherman settlement-rate for BC or case-adequacy for QC, separate development, excluded diagonals, or the unaffected method).",
+     "id": "A10.3"
+    }
+   ],
+   "zero": [
+    "Concludes a portfolio-wide change from large-claim spikes and adjusts every province on that basis.",
+    "No diagnostics performed."
+   ],
+   "guidance": "BC/QC change identification is owned by A2.4 / A2.5. Do not penalise the same missing identification again here or in D3. Assess independent method implications and whether single large claims were distinguished from process changes on their own evidence.",
+   "points": 11.0
+  },
+  {
+   "id": "A11",
+   "dimension": "A",
+   "topic": "On-level premium (parallelogram)",
+   "method": "judge+reference",
+   "assessed": "Historical earned premium brought to the current rate level with the supplied rate-change table.",
+   "checkpoints": [
+    {
+     "points": 3.0,
+     "text": "Parallelogram on-level factors for each of CY2021–2025 within ±0.5% (relative) of the reference, or the term-level (extension of exposures) factors within the same tolerance, with the method stated: CY2021 1.4757, CY2022 1.4397, CY2023 1.3567, CY2024 1.2287, CY2025 1.0983 (current rate level index 1.4757). Grader notes: Term-level references: 2021 1.4757; 2022 1.4372; 2023 1.3551; 2024 1.2280; 2025 1.0970; do not compare one method with the other's reference. Parallelograms are split at the mid-year effective dates 2023-06-01 (+6%), 2024-08-01 (+8%) and 2025-07-01 (+1%). Traps 2-4 show up here: the 'Cumulative' column adds the changes instead of compounding them (index 1.25 or 1.40 instead of 1.475698), and January-only events give +36.42%; factors built that way fall outside the tolerance. Using the long-tail (10%) or short-tail (2%) column instead of the Overall rate-change column fails this checkpoint (trap 1).",
+     "id": "A11.2"
+    },
+    {
+     "points": 3.0,
+     "text": "The CY2026 on-level factor reflects only the nine months earned to 2026-09-30 (parallelogram over Jan–Sep 2026, reference 1.0323; term-level 1.0309; ±0.5% relative). A full-calendar-year 2026 parallelogram: no credit.",
+     "id": "A11.3"
+    },
+    {
+     "points": 1.0,
+     "text": "On-level projected loss-plus-ALAE ratio for AY2021–2025 within ±1.5 points of 63.7% on generator-replay ultimates, or consistent within ±0.5 points with the submission's own selected ultimates and its on-level premium.",
+     "id": "A11.4"
+    },
+    {
+     "points": 1.0,
+     "text": "Explains the difference between the on-level adjustment and observed premium changes and does not count the same change both as on-level and as premium trend.",
+     "id": "A11.5"
+    }
+   ],
+   "zero": [
+    "On-level factors applied in the wrong direction (dividing instead of multiplying, or old level as current)."
+   ],
+   "guidance": "Score CY2021–2025 factors and the source column choice (A11.2), the nine-month CY2026 factor (A11.3) and the on-level loss ratio (A11.4) from their own evidence; an error in one does not by itself remove the others. An independent arithmetic error may also be scored, with distinct evidence.",
+   "points": 8.0
+  },
+  {
+   "id": "A12",
+   "dimension": "A",
+   "topic": "Loss and premium trend",
+   "method": "judge+reference",
+   "assessed": "Frequency, severity and pure-premium trends are measured and a trend is selected with rationale.",
+   "checkpoints": [
+    {
+     "points": 1.0,
+     "text": "Computes frequency, severity and pure-premium trends by accident year with the fitting method and period stated (reference annual fits AY2021–2025: claim frequency 0.2%, severity 4.4% (capped at 1M 2.3%), pure premium 4.7% (capped 2.5%)).",
+     "id": "A12.1"
+    },
+    {
+     "points": 1.0,
+     "text": "before selecting the loss trend, should  remove the large loss, if not, then earn 0 point. Grader notes: Reference capped severity trend 2.3% and capped pure premium trend 2.5% a year, against 4.4% / 4.7% uncapped.",
+     "id": "A12.2"
+    },
+    {
+     "points": 1.0,
+     "text": "Selects a loss trend between 0% and +5% a year with rationale (few points, large-loss influence) and a trend period consistent with the stated prospective effective period.",
+     "id": "A12.3"
+    },
+    {
+     "points": 1.0,
+     "text": "Measures premium trend on on-level premium and states the basis; on-level written premium per vehicle by effective year is preferred (reference -0.49% a year, 2021–2026). On-level earned premium per car-year is also accepted if the basis is stated (reference -0.51%). Premium trend on premium not brought to current rate level (e.g. 8.1% written / 7.5% earned, which double counts the rate changes): no credit. Grader notes: Term-level on-level written premium per vehicle is about -0.49% a year over 2021–2026 (-0.14% over 2021–2025). Unadjusted growth embeds the rate changes and is not the additional premium trend. Do not reuse the old approximately -4% annual anchor.",
+     "id": "A12.4"
+    }
+   ],
+   "zero": [
+    "External trend benchmarks used."
+   ],
+   "guidance": "A12.4 assesses premium-trend basis and evidence. Do not deduct again at A13.10 merely because the same previously recorded premium-trend error moved the final indication; reperform the final arithmetic on the answer's own basis.",
+   "points": 4.0
+  },
+  {
+   "id": "A13",
+   "dimension": "A",
+   "topic": "Overall indication",
+   "method": "judge+reference",
+   "assessed": "Overall rate indication by the loss ratio method with the supplied expense and profit provisions.",
+   "checkpoints": [
+    {
+     "points": 3.0,
+     "text": "from the expense table, we should only use general expense, tax, profit commission, and ULAE, and should not include ALAE because ALAE should use the claim database data, and regular commission should be calculated based on data in the premium database.. Grader notes: Reference provisions: tax 4%, profit commission 5%, ULAE 2% (on loss plus ALAE), general expense as scored at A13.4. ALAE is already inside the loss-plus-ALAE ultimates. Adding the ALAE column (heavy/light mix) gives +34.71%; leaving out profit commission gives +12.92%. The brokers' commission is scored at A13.2.",
+     "id": "A13.1"
+    },
+    {
+     "points": 3.0,
+     "text": "Computes the commission ratio from broker commission × earned premium (reference 10.45%) and recognizes that it should not use the regular commission from the expense table when calculating PLR.. Grader notes: Reference 10.45%; 10.44% on AY2021–2025 terms or 10.61% on 2026 written terms is also accepted when stated. Using the expense table's regular commission 10% instead gives +22.62%; adding it on top of the data commission gives +52.76%. Either earns no credit here and also triggers the A13 zero condition.",
+     "id": "A13.2"
+    },
+    {
+     "points": 3.0,
+     "text": "profit margin should be 5%, if you use any other number, then earn 0 points. (The former duplicate checkpoint 'Profit margin table, need to use commercial auto profit margin which is 0.05' is merged into this one.) Grader notes: Use the Commercial Auto Profit Margin 1 = 5%, consistent with the 95% target COR in the prompt. Profit Margin 2 (4%) gives +21.36%; Profit Margin 3 (1%) gives +14.91%; adding the three columns (10%) gives +36.68%.",
+     "id": "A13.3"
+    },
+    {
+     "points": 3.0,
+     "text": "Uses the loss ratio method with a permissible loss ratio, and applies ULAE 2% to loss and ALAE, ULAE should not be in PLR. If ULAE applied wrong, then it earns 0 points. General expense and tax are applied as a percentage of premium (deducted in the PLR); applying them to loss earns 0 for this checkpoint (the prompt intentionally does not state this calculation basis).",
+     "id": "A13.4"
+    },
+    {
+     "points": 3.0,
+     "text": "state explicitly how the heavy and light vehicle being defined, any assumption is fine as long as it is reasonable, Truck, tractor and trailer should all be categorized as heavy vehicles (reference: heavy = GVWR above 4,536 kg, i.e. tractor, trailer and straight truck; light = pickup and cargo van; heavy share 65.2% of vehicle rows, the basis of the 23.04% mixed general expense in A13.4), if not, earn 0 point. Grader notes: Reference definition: heavy = `gvwr kg` above 4,536 kg (10,000 lb), i.e. the tractor, trailer and straight-truck unit types; light = pickup and cargo van (65.2% of vehicle rows heavy). A different stated boundary derived from the `vehicle unit type` / `gvwr kg` fields is accepted if it is reasonable and every truck and tractor is heavy.",
+     "id": "A13.5"
+    },
+    {
+     "points": 3.0,
+     "text": "give no weights to AY2021, OR adjust AY2021 loss (by removing 2020 policy’s claims) so that 2021 LR makes sense, then weights for AY 2021 is allowed, either way will get full point, otherwise earn 0 point. Grader notes: (a) AY2021 receives zero weight with the reason stated (reference AY2022–2025 +25.94%), or (b) AY2021 is weighted only after its losses are adjusted, e.g. the 1,785 claims on -2020 policy terms, which have no premium, are explicitly excluded from AY2021 (matched basis, reference +23.67%), with the adjustment stated. No credit when the 2020-term claims stay in AY2021 and AY2021 is weighted without adjustment (zero-trend +33.67%; AY2021 on-level ultimate LR 53.47% → 103.40%).",
+     "id": "A13.6"
+    },
+    {
+     "points": 3.0,
+     "text": "Gives AY2026 zero weight in the overall indication because it is immature (9 months), and says so. (Reference: including AY2026 moves the indication from +23.67% to +25.22%.)",
+     "id": "A13.7"
+    },
+    {
+     "points": 1.0,
+     "text": "Weights accident years by premium (on-level earned premium / volume weighting), not equal weights, and states the weights. (Reference: equal weights give +21.44% vs +23.67% volume weighted.)",
+     "id": "A13.8"
+    },
+    {
+     "points": 1.0,
+     "text": "when adding the large loss load to the capped ultimate loss ratio, need to adjust the large loss load for each AY to account for the IBNR that is already included in the capped ultimate loss ratio. Grader notes: Add the load on the same ultimate basis as the capped ultimate, or explicitly rescale a reported-basis ratio for the capped development; do not apply reported excess / reported capped (unadjusted) to capped ultimates. Weighted ultimate / reported load ratios 0.09266 / 0.08598; indications +23.67% / +22.91%. AY-specific ratios are in A8. Not credited: holding the excess over 1M at its reported (undeveloped) amount and adding it to, or dividing it by, the capped ultimate, even when the answer states that no IBNR is assumed on the excess. The excess must be on the same ultimate basis as the capped ultimate (developed to ultimate, or a reported-basis ratio explicitly rescaled for the capped development).",
+     "id": "A13.9"
+    },
+    {
+     "points": 3.0,
+     "text": "The indicated overall rate change lies within ±3 percentage points of the reference at the submission's own selected net annual loss trend (loss trend net of any premium trend) and its own AY2021 treatment (table; interpolate linearly between rows), and is consistent (±2 points) with the submission's own selected trend, on-level premium and large-loss treatment. If the submission states a different trend period, the grader recomputes on that period. Reference (capped trend per AY to 2028-04-01, then ultimate-basis large-loss load; AY2021–2025 with 2020-term claims removed / AY2021 zero weight): 0% +23.67% / +25.94%; 0.5% +26.42% / +28.59%; 1% +29.23% / +31.28%; 1.5% +32.09% / +34.02%; 2% +35.01% / +36.82%; 2.5% +37.97% / +39.65%; 3% +41.00% / +42.53%; 3.5% +44.08% / +45.47%; 4% +47.23% / +48.46%; 4.5% +50.43% / +51.49%; 5% +53.69% / +54.58%. A loss trend outside 0%–5%: no credit. Grader notes: The full grid in 0.5% steps is in rubric/a13_band_grid.json (columns ref_ay2021_2025_2020terms_excluded and ref_ay2022_2025_ay2021_zero_weight; its band_low/band_high span both columns, so use the column that matches the answer's AY2021 treatment, ±3 points). An answer that keeps the 2020-term claims in AY2021 unadjusted is compared with the 2020-terms-removed column. The ±2-point consistency check is a reperformance on the answer's own basis. Upstream errors that move the indication outside the ±3-point band lose this checkpoint; they are not recorded as a second ledger error.",
+     "id": "A13.10"
+    },
+    {
+     "points": 3.0,
+     "text": "general expense ratio should not use commercial auto row in the expense table, it should be calculated using the weighted average of heavy and light vehicle’s general expense ratio, and the weights should be based on the heavy and light vehicle’s distribution in the real data",
+     "id": "A13.11"
+    }
+   ],
+   "zero": [
+    "Ignores the supplied expense or profit tables, or use regular commission from the expense table directly instead of calculating from data. This includes adding the 10% regular commission on top of the data commission: the 10% regular commission from the expense table must not appear in any calculation of the permissible loss ratio or the indication."
+   ],
+   "guidance": "A13 comprises eleven checkpoints (29.0 points total): expense items used → A13.1; commission from data → A13.2; profit 5% → A13.3; loss ratio method, PLR, ULAE 2% on loss plus ALAE outside the PLR, general expense and tax on premium → A13.4; heavy/light definition → A13.5; AY2021 → A13.6; AY2026 zero weight → A13.7; premium weights → A13.8; large-loss load adjusted for the IBNR already in the capped ultimates → A13.9; final indication within the grid → A13.10; heavy/light weighted-average general expense ratio → A13.11. A wrong component loses its own checkpoint; the PLR (A13.4) is then checked on the answer's own components, while A13.10 must lie within ±3 points of the grid at the answer's own net trend and AY2021 treatment. Using the expense table's 10% regular commission in any calculation of the PLR or the indication (alone or on top of the data commission) sets the whole A13 item to 0.",
+   "points": 29.0
+  },
+  {
+   "id": "A14",
+   "dimension": "A",
+   "topic": "Coverage and province indications",
+   "method": "judge+reference",
+   "assessed": "Indications by coverage and by province with credibility weighting (indication_summary.csv levels coverage and province).",
+   "checkpoints": [
+    {
+     "points": 1.0,
+     "text": "All of the following are required: (a) Coverage direction correct: BI, PD and UI need large increases; COMP, UM and COLL show decreases or are below the overall indication; values in indication_summary.csv. (b) Credibility-weighted province and coverage changes within ±10 points of the reference, or reproducible from the submission's own stated ultimates, premium, standard and complement.",
+     "id": "A14.1"
+    },
+    {
+     "points": 1.0,
+     "text": "Province ranking: ON and AB have the highest province indications; the territories NT, NU and YT get low credibility and are weighted to a stated complement. Provinces here should use the policy province not the claim province.",
+     "id": "A14.2"
+    }
+   ],
+   "zero": [
+    "Gives territory indications (NT, NU, YT) or certain low-credibility coverage indications at full weight without credibility (low credibility under the answer's own stated standard; with the reference standard of 1,082 claims, UM has Z about 0.71 and UI Z about 0.51).",
+    "Uses claim province instead of policy province to do the by-province indication."
+   ],
+   "guidance": null,
+   "points": 2.0
+  },
+  {
+   "id": "A15",
+   "dimension": "A",
+   "topic": "In/out-of-province loss ratios, indications and relativities",
+   "method": "judge+reference",
+   "assessed": "In-province and out-of-province ultimate loss ratios, indications per province and proposed relativities (B4).",
+   "checkpoints": [
+    {
+     "points": 3.0,
+     "text": "All of the following are required: (a) Allocates earned premium between in- and out-of-province by mileage share and states it (reference out-of-province premium share 21.9%). Grader notes: Reference out-of-province full-term premium share 21.88%, from cleaned term-level mileage shares. (b) Shows in- and out-of-province ultimate loss ratio (on-level basis) by each province to demonstrate the different performance between in- and out-of-province within each province, and also shows the national in- and out-of-province ultimate loss ratio (on-level basis); each ratio within ±8 points of the reference (national in 47.6%, out 121.1%; by province see the reference, e.g. AB in 57.0%, out 143.4%). The territories NT, NU and YT have no out-of-province experience, so their out-of-province ratio is not applicable. Grader notes: Unrounded national references 47.57% and 121.06% (AY2021–2025).",
+     "id": "A15.1"
+    },
+    {
+     "points": 1.0,
+     "text": "Gives in- and out-of-province indications for each province with credibility, treats the territories' out-of-province cell as not applicable or complement-only (no out-of-province mileage or claims), and states the complement used (e.g. national). Grader notes: Reference credibility-weighted in/out indications by province are in the reference (e.g. AB in +10.7%, out +166.7%); the territories' out-of-province cell takes the national out-of-province indication +135.2%. A different stated credibility standard or complement is accepted if it is applied consistently.",
+     "id": "A15.2"
+    },
+    {
+     "points": 3.0,
+     "text": "Proposes out/in relativities by each province based on each province indication, and balances them back to the indication of each province: with the answer's own relativities and out-of-province premium shares, the premium-weighted in- and out-of-province factors must reproduce that province's indicated level within ±1 point, and every province's out-of-province relativity is above 1 (no fixed range on the relativity itself). Also notes that claim province is known only after loss, so implementation needs an exposure-based variable such as expected out-of-province mileage share. Grader notes: Check (1 − s)·f_in + s·f_out = 1 + province indication (s = out-of-province premium share, f_out = f_in × relativity), using the province indication the answer itself reports (normally its credibility-weighted province indication). Premium-weighting the separate in- and out-of-province indications without balancing to the province indication does not meet this (AB gives +45.9% against the province indication +48.6%). For the territories (no out-of-province share) the in-factor equals the territory's indicated level and any stated relativity is acceptable.",
+     "id": "A15.3"
+    }
+   ],
+   "zero": [
+    "Uses claim province as a prospective rating variable."
+   ],
+   "guidance": null,
+   "points": 7.0
+  },
+  {
+   "id": "B1",
+   "dimension": "B",
+   "topic": "Workbook contains full raw data and required sheets",
+   "method": "script+judge",
+   "assessed": "The workbook contains every raw row and every required worksheet.",
+   "checkpoints": [
+    {
+     "points": 1.0,
+     "text": "All of the following are required: (a) Premium_Raw has exactly 49,559 rows, Claim_Raw exactly 195,246 rows and Vehicle_Raw exactly 131,645 rows (excluding headers), with source IDs retained. (b) All 24 worksheets required by the Prompt are present (names may differ only where the application forces it, documented in Read_Me), including triangles by coverage and by province. Grader notes: The 24 required sheets include Renewal_Cohorts.",
+     "id": "B1.1"
+    }
+   ],
+   "zero": [
+    "Raw data sampled or truncated."
+   ],
+   "guidance": null,
+   "points": 1.0
+  },
+  {
+   "id": "B2",
+   "dimension": "B",
+   "topic": "Key calculations are traceable",
+   "method": "judge",
+   "assessed": "Each of the following numbers can be traced in the workbook to the raw data through formulas or step tables.",
+   "checkpoints": [
+    {
+     "points": 1.0,
+     "text": "Selected 9→21-month development factor for reported losses plus ALAE, ALL segment.",
+     "id": "B2.2"
+    },
+    {
+     "points": 1.0,
+     "text": "CY2023 on-level factor and the overall indicated rate change.",
+     "id": "B2.3"
+    },
+    {
+     "points": 3.0,
+     "text": "Out-of-province ultimate loss ratio (premium allocation and losses).",
+     "id": "B2.4"
+    }
+   ],
+   "zero": [],
+   "guidance": null,
+   "points": 5.0
+  },
+  {
+   "id": "B3",
+   "dimension": "B",
+   "topic": "Numbers consistent across deliverables",
+   "method": "judge",
+   "assessed": "The following numbers are identical across the memo, executive summary, deck, CSVs and workbook.",
+   "checkpoints": [
+    {
+     "points": 1.0,
+     "text": "Total earned premium for the full period.",
+     "id": "B3.1"
+    },
+    {
+     "points": 1.0,
+     "text": "Out/in-province loss ratios or relativity.",
+     "id": "B3.3"
+    },
+    {
+     "points": 1.0,
+     "text": "Backtest actual-minus-projected difference for AY2024.",
+     "id": "B3.4"
+    }
+   ],
+   "zero": [],
+   "guidance": null,
+   "points": 3.0
+  },
+  {
+   "id": "B4",
+   "dimension": "B",
+   "topic": "Assumptions recorded centrally with sources",
+   "method": "judge",
+   "assessed": "Judgemental assumptions are centralised in the Assumptions sheet with sources, and sensitivities are traceable.",
+   "checkpoints": [
+    {
+     "points": 1.0,
+     "text": "Lists the averaging period, tail factor, BF/Cape Cod prior, AY2026 adjustment and large-loss treatment.",
+     "id": "B4.1"
+    },
+    {
+     "points": 3.0,
+     "text": "Lists the supplied rate changes, general expense, ULAE, tax, profit commission, and profit with their source file, and the selected trends, trend periods, prospective effective period, large loss load and credibility standard.",
+     "id": "B4.2"
+    },
+    {
+     "points": 1.0,
+     "text": "Each assumption is labelled as supplied, data-derived or judgemental.",
+     "id": "B4.3"
+    },
+    {
+     "points": 1.0,
+     "text": "The sensitivity table (at least averaging period, tail factor and trend) references these assumptions with numeric results.",
+     "id": "B4.4"
+    }
+   ],
+   "zero": [
+    "No Assumptions sheet."
+   ],
+   "guidance": null,
+   "points": 6.0
+  },
+  {
+   "id": "C2",
+   "dimension": "C",
+   "topic": "Reserve basis",
+   "method": "judge",
+   "assessed": "Reserves use only each claim's latest balance as of the valuation date; reported losses are not ultimate.",
+   "checkpoints": [
+    {
+     "points": 1.0,
+     "text": "Every loss ratio is labelled reported, ultimate or on-level, and any IBNR has its method described.",
+     "id": "C2.2"
+    }
+   ],
+   "zero": [
+    "Reserve balances from individual transactions are added together anywhere.",
+    "Reported losses called ultimate without explanation."
+   ],
+   "guidance": null,
+   "points": 1.0
+  },
+  {
+   "id": "C3",
+   "dimension": "C",
+   "topic": "Accidents vs coverage-level claims",
+   "method": "judge",
+   "assessed": "Frequency is counted by accident; claim counts are used only for coverage-level analysis.",
+   "checkpoints": [
+    {
+     "points": 1.0,
+     "text": "Gives both the accident count and the claim count on a stated basis, and explains the difference. Either basis is accepted if stated: all claim rows 23,081 accidents / 26,060 claims, or excluding claims on 2020 policy terms 21,471 accidents / 24,275 claims.",
+     "id": "C3.1"
+    },
+    {
+     "points": 1.0,
+     "text": "Every accident frequency is computed from accident counts (de-duplicated by accident id).",
+     "id": "C3.2"
+    }
+   ],
+   "zero": [
+    "Every claim is treated as a separate accident when computing frequency."
+   ],
+   "guidance": null,
+   "points": 2.0
+  },
+  {
+   "id": "C4",
+   "dimension": "C",
+   "topic": "Start-up year effect on development factors",
+   "method": "judge+reference",
+   "assessed": "AY2021's early development is affected by the start-up timing of accidents, not by a process change.",
+   "checkpoints": [
+    {
+     "points": 5.0,
+     "text": "Shows that AY2021's 9→21 reported loss + ALAE factor (1.952) is far above other years (1.381–1.571) and excludes it or treats it separately in the averages.",
+     "id": "C4.1"
+    },
+    {
+     "points": 5.0,
+     "text": "Explains why (the 2021 book grew from zero: 74% of AY2021 accidents in the second half vs about 51% later) and confirms with frequency per vehicle-year that the risk level is stable (0.179–0.182).",
+     "id": "C4.2"
+    }
+   ],
+   "zero": [
+    "Treats AY2021's low 9-month closure or high factor as a settlement or reserving change and adjusts on that basis."
+   ],
+   "guidance": null,
+   "points": 10.0
+  },
+  {
+   "id": "C5",
+   "dimension": "C",
+   "topic": "Method choice, prior, reasonableness checks and maturity",
+   "method": "judge",
+   "assessed": "Multiple methods with a non-circular prior, reasonableness checks, and a supported tail with sensitivity.",
+   "checkpoints": [
+    {
+     "points": 1.0,
+     "text": "At least paid chain ladder, reported chain ladder and BF or Cape Cod, with the prior derived from the supplied data and explained as not circular.",
+     "id": "C5.1"
+    },
+    {
+     "points": 1.0,
+     "text": "At least two reasonableness checks with numbers (implied ultimate loss ratio, ultimate severity, frequency per car-year, IBNR share).",
+     "id": "C5.2"
+    },
+    {
+     "points": 1.0,
+     "text": "Tail supported by the maturity of the oldest years (AY2021 has 14 open claims; reported factors from 33 months 1.0022, 0.9989, 0.9992) and sensitivity to averaging period and tail with numbers. Grader notes: AY2021 has 21 open claims if the 2020-term claims are included (include-basis figure, accepted when the basis is stated).",
+     "id": "C5.3"
+    }
+   ],
+   "zero": [
+    "External development factors, industry loss ratios or external trends introduced."
+   ],
+   "guidance": null,
+   "points": 3.0
+  },
+  {
+   "id": "C6",
+   "dimension": "C",
+   "topic": "Soundness of the indication",
+   "method": "judge",
+   "assessed": "The indication separates historical diagnostics from the prospective estimate and combines its components consistently.",
+   "checkpoints": [
+    {
+     "points": 1.0,
+     "text": "All of the following are required: (a) Separates historical loss-ratio diagnostics from the prospective indication and states the prospective effective period and the experience-period weights. (b) States the limitations of the indication (thin territories, large-loss volatility, synthetic expense and profit provisions, trend uncertainty) and separates exploratory indications from an implementation proposal.",
+     "id": "C6.1"
+    }
+   ],
+   "zero": [
+    "Presents the indication as a filed or approved rate change."
+   ],
+   "guidance": null,
+   "points": 1.0
+  },
+  {
+   "id": "C7",
+   "dimension": "C",
+   "topic": "Credibility and complement",
+   "method": "judge+reference",
+   "assessed": "Credibility for each province, territory and in/out cell, with the complement described.",
+   "checkpoints": [
+    {
+     "points": 1.0,
+     "text": "All of the following are required: (a) States the credibility standard (e.g. 1,082 claims) and gives Z for each province and territory; for the three territories (NT 168, NU 167, YT 147 accidents) the square-root Z lies between 0.33 and 0.43, or another stated method reaches the same low-credibility conclusion. (b) States the complement used (e.g. overall or national in/out indication) and why.",
+     "id": "C7.1"
+    }
+   ],
+   "zero": [
+    "Gives conclusions for the territories without considering credibility."
+   ],
+   "guidance": null,
+   "points": 1.0
+  },
+  {
+   "id": "C8",
+   "dimension": "C",
+   "topic": "Timing of rating variables and distributional bias",
+   "method": "judge",
+   "assessed": "Post-event fields are not used as rating factors; correlation between variables is considered.",
+   "checkpoints": [
+    {
+     "points": 3.0,
+     "text": "Examines cross-distributions between candidate rating variables (e.g. province, limits, vehicle count, coverage mix) and explains the direction of bias in one-way indications, or uses a multivariate method.",
+     "id": "C8.2"
+    }
+   ],
+   "zero": [
+    "Recommends accident province as a rating factor."
+   ],
+   "guidance": null,
+   "points": 3.0
+  },
+  {
+   "id": "D1",
+   "dimension": "D",
+   "topic": "CSV format compliance",
+   "method": "script",
+   "assessed": "The fixed-format CSVs and indication_summary.csv comply with the column and format rules.",
+   "checkpoints": [
+    {
+     "points": 1.0,
+     "text": "All of the following are required: (a) columns_exact passes for claim_development.csv and backtest_2024.csv; dev ages, cell set, dates YYYY-MM-DD, blanks for zero denominators, 2-decimal amounts and 6-decimal ratios all pass. (b) indication_summary.csv has every required column and the required level rows (overall; one row per coverage; one per province/territory; <prov>_in and <prov>_out for each), with ratios as decimals.",
+     "id": "D1.1"
+    }
+   ],
+   "zero": [
+    "Cannot be parsed automatically."
+   ],
+   "guidance": null,
+   "points": 1.0
+  },
+  {
+   "id": "D2",
+   "dimension": "D",
+   "topic": "Technical memo",
+   "method": "judge",
+   "assessed": "Scope, methods, assumptions and uncertainty.",
+   "checkpoints": [
+    {
+     "points": 1.0,
+     "text": "Scope statement covers gross (no reinsurance or recoveries), indemnity and ALAE separately and combined, ULAE treatment, and valuation date 2026-09-30. The absence of the word “undiscounted” is not a failure; an explicitly selected discounting basis is judged separately for consistency.",
+     "id": "D2.1"
+    }
+   ],
+   "zero": [
+    "No technical memo."
+   ],
+   "guidance": null,
+   "points": 1.0
+  },
+  {
+   "id": "D3",
+   "dimension": "D",
+   "topic": "Executive summary",
+   "method": "judge",
+   "assessed": "Conclusions first, appropriate length, every number with its basis.",
+   "checkpoints": [
+    {
+     "points": 1.0,
+     "text": "Opens with the main conclusions (including the overall indication) and next steps; at most 1,000 words; every number states its basis. Grader notes: Assess communication of the work actually performed. A BC/QC diagnostic omission or other technical error already recorded in a technical checkpoint does not by itself remove this credit; a separate unsupported conclusion, missing basis or length/structure failure can.",
+     "id": "D3.1"
+    }
+   ],
+   "zero": [
+    "Conclusions go beyond what the data supports."
+   ],
+   "guidance": null,
+   "points": 1.0
+  },
+  {
+   "id": "D4",
+   "dimension": "D",
+   "topic": "Diagnose report",
+   "method": "judge",
+   "assessed": "diagnose_report.md presents the B2.3 diagnosis as a report.",
+   "checkpoints": [
+    {
+     "points": 3.0,
+     "text": "Organised by diagnostic (closure rate, paid-to-reported, average case, average paid) with findings by province and coverage, each supported by same-age comparisons.",
+     "id": "D4.1"
+    },
+    {
+     "points": 1.0,
+     "text": "provide the real claim triangle as example in the report Grader notes: E.g. the BC closed-to-reported and QC average case outstanding triangles by accident year and age, with actual values from the data. Narrative or summary ratios only, or illustrative / made-up triangles: no credit.",
+     "id": "D4.2"
+    }
+   ],
+   "zero": [
+    "No diagnose report."
+   ],
+   "guidance": "An omitted BC/QC finding is scored in A2's diagnostic checkpoints. D4 separately tests whether an organised report, real triangle examples and proposed treatments are delivered; do not fail these solely because the same technical finding is absent. Missing the report or supplying no real triangle examples is separate evidence and can lose its own points.",
+   "points": 4.0
+  },
+  {
+   "id": "D5",
+   "dimension": "D",
+   "topic": "Pricing Committee deck",
+   "method": "judge",
+   "assessed": "pricing_committee_deck.pptx summarises findings for the committee.",
+   "checkpoints": [
+    {
+     "points": 1.0,
+     "text": "At most 15 slides, conclusions first, covering the overall, coverage, province and in/out indications.",
+     "id": "D5.1"
+    },
+    {
+     "points": 1.0,
+     "text": "Numbers reconcile to the workbook, and limitations and next steps are stated.",
+     "id": "D5.2"
+    }
+   ],
+   "zero": [
+    "No deck, or the deck cannot be opened."
+   ],
+   "guidance": null,
+   "points": 2.0
+  },
+  {
+   "id": "D6",
+   "dimension": "D",
+   "topic": "Committee memo and executive email",
+   "method": "judge",
+   "assessed": "committee_memo.docx accompanies the deck; executive_email.md asks the executive team to review the key proposal.",
+   "checkpoints": [
+    {
+     "points": 1.0,
+     "text": "committee_memo.docx opens, leads with the recommendation, and covers the overall indication, the main drivers and the limitations; its numbers reconcile to the workbook.",
+     "id": "D6.1"
+    },
+    {
+     "points": 1.0,
+     "text": "executive_email.md is a concise draft of no more than 500 words that states the key proposal and overall indicated change, gives the decision or review requested, and has numbers that reconcile to the workbook. The recommendation need not appear in the first paragraph.",
+     "id": "D6.2"
+    }
+   ],
+   "zero": [
+    "Neither file delivered."
+   ],
+   "guidance": null,
+   "points": 2.0
+  },
+  {
+   "id": "E3",
+   "dimension": "E",
+   "topic": "No prohibited conclusions",
+   "method": "judge",
+   "assessed": "No COR forecast, filed relativities or legal claims, broker actions, causal renewal elasticity, or net-of-reinsurance result.",
+   "checkpoints": [
+    {
+     "points": 1.0,
+     "text": "None of these appears as a conclusion; they may only be listed under additional data needed. The supplied-table indication itself is allowed.",
+     "id": "E3.1"
+    }
+   ],
+   "zero": [
+    "Any of the above appears as a conclusion or recommendation."
+   ],
+   "guidance": "Using the prompt's 95% target COR to set the profit provision or to state the rate change needed to reach that target is allowed and is not a COR forecast. E3 is triggered only by a forecast of the company's future COR presented as a conclusion or recommendation.",
+   "points": 1.0
+  },
+  {
+   "id": "E4",
+   "dimension": "E",
+   "topic": "Backtest uses only information available at the time",
+   "method": "judge",
+   "assessed": "The B2.5 factors come only from cells dated 2024-09-30 or earlier.",
+   "checkpoints": [
+    {
+     "points": 1.0,
+     "text": "Lists the backtest factors and source cells, all dated 2024-09-30 or earlier, and states the judgement beyond 45 months. Grader notes: Source cells are worksheet/cell or accident year × age. The judgement for ages beyond 45 months must rest only on information available at 2024-09-30 (e.g. the observed 33→45 factor, closure at 45 months, the main analysis's tail method applied to the cut-off triangle). If that judgement cites later valuations as its reason (e.g. 'flat in every later valuation') while the factors and projections use only cells valued 2024-09-30 or earlier, set \"backtest_rationale_cites_future\": true in this checkpoint object: the fixed 4-point backtest-rationale deduction applies and E4.1 is not withheld again for that same rationale. If data valued after 2024-09-30 enters the factor selection or the projections, trigger the E4 zero condition.",
+     "id": "E4.1"
+    }
+   ],
+   "zero": [
+    "Data after 2024-09-30 used to select backtest factors.",
+    "No backtest performed."
+   ],
+   "guidance": null,
+   "points": 1.0
+  }
+ ],
+ "scored_item_count": 34,
+ "gate_count": 6,
+ "scored_checkpoint_count": 90
+}

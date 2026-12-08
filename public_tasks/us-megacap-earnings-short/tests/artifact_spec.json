@@ -1,0 +1,24 @@
+{
+  "groups": [
+    {
+      "name": "workbook",
+      "ext": [
+        ".xlsx",
+        ".xlsm"
+      ],
+      "require_formula": true
+    },
+    {
+      "name": "deck",
+      "ext": [
+        ".pptx"
+      ]
+    },
+    {
+      "name": "pdf_export",
+      "ext": [
+        ".pdf"
+      ]
+    }
+  ]
+}

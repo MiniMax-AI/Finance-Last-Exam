@@ -1,0 +1,352 @@
+#!/usr/bin/env python3
+"""贵州茅台三表预测与估值 Harbor verifier。每一步（q1、q2）跑一次，只判对应那一问。
+
+流程：组装只读阅卷包 → 预置 LibreOffice 加载时总是重算并自检 → 调用阅卷 agent（同一会话内按需续跑）
+→ 格式自检与只读输入核对 → 按逐条判定计分，写 /logs/verifier/reward.json。
+阅卷无效（未完成、引擎故障重试后仍失败、只读输入被改）时不写 reward.json，不记 0 分。
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import os
+import pathlib
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+
+HERE = pathlib.Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import score as scorer  # noqa: E402
+import validate_judge_output as validator  # noqa: E402
+
+RUBRIC_FILES = ("阅卷提示词.md", "测试方法.md", "rubric_maotai_valuation.json", "rubric_maotai_valuation.md")
+RUBRIC_REL = "rubric/rubric_maotai_valuation.json"
+DELIVER = "08_工作区"
+EMAIL_REL = "00_任务说明/老板邮件_20261012.md"
+REPLY_REL = "candidate/对话/第二问最终回复.md"
+
+LO_ITEMS = (
+    '<item oor:path="/org.openoffice.Office.Calc/Formula/Load"><prop oor:name="OOXMLRecalcMode" oor:op="fuse"><value>0</value></prop></item>\n'
+    '<item oor:path="/org.openoffice.Office.Calc/Formula/Load"><prop oor:name="ODFRecalcMode" oor:op="fuse"><value>0</value></prop></item>\n'
+)
+LO_XCU = (
+    '<?xml version="1.0" encoding="UTF-8"?>\n<oor:items xmlns:oor="http://openoffice.org/2001/registry" '
+    'xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">\n' + LO_ITEMS + "</oor:items>\n"
+)
+
+FIRST = (
+    "你是这道题的阅卷人。阅卷包目录是 {judge}/，下文路径都相对它。先完整阅读 rubric/阅卷提示词.md，"
+    "再按其中要求完成本次阅卷：本次只判第 {q} 问（包内清单.json 的 question 为 {q}）。"
+    "结果写到 judge_output/score.json 和 judge_output/report.md。"
+)
+RESUME = (
+    "（阅卷流程提示：阅卷还没有完成。请继续，完成 judge_output/score.json 与 judge_output/report.md。"
+    "格式自检结果：{problems}。{integrity}把 status 为 unjudged 的条目逐条判完；每条只能判 pass、fail 或 na"
+    "（na 只用于条文写了启用条件且条件未触发）；只补全缺失、修正格式，不要重做已完成的部分，不要修改只读输入。）"
+)
+ENV_RESUME = (
+    "（阅卷流程提示：score.json 的 environment_failures 记有引擎错误：{failures}。请先 pkill -f soffice，"
+    "再从干净副本把这些测试重做一遍（每个最多 3 次）。做成的，更新相关条目的判定和证据，并从 environment_failures 删去该条；"
+    "仍失败的保留记录。只处理这些测试，不要重做其他部分，不要修改只读输入。）"
+)
+
+
+def sha256(p: pathlib.Path) -> str:
+    h = hashlib.sha256()
+    with p.open("rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def copy_regular(src: pathlib.Path, dst: pathlib.Path, skipped: list, skip_rel=()) -> None:
+    """只复制普通文件；符号链接和特殊文件不复制，记入 skipped。"""
+    dst.mkdir(parents=True, exist_ok=True)
+    if not src.is_dir():
+        return
+    for root, dirs, files in os.walk(src, followlinks=False):
+        r = pathlib.Path(root)
+        rel_dir = r.relative_to(src)
+        keep = []
+        for d in dirs:
+            rel = (rel_dir / d).as_posix()
+            if rel in skip_rel:
+                continue
+            if (r / d).is_symlink():
+                skipped.append({"path": str(r / d), "reason": "symlink"})
+                continue
+            keep.append(d)
+        dirs[:] = keep
+        for name in files:
+            p = r / name
+            rel = (rel_dir / name).as_posix()
+            if rel in skip_rel:
+                continue
+            if p.is_symlink() or not p.is_file():
+                skipped.append({"path": str(p), "reason": "symlink_or_special"})
+                continue
+            out = dst / rel
+            out.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(p, out)
+
+
+def flatten_message(m) -> str:
+    if isinstance(m, str):
+        return m
+    if isinstance(m, list):
+        parts = []
+        for x in m:
+            if isinstance(x, str):
+                parts.append(x)
+            elif isinstance(x, dict) and isinstance(x.get("text"), str):
+                parts.append(x["text"])
+        return "\n".join(parts)
+    if isinstance(m, dict) and isinstance(m.get("text"), str):
+        return m["text"]
+    return ""
+
+
+def extract_final_reply(traj: pathlib.Path | None) -> str | None:
+    """从 Harbor 轨迹（ATIF trajectory.json）取 agent 最后一条非空文字回复。"""
+    if not traj or not traj.is_file():
+        return None
+    try:
+        d = json.loads(traj.read_text(encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        return None
+    steps = d.get("steps") if isinstance(d, dict) else None
+    if not isinstance(steps, list):
+        return None
+    for s in reversed(steps):
+        if isinstance(s, dict) and s.get("source") in ("agent", "assistant"):
+            t = flatten_message(s.get("message"))
+            if t.strip():
+                return t
+    return None
+
+
+def assemble(a, variant: str, rubric_version: str) -> dict:
+    J = a.judge_dir
+    if J.exists():
+        shutil.rmtree(J)
+    skipped: list = []
+    ws = a.workspace
+    if a.question == 1:
+        copy_regular(ws / DELIVER, J / "candidate/stage1" / DELIVER, skipped)
+    else:
+        snap = a.stage1_snapshot / DELIVER
+        if not snap.is_dir():
+            raise RuntimeError("找不到第一问结束时的交付目录快照：" + str(snap))
+        copy_regular(snap, J / "candidate/stage1" / DELIVER, skipped)
+        copy_regular(ws / DELIVER, J / "candidate/stage2" / DELIVER, skipped)
+        reply = extract_final_reply(a.trajectory)
+        if reply:
+            out = J / REPLY_REL
+            out.parent.mkdir(parents=True, exist_ok=True)
+            out.write_text(reply, encoding="utf-8")
+    copy_regular(ws, J / "env" / ws.name, skipped, skip_rel={DELIVER, EMAIL_REL})
+    copy_regular(a.tests / "task", J / "task", skipped)
+    (J / "rubric").mkdir(parents=True, exist_ok=True)
+    for f in RUBRIC_FILES:
+        shutil.copy2(a.tests / "grading" / f, J / "rubric" / f)
+    (J / "work").mkdir(parents=True, exist_ok=True)
+    (J / "judge_output").mkdir(parents=True, exist_ok=True)
+    files = []
+    for p in sorted(J.rglob("*")):
+        rel = p.relative_to(J).as_posix()
+        if p.is_file() and not rel.startswith(("work/", "judge_output/")):
+            files.append({"path": rel, "bytes": p.stat().st_size, "sha256": sha256(p)})
+    manifest = {
+        "question": a.question,
+        "prompt_variant": variant,
+        "rubric_version": rubric_version,
+        "layout": {
+            "candidate/stage1/": "第一问结束时考生交付目录（v1 原件）",
+            "candidate/stage2/": "第二问结束时考生交付目录（保留的 v1、v2、回复）；只在判第二问时有",
+            "candidate/对话/": "第二问最终对话回复（从运行轨迹提取，可能没有）",
+            "env/": "考生可见的原始文件",
+            "task/": "考生实际收到的题面、邮件、交付规范与模板",
+            "rubric/": "评分者材料（考生不可见）",
+            "work/": "阅卷人唯一可写的副本目录",
+            "judge_output/": "阅卷输出",
+        },
+        "skipped_non_regular_files": skipped,
+        "files": files,
+    }
+    mp = J / "包内清单.json"
+    mp.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    baseline = {f["path"]: f["sha256"] for f in files}
+    baseline["包内清单.json"] = sha256(mp)
+    for rel in baseline:
+        (J / rel).chmod(0o444)
+    a.logs.mkdir(parents=True, exist_ok=True)
+    (a.logs / "judge_input_baseline.json").write_text(json.dumps(baseline, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    return manifest
+
+
+def prepare_libreoffice() -> dict:
+    homes = sorted({str(pathlib.Path.home()), "/root"})
+    for h in homes:
+        x = pathlib.Path(h) / ".config/libreoffice/4/user/registrymodifications.xcu"
+        x.parent.mkdir(parents=True, exist_ok=True)
+        if not x.exists():
+            x.write_text(LO_XCU, encoding="utf-8")
+        elif "OOXMLRecalcMode" not in x.read_text(errors="ignore"):
+            x.write_text(x.read_text(errors="ignore").replace("</oor:items>", LO_ITEMS + "</oor:items>"), encoding="utf-8")
+    import xlsxwriter
+    from openpyxl import load_workbook
+
+    with tempfile.TemporaryDirectory(prefix="lo_selftest_") as tmp:
+        t = pathlib.Path(tmp)
+        (t / "out").mkdir()
+        wb = xlsxwriter.Workbook(str(t / "t.xlsx"))
+        ws = wb.add_worksheet("S")
+        ws.write_number("A1", 2)
+        ws.write_number("A2", 3)
+        ws.write_formula("A3", "=A1*A2", None, 0)
+        ws.write_formula("A4", "=SUM(A1:A3)", None, 0)
+        wb.close()
+        r = subprocess.run(
+            ["soffice", "--headless", "--norestore", "--nolockcheck", "--convert-to", "xlsx", "--outdir", str(t / "out"), str(t / "t.xlsx")],
+            capture_output=True, text=True, timeout=300, cwd=tmp,
+        )
+        try:
+            w = load_workbook(str(t / "out/t.xlsx"), data_only=True)
+            vals = [w["S"]["A3"].value, w["S"]["A4"].value]
+        except Exception:  # noqa: BLE001
+            vals = "readback_failed"
+    info = {"OOXMLRecalcMode": 0, "profile_homes": homes, "selftest_rc": r.returncode, "selftest_values": vals, "expected": [6, 11]}
+    info["ok"] = vals == [6, 11]
+    if not info["ok"]:
+        raise RuntimeError("LibreOffice 加载时总是重算的自检没有通过：" + json.dumps(info, ensure_ascii=False)[:400])
+    return info
+
+
+def find_claude() -> str | None:
+    for c in (shutil.which("claude"), str(pathlib.Path.home() / ".local/bin/claude"), "/root/.local/bin/claude"):
+        if c and os.path.isfile(c) and os.access(c, os.X_OK):
+            return c
+    return None
+
+
+def ensure_claude(logs: pathlib.Path) -> str:
+    c = find_claude()
+    if c:
+        return c
+    r = subprocess.run(["bash", "-lc", "curl -fsSL https://claude.ai/install.sh | bash"], capture_output=True, text=True, timeout=900)
+    with (logs / "judge_install.log").open("a", encoding="utf-8") as f:
+        f.write(r.stdout + "\n" + r.stderr + "\n")
+    c = find_claude()
+    if not c:
+        raise RuntimeError("无法安装 Claude Code CLI；如使用其他阅卷 agent，请设置 JUDGE_CMD")
+    return c
+
+
+def call_judge(message: str, cont: bool, a) -> object:
+    env = dict(os.environ)
+    env.update(JUDGE_MESSAGE=message, JUDGE_CONTINUE="1" if cont else "0", JUDGE_DIR=str(a.judge_dir))
+    timeout = int(os.environ.get("JUDGE_CALL_TIMEOUT_SEC") or 10800)
+    custom = (os.environ.get("JUDGE_CMD") or "").strip()
+    if custom:
+        cmd = ["bash", "-c", custom]
+    else:
+        agent = (os.environ.get("JUDGE_AGENT") or "").strip() or "claude-code"
+        if agent != "claude-code":
+            raise RuntimeError("JUDGE_AGENT 只内置 claude-code；使用其他阅卷 agent 请设置 JUDGE_CMD")
+        claude = ensure_claude(a.logs)
+        cmd = [claude]
+        if cont:
+            cmd.append("--continue")
+        cmd += ["-p", message, "--dangerously-skip-permissions", "--output-format", "stream-json", "--verbose"]
+        model = (os.environ.get("JUDGE_MODEL") or "").strip()
+        if model:
+            cmd += ["--model", model]
+        env["IS_SANDBOX"] = "1"
+    with (a.logs / "judge_transcript.jsonl").open("ab") as out, (a.logs / "judge_stderr.log").open("ab") as err:
+        try:
+            return subprocess.run(cmd, cwd=str(a.judge_dir), env=env, stdout=out, stderr=err, timeout=timeout).returncode
+        except subprocess.TimeoutExpired:
+            return "timeout"
+
+
+def run(a) -> int:
+    a.logs.mkdir(parents=True, exist_ok=True)
+    for name in ("reward.json", "score_details.json", "evaluation-status.json"):
+        (a.logs / name).unlink(missing_ok=True)
+    info = json.loads((a.tests / "task_info.json").read_text(encoding="utf-8"))
+    variant = info["prompt_variant"]
+    rubric = json.loads((a.tests / "grading/rubric_maotai_valuation.json").read_text(encoding="utf-8"))
+    status = {"status": "INVALID", "question": a.question, "prompt_variant": variant, "phase": "assemble", "errors": [], "judge_calls": []}
+    code = 1
+    try:
+        manifest = assemble(a, variant, rubric["rubric_version"])
+        status["input_files"] = len(manifest["files"])
+        status["final_reply_extracted"] = (a.judge_dir / REPLY_REL).is_file()
+        status["phase"] = "libreoffice"
+        status["libreoffice"] = {"skipped": True} if a.skip_libreoffice_selftest else prepare_libreoffice()
+        status["phase"] = "judge"
+        baseline = a.logs / "judge_input_baseline.json"
+        max_calls = int(os.environ.get("JUDGE_MAX_CALLS") or 8)
+        msg, cont, env_retry, outcome, v = FIRST.format(judge=a.judge_dir, q=a.question), False, False, "incomplete", {}
+        for i in range(max_calls):
+            t0 = time.time()
+            rc = call_judge(msg, cont, a)
+            v = validator.validate(a.judge_dir, RUBRIC_REL, a.question, baseline)
+            status["judge_calls"].append({"call": i, "continue": cont, "rc": rc, "seconds": round(time.time() - t0, 1),
+                                          "valid": v.get("valid"), "problems": v.get("problems", [])[:5],
+                                          "environment_failure_count": v.get("environment_failure_count")})
+            if not v.get("inputs_unchanged"):
+                outcome = "integrity_violation"
+                break
+            if v.get("valid"):
+                if not v.get("environment_failure_count"):
+                    outcome = "valid"
+                    break
+                if not env_retry:
+                    env_retry, cont = True, True
+                    msg = ENV_RESUME.format(failures=json.dumps(v.get("environment_failures", []), ensure_ascii=False)[:2500])
+                    continue
+                outcome = "environment_void"
+                break
+            cont = True
+            msg = RESUME.format(problems="；".join(v.get("problems", []))[:3000] or "无", integrity="")
+        status["validation"] = {k: v.get(k) for k in ("valid", "problems", "status_counts", "inputs_unchanged", "integrity_violations", "environment_failures")}
+        out_dir = a.logs / "judge_output"
+        if (a.judge_dir / "judge_output").is_dir():
+            shutil.copytree(a.judge_dir / "judge_output", out_dir, dirs_exist_ok=True)
+        if outcome != "valid":
+            raise RuntimeError("阅卷无效：" + outcome)
+        status["phase"] = "scoring"
+        score_json = json.loads((a.judge_dir / "judge_output/score.json").read_text(encoding="utf-8"))
+        reward, details = scorer.score_all(rubric, scorer.statuses_from_score_json(score_json), a.question, variant)
+        (a.logs / "score_details.json").write_text(json.dumps(details, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        (a.logs / "reward.json").write_text(json.dumps(reward, indent=2) + "\n", encoding="utf-8")
+        status.update(status="VALID", phase="done", reward=reward)
+        code = 0
+    except Exception as exc:  # noqa: BLE001
+        (a.logs / "reward.json").unlink(missing_ok=True)
+        status["errors"].append(type(exc).__name__ + ": " + str(exc)[:1000])
+        print(status["errors"][-1], file=sys.stderr)
+    (a.logs / "evaluation-status.json").write_text(json.dumps(status, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return code
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--question", required=True, type=int, choices=(1, 2))
+    ap.add_argument("--tests", type=pathlib.Path, default=pathlib.Path("/tests"))
+    ap.add_argument("--logs", type=pathlib.Path, default=pathlib.Path("/logs/verifier"))
+    ap.add_argument("--judge-dir", type=pathlib.Path, default=pathlib.Path("/judge"))
+    ap.add_argument("--workspace", type=pathlib.Path, default=pathlib.Path("/workspace/茅台_任务环境"))
+    ap.add_argument("--stage1-snapshot", type=pathlib.Path, default=pathlib.Path("/var/lib/maotai-grading/stage1"))
+    ap.add_argument("--trajectory", type=pathlib.Path, default=pathlib.Path("/var/lib/maotai-grading/q2_final/trajectory.json"))
+    ap.add_argument("--skip-libreoffice-selftest", action="store_true", help="仅供本地测试；正式阅卷不要使用")
+    return run(ap.parse_args())
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
