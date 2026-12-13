@@ -469,6 +469,11 @@ def main() -> None:
             ),
         }
         write_json(LOGS / "verification.json", verification)
+        if REQUIRE_JUDGE:
+            fail(
+                "REQUIRE_JUDGE=1 but no pre-computed verdicts (RUBRIC_JUDGE_RESULT / JUDGE_VERDICT_FILE / "
+                "JUDGE_VERDICT_DIR) or JUDGE_CMD were supplied."
+            )
         # Harbor 1.4 requires strictly numeric values in reward.json.
         reward_offline = {
             "artifact_valid": int(artifact_valid),
@@ -477,11 +482,6 @@ def main() -> None:
         }
         write_json(LOGS / "reward.json", reward_offline)
         log("offline pre-audit complete: " + json.dumps(reward_offline))
-        if REQUIRE_JUDGE:
-            fail(
-                "REQUIRE_JUDGE=1 but no pre-computed verdicts (RUBRIC_JUDGE_RESULT / JUDGE_VERDICT_FILE / "
-                "JUDGE_VERDICT_DIR) or JUDGE_CMD were supplied."
-            )
         return
 
     # Step 3: Aggregate single-judge or multi-judge verdicts
