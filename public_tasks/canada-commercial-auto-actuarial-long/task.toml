@@ -42,13 +42,16 @@ network_mode = "no-network"
 
 [verifier]
 environment_mode = "separate"
+network_mode = "no-network"
 timeout_sec = 90000
 
 [verifier.env]
-OPENAI_API_KEY = "${OPENAI_API_KEY:-}"
-OPENAI_BASE_URL = "${OPENAI_BASE_URL:-https://api.openai.com/v1}"
-CODEX_AUTH_JSON = "${CODEX_AUTH_JSON:-}"
+RUBRIC_JUDGE_RESULT = "${RUBRIC_JUDGE_RESULT:-}"
+JUDGE_VERDICT_FILE = "${JUDGE_VERDICT_FILE:-}"
+JUDGE_VERDICT_DIR = "${JUDGE_VERDICT_DIR:-}"
+JUDGE_CMD = "${JUDGE_CMD:-}"
+JUDGE_COMMAND = "${JUDGE_COMMAND:-}"
 JUDGE_MODEL = "${JUDGE_MODEL:-gpt-6.1}"
 JUDGE_REASONING_EFFORT = "${JUDGE_REASONING_EFFORT:-xhigh}"
 JUDGE_TIMEOUT_SEC = "${JUDGE_TIMEOUT_SEC:-10800}"
-JUDGE_COMMAND = "${JUDGE_COMMAND:-}"
+REQUIRE_JUDGE = "${REQUIRE_JUDGE:-0}"

@@ -38,7 +38,7 @@
         "size_mb": 81.07
       },
       "notes": "Zero-hint short prompt; 21 input files under /input; 12 deliverables under /output; 4 scripted + 86 judged checkpoints + 6 embedded 0-weight fatal gates.",
-      "verifier_network_mode": "public"
+      "verifier_network_mode": "no-network"
     },
     {
       "folder": "canada-commercial-auto-actuarial-long",
@@ -71,7 +71,7 @@
         "size_mb": 81.07
       },
       "notes": "Guided long prompt; 21 input files under /input; 12 deliverables under /output; 4 scripted + 86 judged checkpoints + 6 embedded 0-weight fatal gates.",
-      "verifier_network_mode": "public"
+      "verifier_network_mode": "no-network"
     },
     {
       "folder": "cn-redemption-shock-short",
@@ -164,7 +164,7 @@
         "size_mb": 10.32
       },
       "notes": "2-step sequential task (q1 -> q2 via --resume-trajectory); q1 short prompt, shared q2 follow-up email; separate per-step scoring.",
-      "verifier_network_mode": "public"
+      "verifier_network_mode": "no-network"
     },
     {
       "folder": "maotai-valuation-long",
@@ -197,7 +197,7 @@
         "size_mb": 10.32
       },
       "notes": "2-step sequential task (q1 -> q2 via --resume-trajectory); q1 detailed prompt, shared q2 follow-up email; separate per-step scoring.",
-      "verifier_network_mode": "public"
+      "verifier_network_mode": "no-network"
     },
     {
       "folder": "samsonite-china-survey-short",

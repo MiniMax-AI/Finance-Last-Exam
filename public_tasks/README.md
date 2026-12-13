@@ -65,16 +65,14 @@ harbor run \
   --path ./public_tasks/maotai-valuation-short \
   --agent claude-code \
   --model <model-id> \
-  --resume-trajectory \
-  --ve JUDGE_MODEL=<judge-model-id> \
-  --ve ANTHROPIC_API_KEY="$ANTHROPIC_API_KEY"
+  --resume-trajectory
 ```
 
 ### Per-Vertical Verifier Interfaces
 
-- **`canada-commercial-auto-actuarial-*`**: Separate verifier (`tests/test.sh` → `judge_driver.py`) runs deterministic gate/triangle checks (`G1–G6` + 4 scripted checkpoints) followed by a 4-part agentic judge (`OPENAI_API_KEY`, `OPENAI_BASE_URL`, `JUDGE_MODEL`, `JUDGE_REASONING_EFFORT`, or custom `JUDGE_COMMAND`). Requires **16 GiB RAM** in `[environment]`.
+- **`canada-commercial-auto-actuarial-*`**: Separate offline verifier (`network_mode = "no-network"`, `tests/test.sh` → `judge_driver.py`) runs deterministic gate/triangle checks (`G1–G6` + 4 scripted checkpoints), materializes untrusted-data-framed views (`submission_views/`) and 4 hardened judge prompts (`judge_prompts/part1..4.md`), and supports pre-computed single/multi-judge verdicts (`RUBRIC_JUDGE_RESULT` / `JUDGE_VERDICT_FILE` / `JUDGE_VERDICT_DIR`), opt-in `JUDGE_CMD` (with SHA-256 tamper verification over `grader/` and `script/`), and `REQUIRE_JUDGE=1`. Requires **16 GiB RAM** in `[environment]`.
 - **`cn-redemption-shock-*` & `us-megacap-earnings-*`**: Separate offline verifier image (`tests/Dockerfile`, `tests/verify.py`) performs structural deliverable validation and aggregates an external judge verdict passed via `RUBRIC_JUDGE_RESULT` (includes `tests/recalc_xlsx.py` for headless LibreOffice recalculation).
-- **`maotai-valuation-*`**: Two sequential steps (`steps/q1`, `steps/q2`) scored independently (`0–100` each) via `tests/grading_runtime/verifier_main.py` (`JUDGE_AGENT`, `JUDGE_MODEL`, `JUDGE_CMD`, `ANTHROPIC_API_KEY` / `OPENAI_API_KEY`). Read per-step outputs under `steps/q1/verifier/` and `steps/q2/verifier/`.
+- **`maotai-valuation-*`**: Separate offline verifier (`network_mode = "no-network"`) with two sequential steps (`steps/q1`, `steps/q2`) scored independently (`0–100` each) via `tests/grading_runtime/verifier_main.py`. Assembles read-only, untrusted-data-framed judge packages with LibreOffice recalculation self-check, exports `judge_prep/` for offline external judging by default, and supports pre-computed single/multi-judge verdicts (`RUBRIC_JUDGE_RESULT` / `JUDGE_VERDICT_FILE` / `JUDGE_VERDICT_DIR`, or per-step `*_Q1`/`*_Q2`), opt-in `JUDGE_CMD` (with SHA-256 tamper verification over read-only inputs and `grading_runtime/`), and `REQUIRE_JUDGE=1`. Read per-step outputs under `steps/q1/verifier/` and `steps/q2/verifier/`.
 - **`samsonite-china-survey-*`**: Separate verifier (`tests/grading_runtime/verifier_main.py`) runs offline LibreOffice formula recalc, PDF/PNG rendering, Python + Node.js regex audit (`L4`), and supports pre-computed single/multi-judge verdicts (`RUBRIC_JUDGE_RESULT` / `JUDGE_VERDICT_FILE`), live `JUDGE_CMD`, and strict `REQUIRE_JUDGE=1`. Primary `reward` uses `per_judge` hard-gate averaging (`M1–M6`).
 
 ## Network & Runtime Notes
@@ -83,8 +81,8 @@ harbor run \
   - **`[environment] network_mode = "public"`**: Allows Harbor to install agent CLIs (e.g., `claude-code`, `codex`) during container setup before answering begins.
   - **`[agent] network_mode = "no-network"`**: Blocks general internet access and automatically disables built-in `WebSearch` / `WebFetch` during `agent.run()`. On `harbor >= 0.25.0`, Harbor automatically allowlists **only** the active installed agent's inferred LLM API endpoint (`inference_base_url`) without hardcoding vendor domains; for custom gateways or proxies, pass `--allow-agent-host <your-api-host>`.
   - **`[verifier]` (`environment_mode = "separate"`)**:
-    - Offline verifiers (`cn-redemption-shock-*`, `us-megacap-earnings-*`, `samsonite-china-survey-*`) enforce `network_mode = "no-network"` (for live `JUDGE_CMD` calling an external API on `samsonite`, allow the judge host at runtime).
-    - Online agentic-judge verifiers (`canada-commercial-auto-actuarial-*`, `maotai-valuation-*`) inherit `public` so the in-container judge can reach its LLM API.
+    - All 10 public tasks (`canada-commercial-auto-actuarial-*`, `cn-redemption-shock-*`, `maotai-valuation-*`, `samsonite-china-survey-*`, `us-megacap-earnings-*`) enforce `network_mode = "no-network"` and carry no LLM API keys by default. By default, verifiers run deterministic checks / offline prep and aggregate externally supplied verdicts (`RUBRIC_JUDGE_RESULT` / `JUDGE_VERDICT_FILE` / `JUDGE_VERDICT_DIR`); for opt-in `JUDGE_CMD` calling an external API, allow only the judge API host at runtime and isolate credentials outside the container.
+  - **Security / Threat Model**: Treat all model-generated deliverables under `/output` or `/workspace/deliverables` as untrusted input. Always run evaluation and any external agentic judge inside ephemeral, isolated containers with least-privilege / proxy-scoped credentials rather than directly on a developer host.
   - *Container runtime note*: Dynamic `public → no-network` switching requires Linux Docker (with iptables/`docker0`) or macOS **OrbStack** (Docker Desktop on macOS does not support iptables/nftables egress filtering).
 - **Large files (GitHub / Hugging Face)**: `canada-commercial-auto-actuarial-{short,long}` each contain `claim_data.csv` (**81.1 MB**) and `claim_data_extract.csv` (**79.6 MB**). All files are below GitHub's 100 MB hard limit, but exceed GitHub's 50 MB warning threshold — track `*.csv` with **Git LFS** (or host on Hugging Face with Xet/LFS) before pushing.
 - **Scoring & Hard Red-Line Gates**: Under the benchmark's `per_judge` protocol, each independent judge computes the task's binary weighted score and zeroes its own gated score (`0.0`) if any embedded hard gate fails; multi-judge final score is the arithmetic mean of per-judge gated scores (alongside ungated raw scores for comparison).
