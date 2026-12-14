@@ -19,7 +19,7 @@ permissions:
 
 jobs:
   build:
-    runs-on: ${{ matrix.runner }}
+    runs-on: ${{ matrix.target.runner }}
     strategy:
       fail-fast: false
       matrix:
@@ -29,7 +29,7 @@ jobs:
           - samsonite-china-survey
           - maotai-valuation
           - canada-commercial-auto-actuarial
-        include:
+        target:
           - platform: linux/amd64
             arch: amd64
             runner: ubuntu-latest
@@ -50,13 +50,13 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Build and push ${{ matrix.scenario }} (${{ matrix.arch }})
+      - name: Build and push ${{ matrix.scenario }} (${{ matrix.target.arch }})
         id: build
         uses: docker/build-push-action@v6
         with:
           context: public_tasks/${{ matrix.scenario }}-short/environment
           file: public_tasks/${{ matrix.scenario }}-short/environment/Dockerfile
-          platforms: ${{ matrix.platform }}
+          platforms: ${{ matrix.target.platform }}
           labels: |
             org.opencontainers.image.source=https://github.com/MiniMax-AI/Finance-Last-Exam
             org.opencontainers.image.description=Finance Last Exam (FLE) v1.0 offline environment image for ${{ matrix.scenario }}
@@ -72,7 +72,7 @@ jobs:
       - name: Upload digest
         uses: actions/upload-artifact@v4
         with:
-          name: digest-${{ matrix.scenario }}-${{ matrix.arch }}
+          name: digest-${{ matrix.scenario }}-${{ matrix.target.arch }}
           path: /tmp/digests/*
           if-no-files-found: error
           retention-days: 1
