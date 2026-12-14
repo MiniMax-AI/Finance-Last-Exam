@@ -1,7 +1,7 @@
 {
   "benchmark": "Finance-Last-Exam",
   "paper_unit": "us-megacap-earnings",
-  "prompt_variant": "brief",
+  "prompt_variant": "short",
   "grader_mode": "agentic_sandbox",
   "allow_plaintext_fallback": false,
   "require_file_inspection": true,
