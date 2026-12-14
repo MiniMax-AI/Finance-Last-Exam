@@ -178,7 +178,8 @@ def build_prompt(rubric: dict, part: str, item_ids: list, gates: list, deduction
         "",
         "Where things are:",
         f"- The candidate's deliverables (12 required files, read-only copy): {SUBMISSION}/",
-        f"- Readable views prepared for you: {VIEWS}/sheet_<SheetName>.csv (every workbook sheet as cached values; the three raw "
+        f"- Readable views prepared for you: {VIEWS}/sheet_<SheetName>.csv (every workbook sheet as cached values, framed with "
+        f"`# BEGIN/END UNTRUSTED_SUBMISSION_*` comment lines — pass `comment='#'` if reading with pandas; the three raw "
         f"sheets are 50-row samples only, their full row counts are given below), {VIEWS}/deck_slides.md (slide text), "
         f"{VIEWS}/committee_memo.md (paragraph and table text of committee_memo.docx), {VIEWS}/_views_index.json (sheet row counts). "
         f"executive_email.md is plain text in {SUBMISSION}/.",

@@ -70,10 +70,33 @@ harbor run \
 
 ### Per-Vertical Verifier Interfaces
 
-- **`canada-commercial-auto-actuarial-*`**: Separate offline verifier (`network_mode = "no-network"`, `tests/test.sh` → `judge_driver.py`) runs deterministic gate/triangle checks (`G1–G6` + 4 scripted checkpoints), materializes untrusted-data-framed views (`submission_views/`) and 4 hardened judge prompts (`judge_prompts/part1..4.md`), and supports pre-computed single/multi-judge verdicts (`RUBRIC_JUDGE_RESULT` / `JUDGE_VERDICT_FILE` / `JUDGE_VERDICT_DIR`), opt-in `JUDGE_CMD` (with SHA-256 tamper verification over `grader/` and `script/`), and `REQUIRE_JUDGE=1`. Requires **16 GiB RAM** in `[environment]`.
-- **`cn-redemption-shock-*` & `us-megacap-earnings-*`**: Separate offline verifier image (`tests/Dockerfile`, `tests/verify.py`) performs structural deliverable validation and aggregates an external judge verdict passed via `RUBRIC_JUDGE_RESULT` (includes `tests/recalc_xlsx.py` for headless LibreOffice recalculation).
-- **`maotai-valuation-*`**: Separate offline verifier (`network_mode = "no-network"`) with two sequential steps (`steps/q1`, `steps/q2`) scored independently (`0–100` each) via `tests/grading_runtime/verifier_main.py`. Assembles read-only, untrusted-data-framed judge packages with LibreOffice recalculation self-check, exports `judge_prep/` for offline external judging by default, and supports pre-computed single/multi-judge verdicts (`RUBRIC_JUDGE_RESULT` / `JUDGE_VERDICT_FILE` / `JUDGE_VERDICT_DIR`, or per-step `*_Q1`/`*_Q2`), opt-in `JUDGE_CMD` (with SHA-256 tamper verification over read-only inputs and `grading_runtime/`), and `REQUIRE_JUDGE=1`. Read per-step outputs under `steps/q1/verifier/` and `steps/q2/verifier/`.
+- **`canada-commercial-auto-actuarial-*`**: Separate offline verifier (`network_mode = "no-network"`, `tests/test.sh` → `judge_driver.py`) runs deterministic gate/triangle checks (`G1–G6` + 4 scripted checkpoints), materializes untrusted-data-framed views (`submission_views/sheet_*.csv`, `deck_slides.md`, `committee_memo.md`) and 4 hardened judge prompts (`judge_prompts/part1..4.md`), holds fail-closed `reward = 0.0` (`rubric_scored = 0`) when no judge is supplied, and supports pre-computed single/multi-judge verdicts (`RUBRIC_JUDGE_RESULT` / `JUDGE_VERDICT_FILE` / `JUDGE_VERDICT_DIR`), opt-in `JUDGE_CMD` (with SHA-256 tamper verification over `grader/`, `script/`, `submission/`, and `submission_views/`), and `REQUIRE_JUDGE=1` (exits non-zero without writing `reward.json` when valid deliverables lack a judge; invalid/`nop` submissions exit `0` with `reward = 0.0`). Requires **16 GiB RAM** in `[environment]`.
+- **`cn-redemption-shock-*` & `us-megacap-earnings-*`**: Separate offline verifier image (`tests/Dockerfile`, `tests/test.sh` → `tests/verify.py`) performs fail-closed structural deliverable validation (symlink-safe paths, OOXML/PDF integrity, non-placeholder content density, and forced headless LibreOffice recalculation via `tests/recalc_xlsx.py` with cached `<v>` stripping and `OOXMLRecalcMode=0` to block forged cached values and formula errors). Holds fail-closed `reward = 0.0` (`rubric_scored = 0`) when no judge is supplied, and supports three judge input modes in strict priority order (CLI flags override env vars): `RUBRIC_JUDGE_RESULT` (`--judge-result`, SHA-256 manifest verified) > `JUDGE_VERDICT_FILE` (`--judge-verdict-file`, SHA-256 manifest verified) > opt-in `JUDGE_CMD` (`--judge-cmd`, executed only when `artifact_valid == 1` with `judge_prep/` artifacts and post-run SHA-256 tamper verification), plus `REQUIRE_JUDGE=1` (unlinks `reward.json`, records `judge_error`, and exits non-zero when valid deliverables lack a judge; invalid/`nop` submissions exit `0` with `reward = 0.0`).
+- **`maotai-valuation-*`**: Separate offline verifier (`network_mode = "no-network"`) with two sequential steps (`steps/q1`, `steps/q2`) scored independently (`0–100` each) via `tests/grading_runtime/verifier_main.py`. Assembles read-only, untrusted-data-framed judge packages with LibreOffice recalculation self-check, exports `judge_prep/` for offline external judging by default (fail-closed `reward = 0.0`, `rubric_scored = 0`), and supports pre-computed single/multi-judge verdicts (`RUBRIC_JUDGE_RESULT` / `JUDGE_VERDICT_FILE` / `JUDGE_VERDICT_DIR`, or per-step `*_Q1`/`*_Q2`), opt-in `JUDGE_CMD` (with SHA-256 tamper verification over read-only inputs and `grading_runtime/`), and `REQUIRE_JUDGE=1` (exits non-zero without writing `reward.json` when valid deliverables lack a judge; invalid/`nop` submissions exit `0` with `reward = 0.0`). Read per-step outputs under `steps/q1/verifier/` and `steps/q2/verifier/`.
 - **`samsonite-china-survey-*`**: Separate verifier (`tests/grading_runtime/verifier_main.py`) runs offline LibreOffice formula recalc, PDF/PNG rendering, Python + Node.js regex audit (`L4`), and supports pre-computed single/multi-judge verdicts (`RUBRIC_JUDGE_RESULT` / `JUDGE_VERDICT_FILE`), live `JUDGE_CMD`, and strict `REQUIRE_JUDGE=1`. Primary `reward` uses `per_judge` hard-gate averaging (`M1–M6`).
+
+### Local Verifier CLI Examples (`cn-redemption-shock-*` & `us-megacap-earnings-*`)
+
+```bash
+# 1. Print artifact manifest SHA-256 for an external judge:
+python3 public_tasks/cn-redemption-shock-short/tests/verify.py \
+  --submission-dir /path/to/submission \
+  --log-dir /tmp/verify_logs \
+  --print-manifest
+
+# 2. Aggregate a pre-computed judge verdict JSON:
+python3 public_tasks/cn-redemption-shock-short/tests/verify.py \
+  --submission-dir /path/to/submission \
+  --log-dir /tmp/verify_logs \
+  --judge-verdict-file /path/to/judge_verdict.json
+
+# 3. Invoke an opt-in live JUDGE_CMD via test.sh with strict judge enforcement:
+SUBMISSION_DIR=/path/to/submission \
+VERIFIER_LOG_DIR=/tmp/verify_logs \
+REQUIRE_JUDGE=1 \
+JUDGE_CMD='python3 /path/to/run_judge.py' \
+  public_tasks/us-megacap-earnings-short/tests/test.sh
+```
 
 ## Network & Runtime Notes
 

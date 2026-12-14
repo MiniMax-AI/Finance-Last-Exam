@@ -19,12 +19,15 @@ Execution modes (checked in order):
      `/logs/verifier/reward.json`, `reward.txt`, and `verification.json`.
   3. Opt-in external judge command via `JUDGE_CMD` (or legacy `JUDGE_COMMAND`):
      executes the user-supplied command per part (`cwd=<out>/judge_work`) with
-     SHA-256 tamper detection over `grader/` and `out/script/` before aggregation.
+     SHA-256 tamper detection over `grader/`, `out/script/`, `SUBMISSION_DIR`,
+     and `out/submission_views/` before aggregation.
   4. Default offline pre-audit (when neither verdicts nor `JUDGE_CMD` is given):
      exports deterministic checks, views, and `judge_prompts/` to
-     `/logs/verifier/grading/`, writes `verification.json` and strictly numeric
-     `reward.json` (`artifact_valid`, `rubric_scored: 0`). Set `REQUIRE_JUDGE=1`
-     to exit non-zero when no judge verdict/command is supplied.
+     `/logs/verifier/grading/`, writes `verification.json` and fail-closed
+     `reward.json` (`reward: 0.0`, `artifact_valid`, `rubric_scored: 0`). Set
+     `REQUIRE_JUDGE=1` to exit non-zero (without writing `reward.json`) when
+     valid deliverables lack a judge; invalid/missing deliverables (`nop`) exit
+     0 with `reward: 0.0`.
 
 Environment variables
   SUBMISSION_DIR          deliverables directory              (default /output)
@@ -278,6 +281,23 @@ def load_precomputed_verdicts(specs: list[dict[str, Any]]) -> list[tuple[str, di
     return None
 
 
+def _render_judge_cmd(template: str, *, pfile: Path, work_dir: Path, output_file: Path, part: str) -> str:
+    """Substitute known JUDGE_CMD placeholders without failing on unrelated shell/Python braces."""
+    replacements = {
+        "{prompt_file}": shlex.quote(str(pfile)),
+        "{workdir}": shlex.quote(str(work_dir)),
+        "{output_file}": shlex.quote(str(output_file)),
+        "{part}": shlex.quote(part),
+        "{model}": shlex.quote(MODEL),
+        "{effort}": shlex.quote(EFFORT),
+    }
+    cmd = template
+    for key, val in replacements.items():
+        if key in cmd:
+            cmd = cmd.replace(key, val)
+    return cmd
+
+
 def judge_call(prompt: str, part: str, attempt: int, out: Path, grader: Path) -> dict[str, Any]:
     pfile = out / "judge_calls" / f"{part}_attempt{attempt}.md"
     pfile.parent.mkdir(parents=True, exist_ok=True)
@@ -286,13 +306,12 @@ def judge_call(prompt: str, part: str, attempt: int, out: Path, grader: Path) ->
     work_dir.mkdir(parents=True, exist_ok=True)
     output_file = work_dir / f"{part}.json"
 
-    cmd = JUDGE_CMD.format(
-        prompt_file=shlex.quote(str(pfile)),
-        workdir=shlex.quote(str(work_dir)),
-        output_file=shlex.quote(str(output_file)),
+    cmd = _render_judge_cmd(
+        JUDGE_CMD,
+        pfile=pfile,
+        work_dir=work_dir,
+        output_file=output_file,
         part=part,
-        model=MODEL,
-        effort=EFFORT,
     )
     env = dict(os.environ)
     env.update(
@@ -406,7 +425,12 @@ def main() -> None:
 
     # Mode 3: Optional user-supplied JUDGE_CMD (with SHA-256 tamper checks)
     if judges_payload is None and JUDGE_CMD:
-        protected_roots = {"grader": grader, "script_out": out / "script"}
+        protected_roots = {
+            "grader": grader,
+            "script_out": out / "script",
+            "submission": SUB,
+            "submission_views": out / "submission_views",
+        }
         before_hashes = {k: snapshot_tree(p) for k, p in protected_roots.items()}
 
         audit: dict[str, Any] = {}
@@ -469,18 +493,26 @@ def main() -> None:
             ),
         }
         write_json(LOGS / "verification.json", verification)
-        if REQUIRE_JUDGE:
-            fail(
-                "REQUIRE_JUDGE=1 but no pre-computed verdicts (RUBRIC_JUDGE_RESULT / JUDGE_VERDICT_FILE / "
-                "JUDGE_VERDICT_DIR) or JUDGE_CMD were supplied."
+        if REQUIRE_JUDGE and artifact_valid:
+            (LOGS / "reward.json").unlink(missing_ok=True)
+            (LOGS / "reward.txt").unlink(missing_ok=True)
+            err = (
+                "REQUIRE_JUDGE=1 and deliverables are structurally valid, but no pre-computed verdicts "
+                "(RUBRIC_JUDGE_RESULT / JUDGE_VERDICT_FILE / JUDGE_VERDICT_DIR) or JUDGE_CMD were supplied."
             )
-        # Harbor 1.4 requires strictly numeric values in reward.json.
+            verification["judge_error"] = err
+            write_json(LOGS / "verification.json", verification)
+            fail(err)
+        # Harbor 1.4 requires strictly numeric values in reward.json; hold reward=0.0 (fail-closed)
+        # so unjudged or missing/broken submissions (e.g., nop) never score positively.
         reward_offline = {
+            "reward": 0.0,
             "artifact_valid": int(artifact_valid),
             "rubric_scored": 0,
             "script_gates_failed_count": len(script_gates_failed),
         }
         write_json(LOGS / "reward.json", reward_offline)
+        (LOGS / "reward.txt").write_text("0.000000\n", encoding="utf-8")
         log("offline pre-audit complete: " + json.dumps(reward_offline))
         return
 
