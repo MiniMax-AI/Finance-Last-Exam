@@ -39,6 +39,7 @@ JUDGE_MAX_CALLS = "${JUDGE_MAX_CALLS:-8}"
 REQUIRE_JUDGE = "${REQUIRE_JUDGE:-0}"
 
 [environment]
+docker_image = "ghcr.io/minimax-ai/finance-last-exam/maotai-valuation@sha256:6afb13ed475d9dac3d0781f082b57c61c6634df2eb34147b76459cfec0ada5a7"
 network_mode = "public"
 workdir = "/workspace"
 build_timeout_sec = 1800.0

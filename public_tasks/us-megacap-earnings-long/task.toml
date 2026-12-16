@@ -22,6 +22,7 @@ timeout_sec = 10800
 network_mode = "no-network"
 
 [environment]
+docker_image = "ghcr.io/minimax-ai/finance-last-exam/us-megacap-earnings@sha256:0a6fcdfa7ad0f0981dfa02c14648a3f0927987c5346de782513a676c5390e0ab"
 build_timeout_sec = 1800
 cpus = 4
 memory_mb = 8192
@@ -33,6 +34,7 @@ timeout_sec = 1800
 environment_mode = "separate"
 
 [verifier.environment]
+docker_image = "ghcr.io/minimax-ai/finance-last-exam/us-megacap-earnings@sha256:1214a756b4eb83c266efde4838c612fd3a6a3711175258fe0b98673971bef476"
 build_timeout_sec = 600
 cpus = 1
 memory_mb = 2048

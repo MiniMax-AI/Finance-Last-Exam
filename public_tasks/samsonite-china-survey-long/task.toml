@@ -23,6 +23,7 @@ timeout_sec = 43200.0
 network_mode = "no-network"
 
 [environment]
+docker_image = "ghcr.io/minimax-ai/finance-last-exam/samsonite-china-survey@sha256:bf66275a90b4335b1cf9b57a0e0b1711889f343f43e231aa238bf8cb4ce5b94c"
 network_mode = "public"
 workdir = "/workspace/work"
 build_timeout_sec = 1800.0

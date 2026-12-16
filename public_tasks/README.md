@@ -47,6 +47,26 @@ public_tasks/
 └── us-megacap-earnings-long/
 ```
 
+## Prebuilt Docker images
+
+Harbor pulls public Linux AMD64 or ARM64 images from `ghcr.io/minimax-ai/finance-last-exam/`. No registry login is required. Each `task.toml` pins the multi-platform SHA-256 digest, so reruns use the same image even if a tag changes. Use `--force-build` to build from the included Dockerfiles instead.
+
+| Scenario | Task image tag | Separate verifier container |
+| --- | --- | --- |
+| `canada-commercial-auto-actuarial` | `1.0.1` | Same image, tests supplied by Harbor |
+| `maotai-valuation` | `1.0` | Same image, tests supplied by Harbor |
+| `samsonite-china-survey` | `1.0` | Same image, tests supplied by Harbor |
+| `cn-redemption-shock` | `1.0` | `verifier-short-1.0.1` or `verifier-long-1.0.1` |
+| `us-megacap-earnings` | `1.0` | `verifier-short-1.0.1` or `verifier-long-1.0.1` |
+
+To prefetch all nine images for the current machine from the repository root:
+
+```sh
+awk -F '"' '/^docker_image = / {print $2}' public_tasks/*/task.toml | sort -u | xargs -n 1 docker pull
+```
+
+Short and long briefs use the same task image. The dedicated verifiers bundle variant-specific grading files, so use the matching verifier for each brief. See below for external judge configuration.
+
 ## Quickstart (`harbor >= 0.25.0`)
 
 ```bash

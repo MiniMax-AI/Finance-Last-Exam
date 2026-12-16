@@ -22,6 +22,7 @@ timeout_sec = 10800
 network_mode = "no-network"
 
 [environment]
+docker_image = "ghcr.io/minimax-ai/finance-last-exam/cn-redemption-shock@sha256:0b6f9e2d0d24a6e981972c6a497686e95300318d8aacacf5a1493742d35885ed"
 build_timeout_sec = 1800
 cpus = 4
 memory_mb = 8192
@@ -33,6 +34,7 @@ timeout_sec = 1800
 environment_mode = "separate"
 
 [verifier.environment]
+docker_image = "ghcr.io/minimax-ai/finance-last-exam/cn-redemption-shock@sha256:7427846a2213a9ab41d980cd972d83fe77b2d844c5d102a64a01126d0388005c"
 build_timeout_sec = 600
 cpus = 1
 memory_mb = 2048

@@ -29,6 +29,7 @@ section_max_raw = { A = 133, B = 15, C = 21, D = 11, E = 2 }
 reference_judge = "GPT-6.1 (thinking, extra-high reasoning effort)"
 
 [environment]
+docker_image = "ghcr.io/minimax-ai/finance-last-exam/canada-commercial-auto-actuarial@sha256:bd7e5fad10e49de0a6e5455e1ea69889f96016974eaabca46c8cd2cd4e699877"
 build_timeout_sec = 1800
 cpus = 4
 memory_mb = 16384
