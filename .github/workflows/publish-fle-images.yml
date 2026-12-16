@@ -1,0 +1,115 @@
+name: Build and publish FLE public images
+
+on:
+  push:
+    branches: [build/fle-public-images-fa83fbcc]
+    paths: [.github/workflows/publish-fle-images.yml]
+
+permissions:
+  contents: read
+  packages: write
+
+env:
+  SOURCE: fa83fbccbc221c2e439caf150188ef03195e9e63
+  PREFIX: ghcr.io/minimax-ai/finance-last-exam
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        target:
+          - { arch: amd64, runner: ubuntu-24.04 }
+          - { arch: arm64, runner: ubuntu-24.04-arm }
+        image:
+          - { scenario: canada-commercial-auto-actuarial, variant: short, context: environment, tag: '1.0.1' }
+          - { scenario: cn-redemption-shock, variant: short, context: tests, tag: verifier-short-1.0.1 }
+          - { scenario: cn-redemption-shock, variant: long, context: tests, tag: verifier-long-1.0.1 }
+          - { scenario: us-megacap-earnings, variant: short, context: tests, tag: verifier-short-1.0.1 }
+          - { scenario: us-megacap-earnings, variant: long, context: tests, tag: verifier-long-1.0.1 }
+    runs-on: ${{ matrix.target.runner }}
+    timeout-minutes: 25
+    env:
+      IMAGE: ghcr.io/minimax-ai/finance-last-exam/${{ matrix.image.scenario }}
+      CONTEXT: public_tasks/${{ matrix.image.scenario }}-${{ matrix.image.variant }}/${{ matrix.image.context }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ env.SOURCE }}
+          persist-credentials: false
+          sparse-checkout: ${{ env.CONTEXT }}
+      - uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f # v3
+      - uses: docker/login-action@c94ce9fb468520275223c153574b00df6fe4bcc9 # v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - uses: docker/build-push-action@10e90e3645eae34f1e60eeb005ba3a3d33f178e8 # v6
+        id: build
+        with:
+          context: ${{ env.CONTEXT }}
+          platforms: linux/${{ matrix.target.arch }}
+          labels: |
+            org.opencontainers.image.source=https://github.com/MiniMax-AI/Finance-Last-Exam
+            org.opencontainers.image.revision=${{ env.SOURCE }}
+            org.opencontainers.image.licenses=MIT
+            org.opencontainers.image.description=Finance Last Exam public ${{ env.CONTEXT }}
+          outputs: type=image,name=${{ env.IMAGE }},push-by-digest=true,name-canonical=true,push=true
+      - name: Pull anonymously and check the image offline
+        env:
+          DIGEST: ${{ steps.build.outputs.digest }}
+          KIND: ${{ matrix.image.context }}
+        run: |
+          set -euo pipefail
+          ref="$IMAGE@$DIGEST"
+          docker --config "$(mktemp -d)" pull "$ref"
+          if [[ "$KIND" == tests ]]; then
+            docker run --rm --network none "$ref" sh -ec '
+              mkdir -p /workspace/output /logs/verifier
+              /tests/test.sh
+              python -c "import json; assert json.load(open(\"/logs/verifier/reward.json\"))[\"reward\"] == 0"
+            '
+          else
+            docker run --rm --network none "$ref" sh -ec '
+              test -s /input/claim_data.csv
+              python -c "import openpyxl, pandas, scipy, statsmodels, pptx, docx"
+            '
+          fi
+          mkdir -p digests
+          echo "$DIGEST" > "digests/${{ matrix.image.scenario }}_${{ matrix.image.tag }}.${{ matrix.target.arch }}"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: digest-${{ matrix.image.scenario }}-${{ matrix.image.tag }}-${{ matrix.target.arch }}
+          path: digests/*
+          retention-days: 2
+
+  publish:
+    needs: build
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          pattern: digest-*
+          path: digests
+          merge-multiple: true
+      - uses: docker/login-action@c94ce9fb468520275223c153574b00df6fe4bcc9 # v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Publish multi-platform tags
+        run: |
+          set -euo pipefail
+          files=(digests/*.amd64)
+          [[ ${#files[@]} == 5 ]]
+          for file in "${files[@]}"; do
+            stem=${file%.amd64}
+            name=${stem##*/}
+            tag=${name/_/:}
+            image="$PREFIX/${tag%:*}"
+            docker buildx imagetools create \
+              --annotation "index:org.opencontainers.image.source=https://github.com/MiniMax-AI/Finance-Last-Exam" \
+              --annotation "index:org.opencontainers.image.revision=$SOURCE" \
+              -t "$PREFIX/$tag" "$image@$(cat "$file")" "$image@$(cat "$stem.arm64")"
+            docker buildx imagetools inspect "$PREFIX/$tag"
+          done
