@@ -1,0 +1,221 @@
+claim number,policy number,customer id,broker number,broker name,line of business,policy province,loss date,peril,claim status,paid indemnity,case reserve,reported incurred,valuation date
+CP20230001,CPP080001,CUS900001,BR008,Synthetic Brokerage 8 Ltd.,commercial property,NL,2023-04-17,Winter Freeze,closed,16985.06,0.00,16985.06,2026-09-30
+CP20250002,CPP080002,CUS900002,BR014,Synthetic Brokerage 14 Ltd.,commercial property,SK,2025-07-18,Winter Freeze,open,106094.41,16874.07,122968.48,2026-09-30
+CP20230003,CPP080003,CUS900003,BR023,Synthetic Brokerage 23 Ltd.,commercial property,SK,2023-09-13,Windstorm & Hail,open,78304.79,62407.51,140712.30,2026-09-30
+CP20230004,CPP080004,CUS900004,BR016,Synthetic Brokerage 16 Ltd.,commercial property,SK,2023-09-06,Business Interruption,closed,47394.05,0.00,47394.05,2026-09-30
+CP20240005,CPP080005,CUS900005,BR017,Synthetic Brokerage 17 Ltd.,commercial property,NL,2024-01-08,Water Damage / Burst Pipe,closed,173416.32,0.00,173416.32,2026-09-30
+CP20260006,CPP080006,CUS900006,BR001,Synthetic Brokerage 1 Ltd.,commercial property,SK,2026-05-09,Winter Freeze,open,33977.51,528592.82,562570.33,2026-09-30
+CP20250007,CPP080007,CUS900007,BR018,Synthetic Brokerage 18 Ltd.,commercial property,QC,2025-09-19,Windstorm & Hail,closed,63255.14,0.00,63255.14,2026-09-30
+CP20240008,CPP080008,CUS900008,BR004,Synthetic Brokerage 4 Ltd.,commercial property,QC,2024-08-23,Winter Freeze,closed,8761.86,0.00,8761.86,2026-09-30
+CP20220009,CPP080009,CUS900009,BR015,Synthetic Brokerage 15 Ltd.,commercial property,BC,2022-08-21,Winter Freeze,closed,15750.60,0.00,15750.60,2026-09-30
+CP20220010,CPP080010,CUS900010,BR019,Synthetic Brokerage 19 Ltd.,commercial property,BC,2022-11-17,Winter Freeze,closed,31672.16,0.00,31672.16,2026-09-30
+CP20210011,CPP080011,CUS900011,BR024,Synthetic Brokerage 24 Ltd.,commercial property,AB,2021-02-02,Theft & Vandalism,open,19488.96,85304.05,104793.01,2026-09-30
+CP20220012,CPP080012,CUS900012,BR022,Synthetic Brokerage 22 Ltd.,commercial property,NB,2022-10-28,Theft & Vandalism,closed,15285.02,0.00,15285.02,2026-09-30
+CP20260013,CPP080013,CUS900013,BR006,Synthetic Brokerage 6 Ltd.,commercial property,MB,2026-06-02,Winter Freeze,open,10779.02,57557.31,68336.33,2026-09-30
+CP20230014,CPP080014,CUS900014,BR016,Synthetic Brokerage 16 Ltd.,commercial property,MB,2023-12-09,Fire & Explosion,closed,12755.77,0.00,12755.77,2026-09-30
+CP20210015,CPP080015,CUS900015,BR004,Synthetic Brokerage 4 Ltd.,commercial property,BC,2021-08-21,Business Interruption,closed,33449.64,0.00,33449.64,2026-09-30
+CP20220016,CPP080016,CUS900016,BR025,Synthetic Brokerage 25 Ltd.,commercial property,AB,2022-08-27,Fire & Explosion,open,15173.71,72194.70,87368.41,2026-09-30
+CP20210017,CPP080017,CUS900017,BR014,Synthetic Brokerage 14 Ltd.,commercial property,AB,2021-12-25,Fire & Explosion,closed,388086.84,0.00,388086.84,2026-09-30
+CP20230018,CPP080018,CUS900018,BR019,Synthetic Brokerage 19 Ltd.,commercial property,BC,2023-07-07,Business Interruption,open,82854.14,20101.57,102955.71,2026-09-30
+CP20230019,CPP080019,CUS900019,BR010,Synthetic Brokerage 10 Ltd.,commercial property,QC,2023-03-14,Fire & Explosion,closed,111479.77,0.00,111479.77,2026-09-30
+CP20240020,CPP080020,CUS900020,BR002,Synthetic Brokerage 2 Ltd.,commercial property,QC,2024-04-20,Winter Freeze,closed,12257.49,0.00,12257.49,2026-09-30
+CP20210021,CPP080021,CUS900021,BR023,Synthetic Brokerage 23 Ltd.,commercial property,NL,2021-03-11,Business Interruption,open,62329.06,53928.37,116257.43,2026-09-30
+CP20220022,CPP080022,CUS900022,BR020,Synthetic Brokerage 20 Ltd.,commercial property,BC,2022-09-20,Fire & Explosion,open,33802.52,519327.75,553130.27,2026-09-30
+CP20230023,CPP080023,CUS900023,BR004,Synthetic Brokerage 4 Ltd.,commercial property,ON,2023-11-26,Theft & Vandalism,closed,133002.12,0.00,133002.12,2026-09-30
+CP20230024,CPP080024,CUS900024,BR018,Synthetic Brokerage 18 Ltd.,commercial property,MB,2023-06-21,Winter Freeze,open,35996.31,51769.00,87765.31,2026-09-30
+CP20220025,CPP080025,CUS900025,BR010,Synthetic Brokerage 10 Ltd.,commercial property,NB,2022-08-21,Windstorm & Hail,open,2556.41,215869.16,218425.57,2026-09-30
+CP20260026,CPP080026,CUS900026,BR022,Synthetic Brokerage 22 Ltd.,commercial property,NB,2026-07-22,Winter Freeze,open,53144.39,42995.20,96139.59,2026-09-30
+CP20250027,CPP080027,CUS900027,BR008,Synthetic Brokerage 8 Ltd.,commercial property,NL,2025-05-19,Theft & Vandalism,open,252936.99,11440.88,264377.87,2026-09-30
+CP20230028,CPP080028,CUS900028,BR010,Synthetic Brokerage 10 Ltd.,commercial property,QC,2023-11-14,Business Interruption,closed,167587.20,0.00,167587.20,2026-09-30
+CP20240029,CPP080029,CUS900029,BR025,Synthetic Brokerage 25 Ltd.,commercial property,SK,2024-01-17,Winter Freeze,closed,84193.52,0.00,84193.52,2026-09-30
+CP20250030,CPP080030,CUS900030,BR014,Synthetic Brokerage 14 Ltd.,commercial property,NB,2025-11-10,Water Damage / Burst Pipe,open,11031.56,17444.80,28476.36,2026-09-30
+CP20230031,CPP080031,CUS900031,BR016,Synthetic Brokerage 16 Ltd.,commercial property,NS,2023-06-03,Windstorm & Hail,open,119668.21,13679.57,133347.78,2026-09-30
+CP20260032,CPP080032,CUS900032,BR005,Synthetic Brokerage 5 Ltd.,commercial property,SK,2026-06-28,Fire & Explosion,open,47370.81,44657.29,92028.10,2026-09-30
+CP20220033,CPP080033,CUS900033,BR012,Synthetic Brokerage 12 Ltd.,commercial property,QC,2022-11-15,Business Interruption,closed,329459.29,0.00,329459.29,2026-09-30
+CP20250034,CPP080034,CUS900034,BR013,Synthetic Brokerage 13 Ltd.,commercial property,NS,2025-10-28,Business Interruption,open,21467.86,20305.52,41773.38,2026-09-30
+CP20260035,CPP080035,CUS900035,BR019,Synthetic Brokerage 19 Ltd.,commercial property,NB,2026-06-12,Winter Freeze,open,71870.40,8403.50,80273.90,2026-09-30
+CP20250036,CPP080036,CUS900036,BR020,Synthetic Brokerage 20 Ltd.,commercial property,NL,2025-11-21,Water Damage / Burst Pipe,open,19620.16,314847.30,334467.46,2026-09-30
+CP20230037,CPP080037,CUS900037,BR004,Synthetic Brokerage 4 Ltd.,commercial property,AB,2023-11-01,Fire & Explosion,open,349570.58,36670.18,386240.76,2026-09-30
+CP20220038,CPP080038,CUS900038,BR018,Synthetic Brokerage 18 Ltd.,commercial property,NB,2022-04-19,Theft & Vandalism,open,23477.29,5469.59,28946.88,2026-09-30
+CP20240039,CPP080039,CUS900039,BR021,Synthetic Brokerage 21 Ltd.,commercial property,NB,2024-07-06,Fire & Explosion,open,10683.10,8090.58,18773.68,2026-09-30
+CP20250040,CPP080040,CUS900040,BR013,Synthetic Brokerage 13 Ltd.,commercial property,NS,2025-11-12,Fire & Explosion,closed,56374.13,0.00,56374.13,2026-09-30
+CP20230041,CPP080041,CUS900041,BR015,Synthetic Brokerage 15 Ltd.,commercial property,NS,2023-04-13,Windstorm & Hail,closed,22176.48,0.00,22176.48,2026-09-30
+CP20260042,CPP080042,CUS900042,BR013,Synthetic Brokerage 13 Ltd.,commercial property,ON,2026-08-23,Windstorm & Hail,open,85204.48,8245.34,93449.82,2026-09-30
+CP20230043,CPP080043,CUS900043,BR004,Synthetic Brokerage 4 Ltd.,commercial property,NS,2023-05-06,Fire & Explosion,open,29499.32,3887.87,33387.19,2026-09-30
+CP20210044,CPP080044,CUS900044,BR019,Synthetic Brokerage 19 Ltd.,commercial property,MB,2021-03-28,Winter Freeze,closed,100677.45,0.00,100677.45,2026-09-30
+CP20230045,CPP080045,CUS900045,BR013,Synthetic Brokerage 13 Ltd.,commercial property,NS,2023-10-21,Winter Freeze,closed,12868.42,0.00,12868.42,2026-09-30
+CP20250046,CPP080046,CUS900046,BR005,Synthetic Brokerage 5 Ltd.,commercial property,MB,2025-04-12,Fire & Explosion,closed,14137.11,0.00,14137.11,2026-09-30
+CP20210047,CPP080047,CUS900047,BR008,Synthetic Brokerage 8 Ltd.,commercial property,NS,2021-07-08,Theft & Vandalism,closed,305917.85,0.00,305917.85,2026-09-30
+CP20260048,CPP080048,CUS900048,BR017,Synthetic Brokerage 17 Ltd.,commercial property,SK,2026-09-03,Theft & Vandalism,open,63580.10,148561.23,212141.33,2026-09-30
+CP20210049,CPP080049,CUS900049,BR015,Synthetic Brokerage 15 Ltd.,commercial property,BC,2021-05-08,Fire & Explosion,open,82624.74,33812.18,116436.92,2026-09-30
+CP20240050,CPP080050,CUS900050,BR013,Synthetic Brokerage 13 Ltd.,commercial property,ON,2024-07-07,Water Damage / Burst Pipe,closed,84586.93,0.00,84586.93,2026-09-30
+CP20260051,CPP080051,CUS900051,BR003,Synthetic Brokerage 3 Ltd.,commercial property,NB,2026-08-25,Windstorm & Hail,open,22441.54,3925.23,26366.77,2026-09-30
+CP20240052,CPP080052,CUS900052,BR001,Synthetic Brokerage 1 Ltd.,commercial property,ON,2024-08-23,Water Damage / Burst Pipe,open,465610.96,78481.75,544092.71,2026-09-30
+CP20260053,CPP080053,CUS900053,BR018,Synthetic Brokerage 18 Ltd.,commercial property,BC,2026-04-08,Business Interruption,open,28144.19,14965.72,43109.91,2026-09-30
+CP20240054,CPP080054,CUS900054,BR001,Synthetic Brokerage 1 Ltd.,commercial property,ON,2024-12-26,Water Damage / Burst Pipe,open,58837.32,78598.27,137435.59,2026-09-30
+CP20260055,CPP080055,CUS900055,BR017,Synthetic Brokerage 17 Ltd.,commercial property,MB,2026-01-05,Business Interruption,open,19679.91,66414.50,86094.41,2026-09-30
+CP20230056,CPP080056,CUS900056,BR020,Synthetic Brokerage 20 Ltd.,commercial property,SK,2023-12-23,Business Interruption,open,346393.40,14237.84,360631.24,2026-09-30
+CP20260057,CPP080057,CUS900057,BR004,Synthetic Brokerage 4 Ltd.,commercial property,AB,2026-04-07,Winter Freeze,open,18466.40,29738.51,48204.91,2026-09-30
+CP20220058,CPP080058,CUS900058,BR021,Synthetic Brokerage 21 Ltd.,commercial property,BC,2022-10-21,Business Interruption,closed,75280.49,0.00,75280.49,2026-09-30
+CP20230059,CPP080059,CUS900059,BR013,Synthetic Brokerage 13 Ltd.,commercial property,NS,2023-11-21,Windstorm & Hail,closed,109231.96,0.00,109231.96,2026-09-30
+CP20220060,CPP080060,CUS900060,BR010,Synthetic Brokerage 10 Ltd.,commercial property,AB,2022-11-12,Fire & Explosion,closed,39180.00,0.00,39180.00,2026-09-30
+CP20260061,CPP080061,CUS900061,BR015,Synthetic Brokerage 15 Ltd.,commercial property,MB,2026-06-03,Water Damage / Burst Pipe,open,23301.06,32350.97,55652.03,2026-09-30
+CP20260062,CPP080062,CUS900062,BR017,Synthetic Brokerage 17 Ltd.,commercial property,QC,2026-03-28,Fire & Explosion,open,161762.88,84703.78,246466.66,2026-09-30
+CP20220063,CPP080063,CUS900063,BR020,Synthetic Brokerage 20 Ltd.,commercial property,AB,2022-04-05,Fire & Explosion,closed,58338.65,0.00,58338.65,2026-09-30
+CP20240064,CPP080064,CUS900064,BR025,Synthetic Brokerage 25 Ltd.,commercial property,SK,2024-02-20,Fire & Explosion,closed,38388.67,0.00,38388.67,2026-09-30
+CP20250065,CPP080065,CUS900065,BR024,Synthetic Brokerage 24 Ltd.,commercial property,SK,2025-11-15,Windstorm & Hail,closed,14513.68,0.00,14513.68,2026-09-30
+CP20220066,CPP080066,CUS900066,BR023,Synthetic Brokerage 23 Ltd.,commercial property,NL,2022-08-18,Winter Freeze,closed,11919.83,0.00,11919.83,2026-09-30
+CP20220067,CPP080067,CUS900067,BR019,Synthetic Brokerage 19 Ltd.,commercial property,QC,2022-09-23,Water Damage / Burst Pipe,closed,5009.87,0.00,5009.87,2026-09-30
+CP20240068,CPP080068,CUS900068,BR001,Synthetic Brokerage 1 Ltd.,commercial property,NB,2024-12-10,Windstorm & Hail,closed,185076.10,0.00,185076.10,2026-09-30
+CP20230069,CPP080069,CUS900069,BR023,Synthetic Brokerage 23 Ltd.,commercial property,QC,2023-12-23,Winter Freeze,open,91140.69,26918.15,118058.84,2026-09-30
+CP20230070,CPP080070,CUS900070,BR014,Synthetic Brokerage 14 Ltd.,commercial property,SK,2023-03-04,Water Damage / Burst Pipe,closed,103078.63,0.00,103078.63,2026-09-30
+CP20220071,CPP080071,CUS900071,BR003,Synthetic Brokerage 3 Ltd.,commercial property,NB,2022-04-08,Business Interruption,closed,142630.15,0.00,142630.15,2026-09-30
+CP20260072,CPP080072,CUS900072,BR010,Synthetic Brokerage 10 Ltd.,commercial property,AB,2026-07-19,Water Damage / Burst Pipe,open,67906.12,249108.19,317014.31,2026-09-30
+CP20220073,CPP080073,CUS900073,BR010,Synthetic Brokerage 10 Ltd.,commercial property,BC,2022-06-17,Windstorm & Hail,closed,43191.34,0.00,43191.34,2026-09-30
+CP20230074,CPP080074,CUS900074,BR001,Synthetic Brokerage 1 Ltd.,commercial property,NL,2023-07-03,Water Damage / Burst Pipe,closed,280676.56,0.00,280676.56,2026-09-30
+CP20250075,CPP080075,CUS900075,BR001,Synthetic Brokerage 1 Ltd.,commercial property,SK,2025-05-19,Fire & Explosion,open,112139.90,5417.60,117557.50,2026-09-30
+CP20210076,CPP080076,CUS900076,BR019,Synthetic Brokerage 19 Ltd.,commercial property,ON,2021-08-13,Water Damage / Burst Pipe,closed,32072.61,0.00,32072.61,2026-09-30
+CP20240077,CPP080077,CUS900077,BR007,Synthetic Brokerage 7 Ltd.,commercial property,AB,2024-11-22,Fire & Explosion,open,355887.13,96176.75,452063.88,2026-09-30
+CP20240078,CPP080078,CUS900078,BR007,Synthetic Brokerage 7 Ltd.,commercial property,BC,2024-11-10,Business Interruption,open,38435.19,30945.96,69381.15,2026-09-30
+CP20210079,CPP080079,CUS900079,BR006,Synthetic Brokerage 6 Ltd.,commercial property,NS,2021-02-07,Fire & Explosion,closed,68201.19,0.00,68201.19,2026-09-30
+CP20260080,CPP080080,CUS900080,BR022,Synthetic Brokerage 22 Ltd.,commercial property,NB,2026-07-19,Theft & Vandalism,open,124227.16,21292.22,145519.38,2026-09-30
+CP20210081,CPP080081,CUS900081,BR004,Synthetic Brokerage 4 Ltd.,commercial property,NS,2021-09-17,Fire & Explosion,open,22336.42,15745.43,38081.85,2026-09-30
+CP20250082,CPP080082,CUS900082,BR002,Synthetic Brokerage 2 Ltd.,commercial property,AB,2025-12-27,Windstorm & Hail,closed,110810.60,0.00,110810.60,2026-09-30
+CP20240083,CPP080083,CUS900083,BR016,Synthetic Brokerage 16 Ltd.,commercial property,NB,2024-11-28,Winter Freeze,closed,72950.15,0.00,72950.15,2026-09-30
+CP20240084,CPP080084,CUS900084,BR016,Synthetic Brokerage 16 Ltd.,commercial property,AB,2024-07-06,Winter Freeze,closed,43744.50,0.00,43744.50,2026-09-30
+CP20210085,CPP080085,CUS900085,BR014,Synthetic Brokerage 14 Ltd.,commercial property,NB,2021-05-09,Windstorm & Hail,closed,249156.47,0.00,249156.47,2026-09-30
+CP20240086,CPP080086,CUS900086,BR006,Synthetic Brokerage 6 Ltd.,commercial property,BC,2024-10-16,Theft & Vandalism,closed,290195.89,0.00,290195.89,2026-09-30
+CP20260087,CPP080087,CUS900087,BR023,Synthetic Brokerage 23 Ltd.,commercial property,NS,2026-02-13,Business Interruption,open,25976.17,79666.51,105642.68,2026-09-30
+CP20250088,CPP080088,CUS900088,BR003,Synthetic Brokerage 3 Ltd.,commercial property,MB,2025-03-28,Fire & Explosion,open,60477.57,16763.67,77241.24,2026-09-30
+CP20240089,CPP080089,CUS900089,BR013,Synthetic Brokerage 13 Ltd.,commercial property,QC,2024-07-01,Fire & Explosion,closed,82997.13,0.00,82997.13,2026-09-30
+CP20210090,CPP080090,CUS900090,BR016,Synthetic Brokerage 16 Ltd.,commercial property,SK,2021-04-01,Winter Freeze,open,15176.80,58990.94,74167.74,2026-09-30
+CP20250091,CPP080091,CUS900091,BR023,Synthetic Brokerage 23 Ltd.,commercial property,NB,2025-01-19,Winter Freeze,open,17878.88,3935.24,21814.12,2026-09-30
+CP20250092,CPP080092,CUS900092,BR008,Synthetic Brokerage 8 Ltd.,commercial property,BC,2025-02-15,Winter Freeze,closed,94075.50,0.00,94075.50,2026-09-30
+CP20250093,CPP080093,CUS900093,BR014,Synthetic Brokerage 14 Ltd.,commercial property,QC,2025-02-21,Theft & Vandalism,closed,15745.55,0.00,15745.55,2026-09-30
+CP20250094,CPP080094,CUS900094,BR025,Synthetic Brokerage 25 Ltd.,commercial property,MB,2025-07-12,Winter Freeze,open,40492.49,2435.54,42928.03,2026-09-30
+CP20230095,CPP080095,CUS900095,BR023,Synthetic Brokerage 23 Ltd.,commercial property,SK,2023-01-02,Theft & Vandalism,open,40784.48,61821.07,102605.55,2026-09-30
+CP20230096,CPP080096,CUS900096,BR013,Synthetic Brokerage 13 Ltd.,commercial property,ON,2023-04-08,Water Damage / Burst Pipe,closed,17489.12,0.00,17489.12,2026-09-30
+CP20220097,CPP080097,CUS900097,BR019,Synthetic Brokerage 19 Ltd.,commercial property,NL,2022-01-16,Theft & Vandalism,closed,34815.72,0.00,34815.72,2026-09-30
+CP20250098,CPP080098,CUS900098,BR020,Synthetic Brokerage 20 Ltd.,commercial property,NL,2025-02-22,Winter Freeze,closed,58550.54,0.00,58550.54,2026-09-30
+CP20250099,CPP080099,CUS900099,BR012,Synthetic Brokerage 12 Ltd.,commercial property,MB,2025-07-13,Fire & Explosion,closed,33617.12,0.00,33617.12,2026-09-30
+CP20220100,CPP080100,CUS900100,BR024,Synthetic Brokerage 24 Ltd.,commercial property,QC,2022-07-09,Fire & Explosion,closed,20849.34,0.00,20849.34,2026-09-30
+CP20250101,CPP080101,CUS900101,BR009,Synthetic Brokerage 9 Ltd.,commercial property,MB,2025-09-09,Theft & Vandalism,open,3099.23,8495.46,11594.69,2026-09-30
+CP20220102,CPP080102,CUS900102,BR016,Synthetic Brokerage 16 Ltd.,commercial property,AB,2022-10-23,Business Interruption,closed,38368.28,0.00,38368.28,2026-09-30
+CP20230103,CPP080103,CUS900103,BR025,Synthetic Brokerage 25 Ltd.,commercial property,BC,2023-08-06,Business Interruption,closed,9044.15,0.00,9044.15,2026-09-30
+CP20220104,CPP080104,CUS900104,BR015,Synthetic Brokerage 15 Ltd.,commercial property,NB,2022-11-27,Water Damage / Burst Pipe,closed,53955.14,0.00,53955.14,2026-09-30
+CP20250105,CPP080105,CUS900105,BR011,Synthetic Brokerage 11 Ltd.,commercial property,NL,2025-06-20,Business Interruption,closed,121378.50,0.00,121378.50,2026-09-30
+CP20210106,CPP080106,CUS900106,BR003,Synthetic Brokerage 3 Ltd.,commercial property,QC,2021-09-07,Business Interruption,closed,59269.27,0.00,59269.27,2026-09-30
+CP20230107,CPP080107,CUS900107,BR023,Synthetic Brokerage 23 Ltd.,commercial property,SK,2023-07-06,Theft & Vandalism,open,25306.83,388461.81,413768.64,2026-09-30
+CP20210108,CPP080108,CUS900108,BR009,Synthetic Brokerage 9 Ltd.,commercial property,NB,2021-01-04,Theft & Vandalism,closed,17743.30,0.00,17743.30,2026-09-30
+CP20230109,CPP080109,CUS900109,BR006,Synthetic Brokerage 6 Ltd.,commercial property,NS,2023-05-05,Water Damage / Burst Pipe,open,58359.63,182407.93,240767.56,2026-09-30
+CP20220110,CPP080110,CUS900110,BR016,Synthetic Brokerage 16 Ltd.,commercial property,SK,2022-11-02,Windstorm & Hail,closed,27795.63,0.00,27795.63,2026-09-30
+CP20220111,CPP080111,CUS900111,BR016,Synthetic Brokerage 16 Ltd.,commercial property,QC,2022-09-05,Windstorm & Hail,open,24797.52,14813.89,39611.41,2026-09-30
+CP20240112,CPP080112,CUS900112,BR015,Synthetic Brokerage 15 Ltd.,commercial property,MB,2024-06-19,Winter Freeze,closed,14051.39,0.00,14051.39,2026-09-30
+CP20210113,CPP080113,CUS900113,BR023,Synthetic Brokerage 23 Ltd.,commercial property,SK,2021-07-15,Winter Freeze,closed,162421.45,0.00,162421.45,2026-09-30
+CP20210114,CPP080114,CUS900114,BR006,Synthetic Brokerage 6 Ltd.,commercial property,NL,2021-02-26,Water Damage / Burst Pipe,closed,128416.92,0.00,128416.92,2026-09-30
+CP20260115,CPP080115,CUS900115,BR003,Synthetic Brokerage 3 Ltd.,commercial property,NL,2026-05-12,Business Interruption,open,6652.57,13565.92,20218.49,2026-09-30
+CP20220116,CPP080116,CUS900116,BR011,Synthetic Brokerage 11 Ltd.,commercial property,NL,2022-07-07,Windstorm & Hail,closed,117988.34,0.00,117988.34,2026-09-30
+CP20240117,CPP080117,CUS900117,BR011,Synthetic Brokerage 11 Ltd.,commercial property,ON,2024-06-25,Business Interruption,closed,8220.05,0.00,8220.05,2026-09-30
+CP20230118,CPP080118,CUS900118,BR016,Synthetic Brokerage 16 Ltd.,commercial property,SK,2023-12-26,Fire & Explosion,closed,111897.04,0.00,111897.04,2026-09-30
+CP20260119,CPP080119,CUS900119,BR023,Synthetic Brokerage 23 Ltd.,commercial property,QC,2026-05-27,Business Interruption,open,81260.99,45304.47,126565.46,2026-09-30
+CP20210120,CPP080120,CUS900120,BR019,Synthetic Brokerage 19 Ltd.,commercial property,QC,2021-07-10,Fire & Explosion,closed,32002.07,0.00,32002.07,2026-09-30
+CP20220121,CPP080121,CUS900121,BR004,Synthetic Brokerage 4 Ltd.,commercial property,QC,2022-12-14,Windstorm & Hail,open,30469.28,10099.54,40568.82,2026-09-30
+CP20260122,CPP080122,CUS900122,BR010,Synthetic Brokerage 10 Ltd.,commercial property,AB,2026-04-13,Business Interruption,open,34313.82,430020.54,464334.36,2026-09-30
+CP20230123,CPP080123,CUS900123,BR024,Synthetic Brokerage 24 Ltd.,commercial property,ON,2023-10-06,Winter Freeze,closed,34131.70,0.00,34131.70,2026-09-30
+CP20230124,CPP080124,CUS900124,BR016,Synthetic Brokerage 16 Ltd.,commercial property,MB,2023-04-27,Water Damage / Burst Pipe,closed,19142.21,0.00,19142.21,2026-09-30
+CP20220125,CPP080125,CUS900125,BR014,Synthetic Brokerage 14 Ltd.,commercial property,AB,2022-07-28,Fire & Explosion,closed,20582.86,0.00,20582.86,2026-09-30
+CP20260126,CPP080126,CUS900126,BR003,Synthetic Brokerage 3 Ltd.,commercial property,NS,2026-05-12,Theft & Vandalism,open,38701.06,12082.27,50783.33,2026-09-30
+CP20260127,CPP080127,CUS900127,BR023,Synthetic Brokerage 23 Ltd.,commercial property,NB,2026-03-02,Windstorm & Hail,open,12948.48,19610.64,32559.12,2026-09-30
+CP20220128,CPP080128,CUS900128,BR021,Synthetic Brokerage 21 Ltd.,commercial property,QC,2022-01-26,Theft & Vandalism,closed,7423.89,0.00,7423.89,2026-09-30
+CP20260129,CPP080129,CUS900129,BR003,Synthetic Brokerage 3 Ltd.,commercial property,NS,2026-09-17,Fire & Explosion,open,37384.35,3329.20,40713.55,2026-09-30
+CP20230130,CPP080130,CUS900130,BR018,Synthetic Brokerage 18 Ltd.,commercial property,QC,2023-04-06,Business Interruption,closed,45088.94,0.00,45088.94,2026-09-30
+CP20250131,CPP080131,CUS900131,BR005,Synthetic Brokerage 5 Ltd.,commercial property,BC,2025-06-20,Theft & Vandalism,open,81225.68,16527.97,97753.65,2026-09-30
+CP20210132,CPP080132,CUS900132,BR023,Synthetic Brokerage 23 Ltd.,commercial property,NB,2021-05-17,Theft & Vandalism,closed,37896.85,0.00,37896.85,2026-09-30
+CP20210133,CPP080133,CUS900133,BR024,Synthetic Brokerage 24 Ltd.,commercial property,NS,2021-08-21,Theft & Vandalism,closed,72104.20,0.00,72104.20,2026-09-30
+CP20210134,CPP080134,CUS900134,BR008,Synthetic Brokerage 8 Ltd.,commercial property,SK,2021-05-22,Theft & Vandalism,closed,65559.47,0.00,65559.47,2026-09-30
+CP20220135,CPP080135,CUS900135,BR021,Synthetic Brokerage 21 Ltd.,commercial property,SK,2022-04-13,Fire & Explosion,closed,30085.30,0.00,30085.30,2026-09-30
+CP20230136,CPP080136,CUS900136,BR002,Synthetic Brokerage 2 Ltd.,commercial property,QC,2023-09-06,Water Damage / Burst Pipe,closed,21523.30,0.00,21523.30,2026-09-30
+CP20210137,CPP080137,CUS900137,BR014,Synthetic Brokerage 14 Ltd.,commercial property,AB,2021-07-16,Water Damage / Burst Pipe,closed,156877.23,0.00,156877.23,2026-09-30
+CP20240138,CPP080138,CUS900138,BR019,Synthetic Brokerage 19 Ltd.,commercial property,NS,2024-02-04,Theft & Vandalism,closed,49508.08,0.00,49508.08,2026-09-30
+CP20230139,CPP080139,CUS900139,BR020,Synthetic Brokerage 20 Ltd.,commercial property,NS,2023-12-07,Business Interruption,closed,8223.99,0.00,8223.99,2026-09-30
+CP20210140,CPP080140,CUS900140,BR012,Synthetic Brokerage 12 Ltd.,commercial property,ON,2021-05-08,Winter Freeze,open,45881.32,46663.24,92544.56,2026-09-30
+CP20240141,CPP080141,CUS900141,BR006,Synthetic Brokerage 6 Ltd.,commercial property,NS,2024-10-08,Fire & Explosion,closed,235262.28,0.00,235262.28,2026-09-30
+CP20240142,CPP080142,CUS900142,BR013,Synthetic Brokerage 13 Ltd.,commercial property,SK,2024-02-01,Theft & Vandalism,open,186516.34,17358.81,203875.15,2026-09-30
+CP20220143,CPP080143,CUS900143,BR012,Synthetic Brokerage 12 Ltd.,commercial property,AB,2022-11-17,Theft & Vandalism,open,58534.26,65057.17,123591.43,2026-09-30
+CP20260144,CPP080144,CUS900144,BR012,Synthetic Brokerage 12 Ltd.,commercial property,SK,2026-09-17,Water Damage / Burst Pipe,open,84697.82,9149.91,93847.73,2026-09-30
+CP20240145,CPP080145,CUS900145,BR005,Synthetic Brokerage 5 Ltd.,commercial property,BC,2024-07-11,Water Damage / Burst Pipe,closed,69203.16,0.00,69203.16,2026-09-30
+CP20260146,CPP080146,CUS900146,BR004,Synthetic Brokerage 4 Ltd.,commercial property,SK,2026-04-26,Fire & Explosion,open,137256.22,39764.01,177020.23,2026-09-30
+CP20240147,CPP080147,CUS900147,BR018,Synthetic Brokerage 18 Ltd.,commercial property,BC,2024-10-17,Business Interruption,closed,72887.98,0.00,72887.98,2026-09-30
+CP20240148,CPP080148,CUS900148,BR022,Synthetic Brokerage 22 Ltd.,commercial property,SK,2024-07-01,Theft & Vandalism,closed,25417.37,0.00,25417.37,2026-09-30
+CP20230149,CPP080149,CUS900149,BR003,Synthetic Brokerage 3 Ltd.,commercial property,BC,2023-08-18,Winter Freeze,closed,26194.56,0.00,26194.56,2026-09-30
+CP20210150,CPP080150,CUS900150,BR001,Synthetic Brokerage 1 Ltd.,commercial property,NL,2021-08-27,Business Interruption,open,12432.02,20575.87,33007.89,2026-09-30
+CP20260151,CPP080151,CUS900151,BR013,Synthetic Brokerage 13 Ltd.,commercial property,QC,2026-05-15,Windstorm & Hail,open,22849.92,55827.99,78677.91,2026-09-30
+CP20220152,CPP080152,CUS900152,BR004,Synthetic Brokerage 4 Ltd.,commercial property,ON,2022-10-07,Windstorm & Hail,closed,47377.26,0.00,47377.26,2026-09-30
+CP20250153,CPP080153,CUS900153,BR012,Synthetic Brokerage 12 Ltd.,commercial property,QC,2025-12-03,Winter Freeze,closed,29021.91,0.00,29021.91,2026-09-30
+CP20260154,CPP080154,CUS900154,BR001,Synthetic Brokerage 1 Ltd.,commercial property,SK,2026-08-11,Water Damage / Burst Pipe,open,142693.67,4033.01,146726.68,2026-09-30
+CP20210155,CPP080155,CUS900155,BR004,Synthetic Brokerage 4 Ltd.,commercial property,AB,2021-06-05,Business Interruption,closed,66805.79,0.00,66805.79,2026-09-30
+CP20240156,CPP080156,CUS900156,BR014,Synthetic Brokerage 14 Ltd.,commercial property,BC,2024-05-27,Water Damage / Burst Pipe,closed,23271.79,0.00,23271.79,2026-09-30
+CP20230157,CPP080157,CUS900157,BR007,Synthetic Brokerage 7 Ltd.,commercial property,SK,2023-11-23,Theft & Vandalism,closed,40757.94,0.00,40757.94,2026-09-30
+CP20210158,CPP080158,CUS900158,BR025,Synthetic Brokerage 25 Ltd.,commercial property,MB,2021-01-11,Fire & Explosion,open,42178.36,176444.61,218622.97,2026-09-30
+CP20240159,CPP080159,CUS900159,BR007,Synthetic Brokerage 7 Ltd.,commercial property,QC,2024-02-25,Business Interruption,closed,37894.57,0.00,37894.57,2026-09-30
+CP20250160,CPP080160,CUS900160,BR004,Synthetic Brokerage 4 Ltd.,commercial property,MB,2025-07-15,Water Damage / Burst Pipe,closed,9735.16,0.00,9735.16,2026-09-30
+CP20260161,CPP080161,CUS900161,BR005,Synthetic Brokerage 5 Ltd.,commercial property,AB,2026-08-17,Fire & Explosion,open,58975.99,59942.13,118918.12,2026-09-30
+CP20240162,CPP080162,CUS900162,BR025,Synthetic Brokerage 25 Ltd.,commercial property,ON,2024-11-13,Water Damage / Burst Pipe,open,124275.78,27904.73,152180.51,2026-09-30
+CP20260163,CPP080163,CUS900163,BR004,Synthetic Brokerage 4 Ltd.,commercial property,ON,2026-06-23,Fire & Explosion,open,66754.76,3496.07,70250.83,2026-09-30
+CP20240164,CPP080164,CUS900164,BR015,Synthetic Brokerage 15 Ltd.,commercial property,MB,2024-10-12,Winter Freeze,closed,93583.81,0.00,93583.81,2026-09-30
+CP20250165,CPP080165,CUS900165,BR008,Synthetic Brokerage 8 Ltd.,commercial property,BC,2025-11-20,Windstorm & Hail,open,6520.04,24597.57,31117.61,2026-09-30
+CP20250166,CPP080166,CUS900166,BR005,Synthetic Brokerage 5 Ltd.,commercial property,QC,2025-03-17,Business Interruption,open,49442.28,24584.64,74026.92,2026-09-30
+CP20240167,CPP080167,CUS900167,BR024,Synthetic Brokerage 24 Ltd.,commercial property,AB,2024-06-21,Theft & Vandalism,closed,27995.85,0.00,27995.85,2026-09-30
+CP20250168,CPP080168,CUS900168,BR001,Synthetic Brokerage 1 Ltd.,commercial property,NB,2025-12-17,Winter Freeze,open,54655.18,12323.15,66978.33,2026-09-30
+CP20230169,CPP080169,CUS900169,BR012,Synthetic Brokerage 12 Ltd.,commercial property,SK,2023-04-02,Fire & Explosion,closed,23641.64,0.00,23641.64,2026-09-30
+CP20250170,CPP080170,CUS900170,BR017,Synthetic Brokerage 17 Ltd.,commercial property,ON,2025-01-03,Winter Freeze,open,66178.37,51801.63,117980.00,2026-09-30
+CP20240171,CPP080171,CUS900171,BR018,Synthetic Brokerage 18 Ltd.,commercial property,AB,2024-09-09,Water Damage / Burst Pipe,closed,123236.68,0.00,123236.68,2026-09-30
+CP20220172,CPP080172,CUS900172,BR004,Synthetic Brokerage 4 Ltd.,commercial property,ON,2022-02-04,Business Interruption,closed,44384.12,0.00,44384.12,2026-09-30
+CP20260173,CPP080173,CUS900173,BR006,Synthetic Brokerage 6 Ltd.,commercial property,AB,2026-07-12,Fire & Explosion,open,24283.10,12134.86,36417.96,2026-09-30
+CP20210174,CPP080174,CUS900174,BR006,Synthetic Brokerage 6 Ltd.,commercial property,QC,2021-03-13,Business Interruption,closed,83821.53,0.00,83821.53,2026-09-30
+CP20210175,CPP080175,CUS900175,BR023,Synthetic Brokerage 23 Ltd.,commercial property,NS,2021-09-24,Water Damage / Burst Pipe,closed,135497.72,0.00,135497.72,2026-09-30
+CP20220176,CPP080176,CUS900176,BR022,Synthetic Brokerage 22 Ltd.,commercial property,QC,2022-02-12,Water Damage / Burst Pipe,open,14982.75,4067.60,19050.35,2026-09-30
+CP20210177,CPP080177,CUS900177,BR002,Synthetic Brokerage 2 Ltd.,commercial property,MB,2021-02-02,Theft & Vandalism,closed,15396.03,0.00,15396.03,2026-09-30
+CP20250178,CPP080178,CUS900178,BR011,Synthetic Brokerage 11 Ltd.,commercial property,QC,2025-12-04,Fire & Explosion,open,344994.05,23978.23,368972.28,2026-09-30
+CP20240179,CPP080179,CUS900179,BR019,Synthetic Brokerage 19 Ltd.,commercial property,NL,2024-08-05,Water Damage / Burst Pipe,closed,254363.18,0.00,254363.18,2026-09-30
+CP20230180,CPP080180,CUS900180,BR021,Synthetic Brokerage 21 Ltd.,commercial property,ON,2023-10-17,Business Interruption,closed,63156.98,0.00,63156.98,2026-09-30
+CP20250181,CPP080181,CUS900181,BR003,Synthetic Brokerage 3 Ltd.,commercial property,MB,2025-07-21,Theft & Vandalism,closed,47151.34,0.00,47151.34,2026-09-30
+CP20220182,CPP080182,CUS900182,BR010,Synthetic Brokerage 10 Ltd.,commercial property,NS,2022-04-26,Theft & Vandalism,open,251946.50,24362.19,276308.69,2026-09-30
+CP20230183,CPP080183,CUS900183,BR021,Synthetic Brokerage 21 Ltd.,commercial property,MB,2023-05-23,Fire & Explosion,closed,8374.87,0.00,8374.87,2026-09-30
+CP20220184,CPP080184,CUS900184,BR007,Synthetic Brokerage 7 Ltd.,commercial property,SK,2022-01-12,Theft & Vandalism,closed,77145.32,0.00,77145.32,2026-09-30
+CP20230185,CPP080185,CUS900185,BR014,Synthetic Brokerage 14 Ltd.,commercial property,BC,2023-05-17,Fire & Explosion,open,66832.83,13627.74,80460.57,2026-09-30
+CP20220186,CPP080186,CUS900186,BR013,Synthetic Brokerage 13 Ltd.,commercial property,NL,2022-12-01,Water Damage / Burst Pipe,open,46548.86,187148.34,233697.20,2026-09-30
+CP20220187,CPP080187,CUS900187,BR003,Synthetic Brokerage 3 Ltd.,commercial property,AB,2022-03-25,Fire & Explosion,open,50109.57,46392.18,96501.75,2026-09-30
+CP20220188,CPP080188,CUS900188,BR012,Synthetic Brokerage 12 Ltd.,commercial property,ON,2022-04-12,Water Damage / Burst Pipe,closed,377584.52,0.00,377584.52,2026-09-30
+CP20240189,CPP080189,CUS900189,BR016,Synthetic Brokerage 16 Ltd.,commercial property,MB,2024-04-11,Fire & Explosion,closed,32855.58,0.00,32855.58,2026-09-30
+CP20240190,CPP080190,CUS900190,BR023,Synthetic Brokerage 23 Ltd.,commercial property,MB,2024-09-16,Theft & Vandalism,open,24478.15,44916.22,69394.37,2026-09-30
+CP20240191,CPP080191,CUS900191,BR010,Synthetic Brokerage 10 Ltd.,commercial property,AB,2024-12-04,Theft & Vandalism,open,6509.67,9234.91,15744.58,2026-09-30
+CP20230192,CPP080192,CUS900192,BR018,Synthetic Brokerage 18 Ltd.,commercial property,NL,2023-10-24,Business Interruption,closed,40423.59,0.00,40423.59,2026-09-30
+CP20250193,CPP080193,CUS900193,BR004,Synthetic Brokerage 4 Ltd.,commercial property,NL,2025-02-05,Winter Freeze,open,41855.25,34570.78,76426.03,2026-09-30
+CP20210194,CPP080194,CUS900194,BR025,Synthetic Brokerage 25 Ltd.,commercial property,SK,2021-07-04,Theft & Vandalism,closed,242483.53,0.00,242483.53,2026-09-30
+CP20250195,CPP080195,CUS900195,BR006,Synthetic Brokerage 6 Ltd.,commercial property,ON,2025-01-24,Winter Freeze,closed,50280.29,0.00,50280.29,2026-09-30
+CP20240196,CPP080196,CUS900196,BR012,Synthetic Brokerage 12 Ltd.,commercial property,NS,2024-05-06,Windstorm & Hail,closed,8681.18,0.00,8681.18,2026-09-30
+CP20240197,CPP080197,CUS900197,BR008,Synthetic Brokerage 8 Ltd.,commercial property,BC,2024-03-12,Theft & Vandalism,closed,13129.65,0.00,13129.65,2026-09-30
+CP20240198,CPP080198,CUS900198,BR016,Synthetic Brokerage 16 Ltd.,commercial property,AB,2024-01-15,Water Damage / Burst Pipe,closed,104865.60,0.00,104865.60,2026-09-30
+CP20260199,CPP080199,CUS900199,BR023,Synthetic Brokerage 23 Ltd.,commercial property,QC,2026-04-15,Windstorm & Hail,open,23099.95,23419.75,46519.70,2026-09-30
+CP20240200,CPP080200,CUS900200,BR024,Synthetic Brokerage 24 Ltd.,commercial property,BC,2024-10-26,Winter Freeze,closed,359542.18,0.00,359542.18,2026-09-30
+CP20240201,CPP080201,CUS900201,BR009,Synthetic Brokerage 9 Ltd.,commercial property,ON,2024-05-26,Business Interruption,closed,34911.27,0.00,34911.27,2026-09-30
+CP20210202,CPP080202,CUS900202,BR024,Synthetic Brokerage 24 Ltd.,commercial property,SK,2021-02-03,Water Damage / Burst Pipe,open,107869.46,545599.20,653468.66,2026-09-30
+CP20240203,CPP080203,CUS900203,BR023,Synthetic Brokerage 23 Ltd.,commercial property,ON,2024-04-13,Fire & Explosion,open,145196.61,27838.57,173035.18,2026-09-30
+CP20230204,CPP080204,CUS900204,BR008,Synthetic Brokerage 8 Ltd.,commercial property,NL,2023-09-21,Winter Freeze,closed,30982.79,0.00,30982.79,2026-09-30
+CP20240205,CPP080205,CUS900205,BR011,Synthetic Brokerage 11 Ltd.,commercial property,ON,2024-09-02,Water Damage / Burst Pipe,closed,32479.18,0.00,32479.18,2026-09-30
+CP20250206,CPP080206,CUS900206,BR008,Synthetic Brokerage 8 Ltd.,commercial property,NB,2025-02-25,Business Interruption,open,58354.25,19701.33,78055.58,2026-09-30
+CP20260207,CPP080207,CUS900207,BR007,Synthetic Brokerage 7 Ltd.,commercial property,NS,2026-03-08,Water Damage / Burst Pipe,open,30684.67,26708.76,57393.43,2026-09-30
+CP20230208,CPP080208,CUS900208,BR020,Synthetic Brokerage 20 Ltd.,commercial property,BC,2023-09-21,Windstorm & Hail,closed,37333.63,0.00,37333.63,2026-09-30
+CP20250209,CPP080209,CUS900209,BR002,Synthetic Brokerage 2 Ltd.,commercial property,NS,2025-12-10,Winter Freeze,closed,12194.94,0.00,12194.94,2026-09-30
+CP20250210,CPP080210,CUS900210,BR003,Synthetic Brokerage 3 Ltd.,commercial property,MB,2025-11-17,Business Interruption,open,52685.67,89364.98,142050.65,2026-09-30
+CP20250211,CPP080211,CUS900211,BR025,Synthetic Brokerage 25 Ltd.,commercial property,QC,2025-10-15,Business Interruption,open,72646.48,30480.56,103127.04,2026-09-30
+CP20260212,CPP080212,CUS900212,BR016,Synthetic Brokerage 16 Ltd.,commercial property,MB,2026-05-25,Fire & Explosion,open,95113.71,17859.08,112972.79,2026-09-30
+CP20250213,CPP080213,CUS900213,BR002,Synthetic Brokerage 2 Ltd.,commercial property,BC,2025-08-16,Fire & Explosion,closed,16722.83,0.00,16722.83,2026-09-30
+CP20260214,CPP080214,CUS900214,BR004,Synthetic Brokerage 4 Ltd.,commercial property,SK,2026-05-10,Winter Freeze,open,86204.76,12492.20,98696.96,2026-09-30
+CP20220215,CPP080215,CUS900215,BR002,Synthetic Brokerage 2 Ltd.,commercial property,SK,2022-03-17,Winter Freeze,open,12108.52,67785.56,79894.08,2026-09-30
+CP20230216,CPP080216,CUS900216,BR024,Synthetic Brokerage 24 Ltd.,commercial property,ON,2023-02-27,Winter Freeze,closed,35528.78,0.00,35528.78,2026-09-30
+CP20230217,CPP080217,CUS900217,BR009,Synthetic Brokerage 9 Ltd.,commercial property,ON,2023-07-09,Theft & Vandalism,closed,28204.74,0.00,28204.74,2026-09-30
+CP20240218,CPP080218,CUS900218,BR013,Synthetic Brokerage 13 Ltd.,commercial property,BC,2024-11-18,Business Interruption,closed,18851.70,0.00,18851.70,2026-09-30
+CP20230219,CPP080219,CUS900219,BR022,Synthetic Brokerage 22 Ltd.,commercial property,MB,2023-07-07,Theft & Vandalism,closed,15054.22,0.00,15054.22,2026-09-30
+CP20230220,CPP080220,CUS900220,BR018,Synthetic Brokerage 18 Ltd.,commercial property,NS,2023-08-22,Theft & Vandalism,closed,86224.07,0.00,86224.07,2026-09-30

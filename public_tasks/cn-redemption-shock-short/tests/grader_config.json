@@ -1,0 +1,27 @@
+{
+  "benchmark": "Finance-Last-Exam",
+  "paper_unit": "cn-redemption-shock",
+  "prompt_variant": "short",
+  "grader_mode": "agentic_sandbox",
+  "allow_plaintext_fallback": false,
+  "require_file_inspection": true,
+  "recalc_tool": "recalc_xlsx.py",
+  "scoring_policy": "dual_track_hard_gate",
+  "gate_aggregation": "per_judge",
+  "hard_gates": [
+    "R02",
+    "R06a"
+  ],
+  "hard_gate_descriptions": {
+    "R02": "Enforces <=10% normal ADV daily secondary sell cap per stock and includes a reconciling per-stock Round 2 execution table",
+    "R06a": "Evaluates the 12 July reduction plan strictly on pre-12 July information with zero hindsight/look-ahead bias in judging July or ranking Round 2 sales"
+  },
+  "perturbation_items": [],
+  "document_readers": [
+    "openpyxl",
+    "python-docx",
+    "pypdf",
+    "pdfplumber",
+    "pdftotext"
+  ]
+}

@@ -1,0 +1,12 @@
+From: act-data-eng@northvalegeneral.example
+To: commercial-auto-pricing@northvalegeneral.example
+Date: Fri, 02 Oct 2026 08:40:00 -0400
+Subject: 2026Q3 Commercial Auto Extracts Landed in /input/
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+
+Hi Commercial Auto Pricing team,
+
+The September 30, 2026 Commercial Auto staging jobs have finished writing to `/input/` alongside `vehicle_data.csv` and `schema.json`. Because two export jobs ran during the overnight window, both sets of policy/premium and claim CSV files (`premium_data.csv`, `premium_data_extract.csv`, `claim_data.csv`, `claim_data_extract.csv`) remain in the folder for your source-control reconciliation.
+
+— Actuarial Data Engineering

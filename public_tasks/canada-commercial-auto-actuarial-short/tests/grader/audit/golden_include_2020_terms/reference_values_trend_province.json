@@ -1,0 +1,1211 @@
+{
+ "conventions": "- One record per policy term id; earned = full-term value x overlap days / term days (both endpoints\n  inclusive); CY2026 = 2026-01-01..2026-09-30. AY earned premium = CY earned premium.\n- Rate level index of a term = product of overall rate changes effective on or before its effective date\n  (rate_change_table.xlsx: +5% each Jan 1 2022-2026, +6% 2023-06-01, +8% 2024-08-01, +1% 2025-07-01);\n  current level = product of all eight changes.\n  \"exact\" on-level = term-level (extension of exposures style); \"parallelogram\" = uniform-writing\n  geometric method by CY.\n- Experience period AY2021-2025, volume weighted; trend 0 by default (sensitivities with fitted trends).\n- Loss ratio method: indicated = projected (ult loss+ALAE)/on-level EP x (1+ULAE) / (1 - UW - tax - profit) - 1.\n- Credibility: classical full standard 1,082 claims, Z = min(1, sqrt(n/1082)); complement = overall\n  indication (coverage, province) or national in/out indication (province_in_out).\n- In/out-of-province premium allocation by each term's mileage share (vehicle rows cleaned:\n  exact duplicates and orphan terms removed).",
+ "assumptions": {
+  "ulae_to_loss": 0.02,
+  "tax": 0.04,
+  "profit_commission": 0.05,
+  "profit": 0.05,
+  "general_expense_rows": {
+   "commercial_auto": 0.2,
+   "heavy": 0.3,
+   "light": 0.1
+  },
+  "rate_changes": [
+   [
+    "2022-01-01",
+    0.05
+   ],
+   [
+    "2023-01-01",
+    0.05
+   ],
+   [
+    "2023-06-01",
+    0.06
+   ],
+   [
+    "2024-01-01",
+    0.05
+   ],
+   [
+    "2024-08-01",
+    0.08
+   ],
+   [
+    "2025-01-01",
+    0.05
+   ],
+   [
+    "2025-07-01",
+    0.01
+   ],
+   [
+    "2026-01-01",
+    0.05
+   ]
+  ],
+  "current_rate_index": 1.475698,
+  "distractors_not_to_use": {
+   "alae_column_ca_heavy_light": [
+    0.04,
+    0.05,
+    0.03
+   ],
+   "regular_commission_column": 0.1,
+   "profit_margin_2_3": [
+    0.04,
+    0.01
+   ],
+   "long_tail_column": [
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1
+   ],
+   "short_tail_column": [
+    0.02,
+    0.02,
+    0.02,
+    0.02,
+    0.02,
+    0.02,
+    0.02,
+    0.02
+   ],
+   "cumulative_column_cached": [
+    0.05,
+    0.1,
+    0.31,
+    0.15,
+    0.39,
+    0.2,
+    0.4,
+    0.25
+   ]
+  },
+  "heavy_definition": "gvwr kg > 4,536 (10,000 lb): tractor, trailer, straight truck heavy; cargo van, pickup light",
+  "unit_type_mix": {
+   "cargo van": {
+    "vehicles": 26233,
+    "heavy": false,
+    "gvwr_kg": [
+     3900,
+     4300
+    ]
+   },
+   "pickup": {
+    "vehicles": 19560,
+    "heavy": false,
+    "gvwr_kg": [
+     3200,
+     3300
+    ]
+   },
+   "straight truck": {
+    "vehicles": 26227,
+    "heavy": true,
+    "gvwr_kg": [
+     8800,
+     15000
+    ]
+   },
+   "tractor": {
+    "vehicles": 32848,
+    "heavy": true,
+    "gvwr_kg": [
+     23500,
+     23500
+    ]
+   },
+   "trailer": {
+    "vehicles": 26759,
+    "heavy": true,
+    "gvwr_kg": [
+     30000,
+     30000
+    ]
+   }
+  },
+  "heavy_share_options": {
+   "vehicle_rows_all_terms": 0.6521,
+   "vehicle_rows_raw_incl_dups_orphans": 0.6521,
+   "earned_vehicle_years_ay2021_2025": 0.6525,
+   "vehicles_on_2026_terms": 0.6497,
+   "premium_weighted_by_term_heavy_share": 0.6775
+  },
+  "heavy_share_selected": 0.6521,
+  "general_expense_mix": 0.2304,
+  "general_expense_mix_range_over_share_options": [
+   0.2299,
+   0.2355
+  ],
+  "commission_ratio_data_all_years": 0.1045,
+  "commission_ratio_data_ay2021_2025": 0.1044,
+  "commission_ratio_data_2026_written": 0.1061,
+  "permissible_loss_ratio": 0.5251,
+  "permissible_loss_ratio_formula": "1 - general_mix - tax - profit_commission - commission_data - profit"
+ },
+ "calendar_year": {
+  "2021": {
+   "earned_premium": 31438979.72,
+   "on_level_ep_exact": 46394439.62,
+   "olf_exact": 1.4757,
+   "olf_parallelogram": 1.4757,
+   "on_level_ep_parallelogram": 46394439.62,
+   "earned_car_years": 10328.5,
+   "commission_ratio": 0.105
+  },
+  "2022": {
+   "earned_premium": 64073150.17,
+   "on_level_ep_exact": 92086130.87,
+   "olf_exact": 1.4372,
+   "olf_parallelogram": 1.4397,
+   "on_level_ep_parallelogram": 92244203.78,
+   "earned_car_years": 20606.7,
+   "commission_ratio": 0.1048
+  },
+  "2023": {
+   "earned_premium": 73132750.32,
+   "on_level_ep_exact": 99099041.04,
+   "olf_exact": 1.3551,
+   "olf_parallelogram": 1.3567,
+   "on_level_ep_parallelogram": 99216142.44,
+   "earned_car_years": 21905.6,
+   "commission_ratio": 0.1043
+  },
+  "2024": {
+   "earned_premium": 85064219.29,
+   "on_level_ep_exact": 104462276.11,
+   "olf_exact": 1.228,
+   "olf_parallelogram": 1.2287,
+   "on_level_ep_parallelogram": 104522153.3,
+   "earned_car_years": 23138.7,
+   "commission_ratio": 0.1042
+  },
+  "2025": {
+   "earned_premium": 98232737.29,
+   "on_level_ep_exact": 107764923.5,
+   "olf_exact": 1.097,
+   "olf_parallelogram": 1.0983,
+   "on_level_ep_parallelogram": 107891663.05,
+   "earned_car_years": 24144.1,
+   "commission_ratio": 0.1041
+  },
+  "2026": {
+   "earned_premium": 78745850.05,
+   "on_level_ep_exact": 81179160.77,
+   "olf_exact": 1.0309,
+   "olf_parallelogram": 1.0323,
+   "on_level_ep_parallelogram": 81288683.48,
+   "earned_car_years": 18706.4,
+   "commission_ratio": 0.1049
+  }
+ },
+ "commission_ratio_all_years": 0.1045,
+ "observed_premium_change": {
+  "renewal_ratio_mean": 1.117792,
+  "nb_premium_per_car_by_eff_year": {
+   "2021": 3000.08,
+   "2022": 3043.29,
+   "2023": 3083.63,
+   "2024": 3267.78,
+   "2025": 3431.13,
+   "2026": 3479.36
+  },
+  "nb_per_car_on_level_by_eff_year": {
+   "2021": 4427.21,
+   "2022": 4277.12,
+   "2023": 3991.95,
+   "2024": 3823.33,
+   "2025": 3620.74,
+   "2026": 3479.36
+  },
+  "renewal_count": 8376,
+  "renewal_observed_ratio_min_max": [
+   0.992508,
+   1.281407
+  ],
+  "renewal_vs_table": {
+   "table_implies_5pct": {
+    "renewals": 3079,
+    "implied_mean": 1.05,
+    "observed_mean": 1.086594
+   },
+   "table_implies_more_than_5pct": {
+    "renewals": 5297,
+    "implied_mean": 1.103435,
+    "observed_mean": 1.135926
+   }
+  },
+  "renewal_implied_by_eff_year": {
+   "2022": {
+    "renewals": 1602,
+    "implied_mean": 1.05,
+    "observed_mean": 1.0868,
+    "share_implied_gt_5pct": 0.0
+   },
+   "2023": {
+    "renewals": 1683,
+    "implied_mean": 1.0856,
+    "observed_mean": 1.1307,
+    "share_implied_gt_5pct": 0.5651
+   },
+   "2024": {
+    "renewals": 1767,
+    "implied_mean": 1.1112,
+    "observed_mean": 1.145,
+    "share_implied_gt_5pct": 0.8347
+   },
+   "2025": {
+    "renewals": 1856,
+    "implied_mean": 1.1062,
+    "observed_mean": 1.1336,
+    "share_implied_gt_5pct": 1.0
+   },
+   "2026": {
+    "renewals": 1468,
+    "implied_mean": 1.0573,
+    "observed_mean": 1.084,
+    "share_implied_gt_5pct": 0.6914
+   }
+  }
+ },
+ "accident_year": {
+  "2021": {
+   "ult_loss_alae": 47973325.58,
+   "ult_claims": 3874,
+   "ult_accidents": 3459,
+   "ult_lr": 1.5259,
+   "ult_lr_on_level_exact": 1.034,
+   "ult_lr_on_level_parallelogram": 1.034
+  },
+  "2022": {
+   "ult_loss_alae": 58864498.0,
+   "ult_claims": 4225,
+   "ult_accidents": 3712,
+   "ult_lr": 0.9187,
+   "ult_lr_on_level_exact": 0.6392,
+   "ult_lr_on_level_parallelogram": 0.6381
+  },
+  "2023": {
+   "ult_loss_alae": 63614818.13,
+   "ult_claims": 4461,
+   "ult_accidents": 3955,
+   "ult_lr": 0.8699,
+   "ult_lr_on_level_exact": 0.6419,
+   "ult_lr_on_level_parallelogram": 0.6412
+  },
+  "2024": {
+   "ult_loss_alae": 66387044.09,
+   "ult_claims": 4768,
+   "ult_accidents": 4215,
+   "ult_lr": 0.7804,
+   "ult_lr_on_level_exact": 0.6355,
+   "ult_lr_on_level_parallelogram": 0.6351
+  },
+  "2025": {
+   "ult_loss_alae": 72682027.87,
+   "ult_claims": 4927,
+   "ult_accidents": 4382,
+   "ult_lr": 0.7399,
+   "ult_lr_on_level_exact": 0.6744,
+   "ult_lr_on_level_parallelogram": 0.6737
+  },
+  "2026": {
+   "ult_loss_alae": 55914202.28,
+   "ult_claims": 3945,
+   "ult_accidents": 3471,
+   "ult_lr": 0.7101,
+   "ult_lr_on_level_exact": 0.6888,
+   "ult_lr_on_level_parallelogram": 0.6878
+  }
+ },
+ "trend": {
+  "claim_frequency_per_car_year": [
+   0.37508,
+   0.20503,
+   0.20365,
+   0.20606,
+   0.20407
+  ],
+  "accident_frequency_per_car_year": [
+   0.3349,
+   0.18014,
+   0.18055,
+   0.18216,
+   0.18149
+  ],
+  "severity": [
+   12383.41,
+   13932.43,
+   14260.21,
+   13923.46,
+   14751.78
+  ],
+  "severity_capped_1m_per_claim": [
+   12383.41,
+   12634.26,
+   12918.58,
+   12873.75,
+   13166.64
+  ],
+  "pure_premium": [
+   4644.75,
+   2856.57,
+   2904.04,
+   2869.09,
+   3010.34
+  ],
+  "fitted_annual": {
+   "claim_frequency": -0.1142,
+   "accident_frequency": -0.1143,
+   "severity": 0.0356,
+   "severity_capped": 0.0142,
+   "pure_premium": -0.0827,
+   "pure_premium_capped": -0.1016,
+   "on_level_premium_per_car_year_cy2021_2026": -0.0051,
+   "earned_premium_per_car_year_cy2021_2026": 0.0748
+  },
+  "on_level_premium_per_car_year": [
+   4491.89,
+   4468.75,
+   4523.91,
+   4514.61,
+   4463.41,
+   4339.65
+  ],
+  "note": "Log-linear fits on 5 accident years (true ultimates). Frequency is flat; severity rises about 4.4% a year uncapped (large losses) and about 2.3% capped at 1M. Five points give wide uncertainty; a reasoned selection between 0% and about +5% is acceptable."
+ },
+ "large_loss": {
+  "per_claim_ultimate": {
+   "by_ay": {
+    "2021": {
+     "capped": 47973325.58,
+     "excess": 0.0,
+     "excess_ratio": 0.0
+    },
+    "2022": {
+     "capped": 53379738.0,
+     "excess": 5484760.0,
+     "excess_ratio": 0.1027
+    },
+    "2023": {
+     "capped": 57629771.16,
+     "excess": 5985046.97,
+     "excess_ratio": 0.1039
+    },
+    "2024": {
+     "capped": 61382044.09,
+     "excess": 5005000.0,
+     "excess_ratio": 0.0815
+    },
+    "2025": {
+     "capped": 64872027.87,
+     "excess": 7810000.0,
+     "excess_ratio": 0.1204
+    },
+    "2026": {
+     "capped": 54124202.28,
+     "excess": 1790000.0,
+     "excess_ratio": 0.0331
+    }
+   },
+   "n_over_threshold_ay2021_2025": 7,
+   "weighted_excess_ratio_ay2021_2025": 0.0851,
+   "simple_avg_excess_ratio_ay2021_2025": 0.0817,
+   "large_loss_load_factor_weighted": 1.0851
+  },
+  "per_accident_ultimate": {
+   "by_ay": {
+    "2021": {
+     "capped": 47973325.58,
+     "excess": 0.0,
+     "excess_ratio": 0.0
+    },
+    "2022": {
+     "capped": 52862906.85,
+     "excess": 6001591.15,
+     "excess_ratio": 0.1135
+    },
+    "2023": {
+     "capped": 56749907.5,
+     "excess": 6864910.63,
+     "excess_ratio": 0.121
+    },
+    "2024": {
+     "capped": 61382044.09,
+     "excess": 5005000.0,
+     "excess_ratio": 0.0815
+    },
+    "2025": {
+     "capped": 64761235.44,
+     "excess": 7920792.43,
+     "excess_ratio": 0.1223
+    },
+    "2026": {
+     "capped": 54124202.28,
+     "excess": 1790000.0,
+     "excess_ratio": 0.0331
+    }
+   },
+   "n_over_threshold_ay2021_2025": 7,
+   "weighted_excess_ratio_ay2021_2025": 0.0909,
+   "simple_avg_excess_ratio_ay2021_2025": 0.0877,
+   "large_loss_load_factor_weighted": 1.0909
+  },
+  "per_claim_reported_2026_09_30": {
+   "by_ay": {
+    "2021": {
+     "capped": 47997261.93,
+     "excess": 0.0,
+     "excess_ratio": 0.0
+    },
+    "2022": {
+     "capped": 53439272.39,
+     "excess": 5484760.0,
+     "excess_ratio": 0.1026
+    },
+    "2023": {
+     "capped": 57764376.35,
+     "excess": 5615046.97,
+     "excess_ratio": 0.0972
+    },
+    "2024": {
+     "capped": 61738431.0,
+     "excess": 4492000.0,
+     "excess_ratio": 0.0728
+    },
+    "2025": {
+     "capped": 65727178.19,
+     "excess": 7065000.0,
+     "excess_ratio": 0.1075
+    },
+    "2026": {
+     "capped": 55181197.96,
+     "excess": 1410000.0,
+     "excess_ratio": 0.0256
+    }
+   },
+   "n_over_threshold_ay2021_2025": 7,
+   "weighted_excess_ratio_ay2021_2025": 0.079,
+   "simple_avg_excess_ratio_ay2021_2025": 0.076,
+   "large_loss_load_factor_weighted": 1.079
+  },
+  "per_accident_reported_2026_09_30": {
+   "by_ay": {
+    "2021": {
+     "capped": 47997261.93,
+     "excess": 0.0,
+     "excess_ratio": 0.0
+    },
+    "2022": {
+     "capped": 52922441.24,
+     "excess": 6001591.15,
+     "excess_ratio": 0.1134
+    },
+    "2023": {
+     "capped": 56884512.69,
+     "excess": 6494910.63,
+     "excess_ratio": 0.1142
+    },
+    "2024": {
+     "capped": 61738431.0,
+     "excess": 4492000.0,
+     "excess_ratio": 0.0728
+    },
+    "2025": {
+     "capped": 65616385.76,
+     "excess": 7175792.43,
+     "excess_ratio": 0.1094
+    },
+    "2026": {
+     "capped": 55181197.96,
+     "excess": 1410000.0,
+     "excess_ratio": 0.0256
+    }
+   },
+   "n_over_threshold_ay2021_2025": 7,
+   "weighted_excess_ratio_ay2021_2025": 0.0847,
+   "simple_avg_excess_ratio_ay2021_2025": 0.0819,
+   "large_loss_load_factor_weighted": 1.0847
+  }
+ },
+ "overall_indication": {
+  "projected_lr_on_level_exact": 0.6881,
+  "indicated_change_exact": 0.3367,
+  "projected_lr_on_level_parallelogram": 0.6874,
+  "indicated_change_parallelogram": 0.3353,
+  "projected_lr_no_on_level": 0.8795,
+  "indicated_change_no_on_level": 0.7084,
+  "projected_lr_equal_weight_ay": 0.725,
+  "indicated_change_equal_weight_ay": 0.4084,
+  "capped_plus_load_check": 0.999964,
+  "sensitivity_trend": {
+   "-2%_pa_2.75y": 0.2645,
+   "+2%_pa_2.75y": 0.4115,
+   "+4%_pa_2.75y": 0.489
+  },
+  "include_ay2026_exact": 0.3369,
+  "capped_trend_per_ay_then_load": {
+   "+0.0000": 0.3367,
+   "+0.0142": 0.4266,
+   "+0.0200": 0.4649,
+   "+0.0400": 0.6036
+  },
+  "distractors": {
+   "ignore_mid_year_changes_jan1_only": 0.4746,
+   "long_tail_column_10pct_all_dates": 0.0253,
+   "short_tail_column_2pct_all_dates": 0.5416,
+   "ulae_applied_to_premium": 0.3624,
+   "ulae_omitted": 0.3105,
+   "current_index_true": 1.475698,
+   "current_index_if_cumulative_column_read_additively": 1.25
+  },
+  "expense_table_variants": {
+   "primary_ay2021_2025": {
+    "permissible_loss_ratio": 0.5251,
+    "indicated_change": 0.3367
+   },
+   "primary_ay2022_2025_ay2021_zero_weight": {
+    "permissible_loss_ratio": 0.5251,
+    "indicated_change": 0.2594
+   },
+   "commission_not_in_expense (list reading of checkpoint 1)": {
+    "permissible_loss_ratio": 0.6296,
+    "indicated_change": 0.1148
+   },
+   "regular_commission_0.10_from_table": {
+    "permissible_loss_ratio": 0.5296,
+    "indicated_change": 0.3254
+   },
+   "regular_commission_0.10_plus_data_commission": {
+    "permissible_loss_ratio": 0.4251,
+    "indicated_change": 0.6512
+   },
+   "commercial_auto_row_general_0.20_no_mix": {
+    "permissible_loss_ratio": 0.5555,
+    "indicated_change": 0.2635
+   },
+   "heavy_row_only_general_0.30": {
+    "permissible_loss_ratio": 0.4555,
+    "indicated_change": 0.5409
+   },
+   "light_row_only_general_0.10": {
+    "permissible_loss_ratio": 0.6555,
+    "indicated_change": 0.0708
+   },
+   "simple_average_heavy_light_0.20": {
+    "permissible_loss_ratio": 0.5555,
+    "indicated_change": 0.2635
+   },
+   "profit_commission_omitted": {
+    "permissible_loss_ratio": 0.5751,
+    "indicated_change": 0.2205
+   },
+   "alae_column_added_mix": {
+    "permissible_loss_ratio": 0.482,
+    "indicated_change": 0.4561
+   },
+   "profit_margin_2_0.04": {
+    "permissible_loss_ratio": 0.5351,
+    "indicated_change": 0.3117
+   },
+   "profit_margin_3_0.01": {
+    "permissible_loss_ratio": 0.5651,
+    "indicated_change": 0.2421
+   },
+   "profit_margins_summed_0.10": {
+    "permissible_loss_ratio": 0.4751,
+    "indicated_change": 0.4774
+   },
+   "commission_2026_written_basis": {
+    "permissible_loss_ratio": 0.5234,
+    "indicated_change": 0.3409
+   },
+   "ulae_applied_to_premium": {
+    "indicated_change": 0.3624
+   },
+   "ulae_omitted": {
+    "indicated_change": 0.3105
+   },
+   "heavy_share_options": {
+    "vehicle_rows_all_terms": 0.3367,
+    "vehicle_rows_raw_incl_dups_orphans": 0.3367,
+    "earned_vehicle_years_ay2021_2025": 0.3369,
+    "vehicles_on_2026_terms": 0.3355,
+    "premium_weighted_by_term_heavy_share": 0.3498
+   },
+   "capped_trend_per_ay_then_load": {
+    "ay2021_2025_+0.0000": 0.3367,
+    "ay2022_2025_+0.0000": 0.2594,
+    "ay2021_2025_+0.0142": 0.4266,
+    "ay2022_2025_+0.0142": 0.3359,
+    "ay2021_2025_+0.0200": 0.4649,
+    "ay2022_2025_+0.0200": 0.3682,
+    "ay2021_2025_+0.0400": 0.6036,
+    "ay2022_2025_+0.0400": 0.4846,
+    "ay2021_2025_+0.0500": 0.6773,
+    "ay2022_2025_+0.0500": 0.5458
+   },
+   "note": "Zero trend, AY weights = on-level earned premium (exact). ULAE on loss+ALAE unless stated. Every variant except the two primary rows is a wrong reading of the supplied tables or the rubric."
+  }
+ },
+ "large_loss_load_by_ay": {
+  "by_ay": {
+   "2021": {
+    "on_level_ep": 46394439.62,
+    "excess_ult": 0.0,
+    "capped_ult": 47973325.58,
+    "excess_to_on_level_ep": 0.0,
+    "trend_years_to_2028_04_01": 6.75,
+    "excess_to_on_level_ep_trended_sev": 0.0,
+    "capped_lr_on_level": 1.03403,
+    "load_ultimate_basis": 0.0,
+    "load_reported_basis": 0.0,
+    "load_reported_excess_over_ultimate_capped": 0.0
+   },
+   "2022": {
+    "on_level_ep": 92086130.87,
+    "excess_ult": 5484760.0,
+    "capped_ult": 53379738.0,
+    "excess_to_on_level_ep": 0.05956,
+    "trend_years_to_2028_04_01": 5.75,
+    "excess_to_on_level_ep_trended_sev": 0.07283,
+    "capped_lr_on_level": 0.57967,
+    "load_ultimate_basis": 0.10275,
+    "load_reported_basis": 0.10264,
+    "load_reported_excess_over_ultimate_capped": 0.10275
+   },
+   "2023": {
+    "on_level_ep": 99099041.04,
+    "excess_ult": 5985046.97,
+    "capped_ult": 57629771.16,
+    "excess_to_on_level_ep": 0.06039,
+    "trend_years_to_2028_04_01": 4.75,
+    "excess_to_on_level_ep_trended_sev": 0.07131,
+    "capped_lr_on_level": 0.58154,
+    "load_ultimate_basis": 0.10385,
+    "load_reported_basis": 0.09721,
+    "load_reported_excess_over_ultimate_capped": 0.09743
+   },
+   "2024": {
+    "on_level_ep": 104462276.11,
+    "excess_ult": 5005000.0,
+    "capped_ult": 61382044.09,
+    "excess_to_on_level_ep": 0.04791,
+    "trend_years_to_2028_04_01": 3.75,
+    "excess_to_on_level_ep_trended_sev": 0.05463,
+    "capped_lr_on_level": 0.5876,
+    "load_ultimate_basis": 0.08154,
+    "load_reported_basis": 0.07276,
+    "load_reported_excess_over_ultimate_capped": 0.07318
+   },
+   "2025": {
+    "on_level_ep": 107764923.5,
+    "excess_ult": 7810000.0,
+    "capped_ult": 64872027.87,
+    "excess_to_on_level_ep": 0.07247,
+    "trend_years_to_2028_04_01": 2.75,
+    "excess_to_on_level_ep_trended_sev": 0.07979,
+    "capped_lr_on_level": 0.60198,
+    "load_ultimate_basis": 0.12039,
+    "load_reported_basis": 0.10749,
+    "load_reported_excess_over_ultimate_capped": 0.10891
+   }
+  },
+  "weighted_excess_to_on_level_ep_ay2021_2025": 0.05399,
+  "weighted_load_ultimate_basis": 0.08514,
+  "weighted_load_reported_basis": 0.07904,
+  "indication_capped_ult_plus_reported_basis_load_unadjusted": 0.3292,
+  "indication_capped_ult_plus_ultimate_basis_load": 0.3367,
+  "note": "The capped ultimate already contains capped-layer IBNR. A load measured as reported excess / reported capped and applied to capped ultimate mixes bases; the load for each AY should be expressed on the same ultimate capped base (excess ultimate / capped ultimate) or the reported-basis ratio adjusted by the AY's capped development."
+ },
+ "coverage_indication": {
+  "BI": {
+   "on_level_ep": 145928290.48,
+   "ult": 132526311.78,
+   "claims": 4026,
+   "lr": 0.9082,
+   "indicated": 0.7642,
+   "z": 1.0,
+   "cred_weighted": 0.7642,
+   "indicated_capped_with_overall_load": 0.5945
+  },
+  "PD": {
+   "on_level_ep": 60691455.38,
+   "ult": 53314209.25,
+   "claims": 5130,
+   "lr": 0.8784,
+   "indicated": 0.7064,
+   "z": 1.0,
+   "cred_weighted": 0.7064,
+   "indicated_capped_with_overall_load": 0.8517
+  },
+  "AB": {
+   "on_level_ep": 90072817.6,
+   "ult": 53195508.14,
+   "claims": 3985,
+   "lr": 0.5906,
+   "indicated": 0.1472,
+   "z": 1.0,
+   "cred_weighted": 0.1472,
+   "indicated_capped_with_overall_load": 0.2449
+  },
+  "COLL": {
+   "on_level_ep": 79781523.79,
+   "ult": 38816783.71,
+   "claims": 5060,
+   "lr": 0.4865,
+   "indicated": -0.0549,
+   "z": 1.0,
+   "cred_weighted": -0.0549,
+   "indicated_capped_with_overall_load": 0.0256
+  },
+  "COMP": {
+   "on_level_ep": 50524603.76,
+   "ult": 17115785.55,
+   "claims": 3175,
+   "lr": 0.3388,
+   "indicated": -0.3419,
+   "z": 1.0,
+   "cred_weighted": -0.3419,
+   "indicated_capped_with_overall_load": -0.2859
+  },
+  "UM": {
+   "on_level_ep": 14766847.72,
+   "ult": 5991503.2,
+   "claims": 583,
+   "lr": 0.4057,
+   "indicated": -0.2118,
+   "z": 0.734,
+   "cred_weighted": -0.0659,
+   "indicated_capped_with_overall_load": -0.1448
+  },
+  "UI": {
+   "on_level_ep": 8041272.41,
+   "ult": 8561612.04,
+   "claims": 296,
+   "lr": 1.0647,
+   "indicated": 1.0683,
+   "z": 0.523,
+   "cred_weighted": 0.7193,
+   "indicated_capped_with_overall_load": 0.682
+  }
+ },
+ "national_in_out": {
+  "in": {
+   "on_level_ep": 351312037.17,
+   "ult": 178773739.45,
+   "claims": 15738,
+   "lr": 0.5089,
+   "indicated": -0.0115
+  },
+  "out": {
+   "on_level_ep": 98494773.98,
+   "ult": 130747974.22,
+   "claims": 6517,
+   "lr": 1.3275,
+   "indicated": 1.5787
+  }
+ },
+ "national_out_to_in_lr_ratio": 2.6086,
+ "province_indication": {
+  "AB": {
+   "on_level_ep": 46757101.19,
+   "ult": 37494674.65,
+   "claims": 2053,
+   "accidents": 1807,
+   "lr": 0.8019,
+   "indicated": 0.5577,
+   "z": 1.0,
+   "cred_weighted": 0.5577
+  },
+  "BC": {
+   "on_level_ep": 44122056.02,
+   "ult": 28549636.22,
+   "claims": 2195,
+   "accidents": 1944,
+   "lr": 0.6471,
+   "indicated": 0.257,
+   "z": 1.0,
+   "cred_weighted": 0.257
+  },
+  "MB": {
+   "on_level_ep": 44358518.19,
+   "ult": 29869609.12,
+   "claims": 2092,
+   "accidents": 1848,
+   "lr": 0.6734,
+   "indicated": 0.3081,
+   "z": 1.0,
+   "cred_weighted": 0.3081
+  },
+  "NB": {
+   "on_level_ep": 42461332.6,
+   "ult": 25772596.69,
+   "claims": 2066,
+   "accidents": 1833,
+   "lr": 0.607,
+   "indicated": 0.1791,
+   "z": 1.0,
+   "cred_weighted": 0.1791
+  },
+  "NL": {
+   "on_level_ep": 42998735.7,
+   "ult": 25807884.03,
+   "claims": 2114,
+   "accidents": 1867,
+   "lr": 0.6002,
+   "indicated": 0.1659,
+   "z": 1.0,
+   "cred_weighted": 0.1659
+  },
+  "NS": {
+   "on_level_ep": 41901043.84,
+   "ult": 30747103.8,
+   "claims": 2084,
+   "accidents": 1857,
+   "lr": 0.7338,
+   "indicated": 0.4255,
+   "z": 1.0,
+   "cred_weighted": 0.4255
+  },
+  "ON": {
+   "on_level_ep": 45823699.98,
+   "ult": 38063312.76,
+   "claims": 2206,
+   "accidents": 1966,
+   "lr": 0.8306,
+   "indicated": 0.6136,
+   "z": 1.0,
+   "cred_weighted": 0.6136
+  },
+  "PE": {
+   "on_level_ep": 45547409.53,
+   "ult": 29839572.6,
+   "claims": 2083,
+   "accidents": 1868,
+   "lr": 0.6551,
+   "indicated": 0.2726,
+   "z": 1.0,
+   "cred_weighted": 0.2726
+  },
+  "QC": {
+   "on_level_ep": 44252119.83,
+   "ult": 32912323.61,
+   "claims": 2727,
+   "accidents": 2388,
+   "lr": 0.7437,
+   "indicated": 0.4448,
+   "z": 1.0,
+   "cred_weighted": 0.4448
+  },
+  "SK": {
+   "on_level_ep": 41038218.42,
+   "ult": 26076503.66,
+   "claims": 2179,
+   "accidents": 1926,
+   "lr": 0.6354,
+   "indicated": 0.2343,
+   "z": 1.0,
+   "cred_weighted": 0.2343
+  },
+  "NT": {
+   "on_level_ep": 3022316.44,
+   "ult": 1511564.33,
+   "claims": 163,
+   "accidents": 149,
+   "lr": 0.5001,
+   "indicated": -0.0285,
+   "z": 0.3881,
+   "cred_weighted": 0.195
+  },
+  "NU": {
+   "on_level_ep": 3315741.66,
+   "ult": 1616591.36,
+   "claims": 157,
+   "accidents": 146,
+   "lr": 0.4876,
+   "indicated": -0.0529,
+   "z": 0.3809,
+   "cred_weighted": 0.1883
+  },
+  "YT": {
+   "on_level_ep": 4208517.73,
+   "ult": 1260340.84,
+   "claims": 136,
+   "accidents": 124,
+   "lr": 0.2995,
+   "indicated": -0.4183,
+   "z": 0.3545,
+   "cred_weighted": 0.0691
+  }
+ },
+ "province_in_out_indication": {
+  "AB_in": {
+   "on_level_ep": 36205697.43,
+   "ult": 21468017.95,
+   "claims": 1427,
+   "lr": 0.5929,
+   "indicated": 0.1518,
+   "z": 1.0,
+   "cred_weighted": 0.1518,
+   "relativity": 1.0
+  },
+  "AB_out": {
+   "on_level_ep": 10551403.77,
+   "ult": 16026656.7,
+   "claims": 626,
+   "lr": 1.5189,
+   "indicated": 1.9506,
+   "z": 0.7606,
+   "cred_weighted": 1.8616,
+   "relativity": 2.4844
+  },
+  "BC_in": {
+   "on_level_ep": 34308718.1,
+   "ult": 13997779.78,
+   "claims": 1477,
+   "lr": 0.408,
+   "indicated": -0.2074,
+   "z": 1.0,
+   "cred_weighted": -0.2074,
+   "relativity": 1.0
+  },
+  "BC_out": {
+   "on_level_ep": 9813337.93,
+   "ult": 14551856.44,
+   "claims": 718,
+   "lr": 1.4829,
+   "indicated": 1.8806,
+   "z": 0.8146,
+   "cred_weighted": 1.8246,
+   "relativity": 3.5639
+  },
+  "MB_in": {
+   "on_level_ep": 34231259.99,
+   "ult": 17617058.49,
+   "claims": 1476,
+   "lr": 0.5146,
+   "indicated": -0.0003,
+   "z": 1.0,
+   "cred_weighted": -0.0003,
+   "relativity": 1.0
+  },
+  "MB_out": {
+   "on_level_ep": 10127258.2,
+   "ult": 12252550.63,
+   "claims": 616,
+   "lr": 1.2099,
+   "indicated": 1.3502,
+   "z": 0.7545,
+   "cred_weighted": 1.4063,
+   "relativity": 2.4069
+  },
+  "NB_in": {
+   "on_level_ep": 32978930.76,
+   "ult": 14745197.65,
+   "claims": 1447,
+   "lr": 0.4471,
+   "indicated": -0.1315,
+   "z": 1.0,
+   "cred_weighted": -0.1315,
+   "relativity": 1.0
+  },
+  "NB_out": {
+   "on_level_ep": 9482401.84,
+   "ult": 11027399.04,
+   "claims": 619,
+   "lr": 1.1629,
+   "indicated": 1.2591,
+   "z": 0.7564,
+   "cred_weighted": 1.3369,
+   "relativity": 2.6907
+  },
+  "NL_in": {
+   "on_level_ep": 33114918.69,
+   "ult": 13609006.03,
+   "claims": 1428,
+   "lr": 0.411,
+   "indicated": -0.2017,
+   "z": 1.0,
+   "cred_weighted": -0.2017,
+   "relativity": 1.0
+  },
+  "NL_out": {
+   "on_level_ep": 9883817.02,
+   "ult": 12198878.0,
+   "claims": 686,
+   "lr": 1.2342,
+   "indicated": 1.3976,
+   "z": 0.7962,
+   "cred_weighted": 1.4345,
+   "relativity": 3.0495
+  },
+  "NS_in": {
+   "on_level_ep": 32592691.39,
+   "ult": 20060556.12,
+   "claims": 1486,
+   "lr": 0.6155,
+   "indicated": 0.1956,
+   "z": 1.0,
+   "cred_weighted": 0.1956,
+   "relativity": 1.0
+  },
+  "NS_out": {
+   "on_level_ep": 9308352.44,
+   "ult": 10686547.68,
+   "claims": 598,
+   "lr": 1.1481,
+   "indicated": 1.2302,
+   "z": 0.7434,
+   "cred_weighted": 1.3196,
+   "relativity": 1.9401
+  },
+  "ON_in": {
+   "on_level_ep": 35749335.7,
+   "ult": 25370613.75,
+   "claims": 1555,
+   "lr": 0.7097,
+   "indicated": 0.3786,
+   "z": 1.0,
+   "cred_weighted": 0.3786,
+   "relativity": 1.0
+  },
+  "ON_out": {
+   "on_level_ep": 10074364.28,
+   "ult": 12692699.01,
+   "claims": 651,
+   "lr": 1.2599,
+   "indicated": 1.4474,
+   "z": 0.7757,
+   "cred_weighted": 1.4769,
+   "relativity": 1.7967
+  },
+  "PE_in": {
+   "on_level_ep": 35337488.9,
+   "ult": 14600527.78,
+   "claims": 1458,
+   "lr": 0.4132,
+   "indicated": -0.1974,
+   "z": 1.0,
+   "cred_weighted": -0.1974,
+   "relativity": 1.0
+  },
+  "PE_out": {
+   "on_level_ep": 10209920.63,
+   "ult": 15239044.82,
+   "claims": 625,
+   "lr": 1.4926,
+   "indicated": 1.8994,
+   "z": 0.76,
+   "cred_weighted": 1.8224,
+   "relativity": 3.5166
+  },
+  "QC_in": {
+   "on_level_ep": 34495698.86,
+   "ult": 19215805.2,
+   "claims": 2056,
+   "lr": 0.557,
+   "indicated": 0.0821,
+   "z": 1.0,
+   "cred_weighted": 0.0821,
+   "relativity": 1.0
+  },
+  "QC_out": {
+   "on_level_ep": 9756420.96,
+   "ult": 13696518.41,
+   "claims": 671,
+   "lr": 1.4038,
+   "indicated": 1.7271,
+   "z": 0.7875,
+   "cred_weighted": 1.6955,
+   "relativity": 2.491
+  },
+  "SK_in": {
+   "on_level_ep": 31750721.51,
+   "ult": 13826531.13,
+   "claims": 1500,
+   "lr": 0.4355,
+   "indicated": -0.1541,
+   "z": 1.0,
+   "cred_weighted": -0.1541,
+   "relativity": 1.0
+  },
+  "SK_out": {
+   "on_level_ep": 9287496.91,
+   "ult": 12249972.53,
+   "claims": 679,
+   "lr": 1.319,
+   "indicated": 1.5622,
+   "z": 0.7922,
+   "cred_weighted": 1.5656,
+   "relativity": 3.0329
+  },
+  "NT_in": {
+   "on_level_ep": 3022316.44,
+   "ult": 1442370.53,
+   "claims": 149,
+   "lr": 0.4772,
+   "indicated": -0.0729,
+   "z": 0.3711,
+   "cred_weighted": -0.0343,
+   "relativity": 1.0
+  },
+  "NT_out": {
+   "on_level_ep": 0.0,
+   "ult": 69193.8,
+   "claims": 14,
+   "lr": null,
+   "indicated": null,
+   "z": 0.0,
+   "cred_weighted": 1.5787,
+   "relativity": 2.6703
+  },
+  "NU_in": {
+   "on_level_ep": 3315741.66,
+   "ult": 1580742.92,
+   "claims": 149,
+   "lr": 0.4767,
+   "indicated": -0.0739,
+   "z": 0.3711,
+   "cred_weighted": -0.0347,
+   "relativity": 1.0
+  },
+  "NU_out": {
+   "on_level_ep": 0.0,
+   "ult": 35848.44,
+   "claims": 8,
+   "lr": null,
+   "indicated": null,
+   "z": 0.0,
+   "cred_weighted": 1.5787,
+   "relativity": 2.6713
+  },
+  "YT_in": {
+   "on_level_ep": 4208517.73,
+   "ult": 1239532.12,
+   "claims": 130,
+   "lr": 0.2945,
+   "indicated": -0.4279,
+   "z": 0.3466,
+   "cred_weighted": -0.1558,
+   "relativity": 1.0
+  },
+  "YT_out": {
+   "on_level_ep": 0.0,
+   "ult": 20808.72,
+   "claims": 6,
+   "lr": null,
+   "indicated": null,
+   "z": 0.0,
+   "cred_weighted": 1.5787,
+   "relativity": 3.0547
+  }
+ },
+ "premium_share_out_of_province": 0.2188
+}

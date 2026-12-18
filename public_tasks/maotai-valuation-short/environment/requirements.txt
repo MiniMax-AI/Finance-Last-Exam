@@ -1,0 +1,20 @@
+# 镜像内 Python 依赖（全部固定版本）
+openpyxl==3.1.5
+xlsxwriter==3.2.9
+pandas==2.3.3
+numpy==2.5.3
+pdfplumber==0.11.10
+pypdf==6.19.0
+# 以下为间接依赖
+cffi==2.1.1
+charset-normalizer==3.5.2
+cryptography==50.0.2
+et-xmlfile==2.0.0
+pdfminer-six==20260107
+pillow==12.3.0
+pycparser==3.0
+pypdfium2==5.13.0
+python-dateutil==2.9.0.post0
+pytz==2026.4
+six==1.17.0
+tzdata==2026.4

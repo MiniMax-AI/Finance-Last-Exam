@@ -1,0 +1,8 @@
+ticker,name,trade_date,open,high,low,close,volume,source
+META,Meta Platforms,2026-10-12,728.50,752.24,727.64,742.96,24882398.00,neodata quote_and_kline 不复权
+META,Meta Platforms,2026-10-13,735.99,771.27,734.84,762.50,22706229.00,neodata quote_and_kline 不复权
+META,Meta Platforms,2026-10-14,760.75,761.50,734.29,737.54,16236331.00,neodata quote_and_kline 不复权
+META,Meta Platforms,2026-10-15,726.56,743.97,715.58,736.72,16891511.00,neodata quote_and_kline 不复权
+META,Meta Platforms,2026-10-16,736.70,738.49,702.71,709.33,20643771.00,neodata quote_and_kline 不复权
+META,Meta Platforms,2026-10-19,707.16,708.83,693.86,705.44,16260881.00,neodata quote_and_kline 不复权
+META,Meta Platforms,2026-10-20,694.98,696.51,681.05,694.25,17049068.00,neodata quote_and_kline 不复权

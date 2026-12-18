@@ -1,0 +1,43 @@
+{
+  "task_id": "samsonite-china-survey-long",
+  "variant": "long",
+  "variant_cn": "长版题面（V2）",
+  "rubric_version": "samsonite-china-survey-v1.0",
+  "rubric_items": 76,
+  "gating_enabled": true,
+  "gating_items": 6,
+  "gating_ids": [
+    "M1",
+    "M2",
+    "M3",
+    "M4",
+    "M5",
+    "M6"
+  ],
+  "gating_aggregation": "per_judge",
+  "total_max_points": 268,
+  "input_files": [
+    {
+      "filename": "01_FY2024_Public_Filing_and_Brand_Register.docx",
+      "sha256": "b3f755c88b4646a3361c23b23a93e42c64ef516fdc1d0e8e40854116503d6107"
+    },
+    {
+      "filename": "02_Global_Team_2024_US_EU_Survey_Excerpt.docx",
+      "sha256": "ddd2e95a82ffa8dc91025b0c172d7c0f89776f340eaa9e71843c4b5ec82e924d"
+    },
+    {
+      "filename": "03_Vendor_RateCard_and_Feasibility_Data.xlsx",
+      "sha256": "7b3611cc8a0ae5703fede91234f709fc18e89370b2bdf9e30ff234c683d1b293"
+    },
+    {
+      "filename": "04_IC_Memo_Questions_and_Data_Team_Specs.docx",
+      "sha256": "e94be3e5c810bd79c9130730bee36ba7a8865b831e8a6ce237bef4263e1053b3"
+    }
+  ],
+  "workspace": "/workspace/work",
+  "deliverables": "/workspace/deliverables",
+  "expected_deliverables": [
+    "Samsonite_China_Consumer_Survey.docx",
+    "Survey_Engineering_and_Validation_Model.xlsx"
+  ]
+}
